@@ -1,0 +1,8 @@
+# 文字檔一律以 LF 存放
+* text=auto eol=lf
+
+# 雜湊檔和授權證據快照：保持原始位元組，不做換行轉換，
+# 否則 checkout 後 SHA-256 會對不上
+*.sha256                     -text
+SHA256SUMS                   -text
+docs/license-evidence/**     -text

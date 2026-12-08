@@ -1,0 +1,84 @@
+SVS Voicebank Release 授權聲明
+==============================
+
+聲庫：© 2026 各聲庫所屬藝人及其經紀單位（以下稱「權利人」）
+製作：Hikari
+All rights reserved.
+
+本倉庫不是開源專案，沒有採用任何開源授權（例如 MIT、Apache、GPL 或
+Creative Commons）。除了下列明文規定的情形以外，不得複製、散布、修改
+或使用本倉庫的任何內容。
+
+
+1. 各部分適用的授權
+-------------------
+
+  (1) 聲庫
+      範圍：voicebanks/ 底下的聲庫包，包括模型權重、設定檔、字典、
+            圖片和說明文件。
+      授權：自訂授權。依下列兩份文件使用：
+            - 聲庫使用規約（共通條款）：TERMS_OF_USE.md
+            - 各聲庫的個別規約：voicebanks/<藝人>/<聲庫>/TERMS.md
+            兩者有衝突時，以個別規約為準；與權利人簽訂的書面合約另有
+            約定的，以合約為準。
+
+  (2) 第三方元件
+      範圍：聲庫包內的第三方元件，例如 dsvocoder/ 底下的聲碼器。
+      授權：依各元件的原授權，例如 CC BY-NC-SA 4.0。
+            本授權聲明、聲庫使用規約和個別規約的限制，都不適用於第三方
+            元件本身；使用者對第三方元件的權利，依該元件的授權決定。
+            詳見 THIRD_PARTY_LICENSES.md。
+
+  (3) 文件、實驗紀錄、統計資料與程式
+      範圍：README.md、docs/、experiments/ 底下的文件、圖表、CSV 和
+            程式碼。
+      授權：All rights reserved。未經書面同意，不得複製或散布。
+
+
+2. 權利歸屬
+-----------
+
+  - 聲庫所重現的聲音，以及藝人的姓名、肖像等人格權與公開權，歸藝人
+    所有。
+  - 聲庫模型的權利歸屬，依權利人與製作方之間的委託合約。
+  - 官方圖片的著作權歸權利人或原著作權人（例如繪師）。
+  - 第三方元件的權利歸各自的權利人。
+
+
+3. 取得使用權
+-------------
+
+  只有經權利人或製作方書面同意的使用者，才能使用本倉庫的聲庫。
+  取得聲庫檔案，不代表取得使用權。
+
+
+4. 權利保留
+-----------
+
+  本授權聲明和上述規約沒有明文授與的權利，全部由權利人與製作方保留。
+
+
+5. 聯絡
+-------
+
+  使用申請、商業授權、外流、侵權與違規通報等所有事項，一律請洽藝人
+  所屬的經紀團隊或所屬企業。
+
+
+--------------------------------------------------------------------------
+
+SVS Voicebank Release - License Notice (English summary)
+
+This repository is NOT open source. All rights reserved, except:
+
+  - Voicebanks are licensed under a custom license: see TERMS_OF_USE.md
+    and the TERMS.md of each voicebank.
+  - Third-party components (e.g. the vocoder in dsvocoder/) remain under
+    their original licenses (e.g. CC BY-NC-SA 4.0). The restrictions of
+    this repository do not apply to them. See THIRD_PARTY_LICENSES.md.
+
+The voices belong to the respective artists. Only users authorized in
+writing by the rights holders may use the voicebanks. For any inquiry,
+please contact the artist's management agency or company.
+
+The Traditional Chinese version prevails in case of any discrepancy.
