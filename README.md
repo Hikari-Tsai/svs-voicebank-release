@@ -11,6 +11,7 @@
 > **聲庫包目前尚未提供下載。**
 > 本倉庫目前只公開文件、使用規約、實驗紀錄和統計資料；聲庫包（zip、模型權重）不在倉庫內，也沒有其他下載管道。
 > 開放下載的時間與方式另行公告。使用申請請洽藝人所屬的經紀團隊或所屬企業。
+> 安裝方式已先整理在 [聲庫安裝教學](docs/install-guide.md)。
 
 ---
 
@@ -51,6 +52,7 @@ svs-voicebank-release/
 ├── THIRD_PARTY_LICENSES.md          # 第三方元件（聲碼器、訓練工具）的授權與商用限制
 ├── docs/
 │   ├── license-evidence/            # 上游授權說明的網頁快照（附日期與 SHA256SUMS）
+│   ├── install-guide.md             # 聲庫安裝教學（OpenUtau）
 │   └── own-vocoder-plan.md          # 自製可商用聲碼器的計畫
 └── voicebanks/
     └── <artist-id>/                 # 藝人：小寫英數與連字號，例如 topa

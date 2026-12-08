@@ -14,7 +14,7 @@
 
 | 元件 | 用途 | 授權 | 商用 | 來源 |
 |---|---|---|---|---|
-| OpenUtau | 使用者端的合成軟體 | MIT | ✅ | [LICENSE.txt](https://github.com/stakira/OpenUtau/blob/master/LICENSE.txt) |
+| OpenUtau | 使用者端的合成軟體 | MIT | ✅ | [LICENSE.txt](https://github.com/openutau/OpenUtau/blob/master/LICENSE.txt) |
 | DiffSinger（openvpi） | 訓練、匯出 | Apache-2.0 | ✅ | [LICENSE](https://github.com/openvpi/DiffSinger/blob/main/LICENSE) |
 | MakeDiffSinger | 資料前處理 | BSD-3-Clause | ✅ | [LICENSE](https://github.com/openvpi/MakeDiffSinger/blob/main/LICENSE) |
 | SingingVocoders | 聲碼器訓練 | MIT | ✅ | [LICENSE](https://github.com/openvpi/SingingVocoders/blob/main/LICENSE) |
