@@ -12,4 +12,4 @@
 
 | 聲庫 ID | 語言 | 框架 | 最新版本 | 狀態 |
 |---|---|---|---|---|
-| [`ja-normal`](ja-normal/VOICEBANK.md) | 日文 | DiffSinger | v2（唯一釋出版本；尚未試唱評估） | 開發中 |
+| [`ja-normal`](ja-normal/VOICEBANK.md) | 日文 | DiffSinger | v2（唯一釋出版本；尚未試唱評估） | 開發中；**尚未提供下載** |

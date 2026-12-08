@@ -11,6 +11,7 @@
 | 聲碼器 | `pc_nsf_hifigan 2025.02`（內建於聲庫包 `dsvocoder/`，CC BY-NC-SA 4.0；合成的作品不受其限制，聲庫包不得為它收費，見[第三方元件授權](../../../THIRD_PARTY_LICENSES.md)） |
 | 作品商用 | 依藝人合約與[個別規約](TERMS.md) |
 | 釋出版本 | **僅 v2**（v1 為內部版本，不釋出） |
+| 下載 | **尚未提供下載**。開放時間與方式另行公告 |
 | OpenUtau 歌手名 | `Topa_ja_v2` |
 | 可用音域 | 約 A2～F5（訓練資料 99% 落在此範圍）；G5 以上幾乎沒有資料 |
 
@@ -28,7 +29,7 @@
 | 版本 | acoustic | variance | 發布日期 | 狀態 | 紀錄 |
 |---|---|---|---|---|---|
 | v1 | `topa_acoustic_ja_v1` 160k | `topa_variance_ja` 160k | — | **不釋出**（內部版本，作為 v2 finetune 的起點） | 無 |
-| v2 | v2 60k | v2b 60k | 2026-12-08 打包 | **尚未試唱評估** | [experiments/v2/EXPERIMENT.md](experiments/v2/EXPERIMENT.md)；聲庫包 [`v2/release/topa_v2.zip`](v2/release/topa_v2.zip) |
+| v2 | v2 60k | v2b 60k | 2026-12-08 打包 | **尚未試唱評估** | [experiments/v2/EXPERIMENT.md](experiments/v2/EXPERIMENT.md)；聲庫包 `topa_v2.zip` 尚未提供下載（不在本倉庫內，雜湊值見 [`v2/checksums.sha256`](v2/checksums.sha256)） |
 
 各版本差異見 [CHANGELOG.md](CHANGELOG.md)。
 
