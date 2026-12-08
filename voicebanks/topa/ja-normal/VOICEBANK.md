@@ -1,0 +1,44 @@
+# topa / ja-normal：多帕日文聲庫
+
+## 基本資料
+
+| 項目 | 內容 |
+|---|---|
+| 藝人 | [多帕（topa）](../ARTIST.md) |
+| 製作方 | Hikari |
+| 語言 | 日文 |
+| 合成框架 | DiffSinger（acoustic + variance），OpenUtau 用 |
+| 聲碼器 | `pc_nsf_hifigan 2025.02`（內建於聲庫包 `dsvocoder/`，CC BY-NC-SA 4.0；合成的作品不受其限制，聲庫包不得為它收費，見[第三方元件授權](../../../THIRD_PARTY_LICENSES.md)） |
+| 作品商用 | 依藝人合約與[個別規約](TERMS.md) |
+| 釋出版本 | **僅 v2**（v1 為內部版本，不釋出） |
+| OpenUtau 歌手名 | `Topa_ja_v2` |
+| 可用音域 | 約 A2～F5（訓練資料 99% 落在此範圍）；G5 以上幾乎沒有資料 |
+
+## 授權
+
+使用範圍、來源標示格式和分潤規定，見本聲庫的[個別規約（TERMS.md）](TERMS.md)；共通禁止事項見[聲庫使用規約](../../../TERMS_OF_USE.md)。
+
+| 項目 | 內容 |
+|---|---|
+| 委託單位 / 合約編號 | 〈請填寫〉 |
+| 授權期間 / 地區 | 〈請填寫〉 |
+
+## 版本
+
+| 版本 | acoustic | variance | 發布日期 | 狀態 | 紀錄 |
+|---|---|---|---|---|---|
+| v1 | `topa_acoustic_ja_v1` 160k | `topa_variance_ja` 160k | — | **不釋出**（內部版本，作為 v2 finetune 的起點） | 無 |
+| v2 | v2 60k | v2b 60k | 2026-12-08 打包 | **尚未試唱評估** | [experiments/v2/EXPERIMENT.md](experiments/v2/EXPERIMENT.md)；聲庫包 [`v2/release/topa_v2.zip`](v2/release/topa_v2.zip) |
+
+各版本差異見 [CHANGELOG.md](CHANGELOG.md)。
+
+## 實驗紀錄
+
+`experiments/` 原樣複製自 `diffsinger-voicebank/experiments/topa`，保留原本的相對路徑，文件內的圖片和連結可以直接開啟：
+
+| 路徑 | 內容 |
+|---|---|
+| `experiments/midi_distribution.jpg`、`phoneme_distribution.jpg` | 合併新資料**前**（764 句）binarize 產生的分佈圖 |
+| `experiments/v2/EXPERIMENT.md` | v2 實驗紀錄：動機、資料、訓練設定、結果、待辦 |
+| `experiments/v2/*.png`、`data/*.csv` | v2 資料統計圖和原始數據 |
+| `experiments/v2/*.py` | 統計、畫圖、挑選測試集的程式 |

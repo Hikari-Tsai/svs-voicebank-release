@@ -1,0 +1,68 @@
+# =====================================================================
+# 只把文件、統計資料和小型程式放進 git。
+# 聲庫包、模型權重、音檔和訓練資料都不進版本控制，改用其他方式保存
+# （見 README〈大型檔案〉）。各版本的 checksums.sha256 仍然要 commit，
+# 用來確認另外保存的檔案沒有損壞。
+# =====================================================================
+
+# ---- 聲庫包（交付的成品） ----
+**/release/
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.tgz
+
+# 例外：實驗資料夾裡的統計資料打包（CSV + 圖表 + 程式，體積小）
+!**/experiments/**/*_stats.zip
+
+# ---- 模型權重與匯出檔 ----
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.onnx
+*.safetensors
+*.npy
+*.npz
+*.h5
+**/checkpoints/
+**/exports/
+
+# ---- 音檔 ----
+*.wav
+*.flac
+*.mp3
+*.m4a
+*.ogg
+*.aac
+
+# ---- 訓練資料（原始錄音、切片、標註、binarize 結果） ----
+*.lab
+*.TextGrid
+*.ds
+**/raw/
+**/binary/
+**/wavs/
+**/segments/
+**/newdata*/
+**/*_segments/
+**/*_excluded/
+**/transcriptions.csv
+**/.whisper/
+
+# ---- 訓練過程產物 ----
+**/logs/
+*.log
+**/lightning_logs/
+events.out.tfevents.*
+
+# ---- 系統與編輯器 ----
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
