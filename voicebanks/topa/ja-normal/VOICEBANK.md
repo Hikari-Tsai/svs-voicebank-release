@@ -1,17 +1,18 @@
-# topa / ja-normal：多帕日文聲庫
+# 犬音多帕（topa / ja-normal）
 
 ## 基本資料
 
 | 項目 | 內容 |
 |---|---|
-| 藝人 | [多帕（topa）](../ARTIST.md) |
+| 聲庫名稱 | <!--v:bank.name-->犬音多帕<!--/v--> |
+| 藝人（聲音提供） | [多帕（topa）](../ARTIST.md) |
 | 製作方 | Hikari |
 | 語言 | 日文 |
 | 合成框架 | DiffSinger（acoustic + variance），OpenUtau 用 |
 | 聲碼器 | `pc_nsf_hifigan 2025.02`（內建於聲庫包 `dsvocoder/`，CC BY-NC-SA 4.0；合成的作品不受其限制，聲庫包不得為它收費，見[第三方元件授權](../../../THIRD_PARTY_LICENSES.md)） |
 | 作品商用 | 依藝人合約與[個別規約](TERMS.md) |
 | 釋出版本 | **僅 v2**（v1 為內部版本，不釋出） |
-| 下載 | **尚未提供下載**。開放時間與方式另行公告 |
+| 下載 | <!--v:bank.download-->尚未提供下載<!--/v--> |
 | 安裝 | 見 [聲庫安裝教學](../../../docs/install-guide.md) |
 | OpenUtau 歌手名 | `Topa_ja_v2` |
 | 可用音域 | 約 A2～F5（訓練資料 99% 落在此範圍）；G5 以上幾乎沒有資料 |
@@ -22,8 +23,8 @@
 
 | 項目 | 內容 |
 |---|---|
-| 委託單位 / 合約編號 | 〈請填寫〉 |
-| 授權期間 / 地區 | 〈請填寫〉 |
+| 委託單位 / 合約編號 | <!--v:artist.commissioner-->〈未定〉<!--/v--> / <!--v:artist.contract_id-->SVS-2026-TOPA-001<!--/v--> |
+| 授權期間 / 地區 | <!--v:bank.license_period_region-->〈未定〉<!--/v--> |
 
 ## 版本
 

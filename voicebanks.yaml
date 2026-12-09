@@ -1,0 +1,99 @@
+# =====================================================================
+# 聲庫發佈設定：所有「未定參數」都集中在這個檔案。
+#
+#   null 表示「未定」，同步到文件時會顯示為〈未定〉。
+#   修改後執行：py scripts/svsrel.py sync
+#   檢查未定項目：py scripts/svsrel.py check <藝人>/<聲庫>
+#   發佈（固定存成草稿）：py scripts/svsrel.py release <藝人>/<聲庫>
+#
+# 發佈狀態（tag、下載網址、雜湊值）由腳本寫在 release-state.yaml，
+# 請不要手動修改那個檔案。
+# =====================================================================
+
+repo:
+  owner: Hikari-Tsai
+  name: svs-voicebank-release
+  branch: main
+  producer: Hikari
+  copyright_year: 2026
+  contact: 藝人所屬的經紀團隊或所屬企業
+  backup_location: null           # 聲庫包的備份位置，例如 NAS 路徑
+
+# 共通條款（TERMS_OF_USE.md）
+terms:
+  version: v1.0
+  effective_date: null            # YYYY-MM-DD
+  device_limit: 1                 # 第 3 條第 4 項：可使用的裝置數
+  takedown_days: 7                # 第 9 條：收到下架通知後的處理期限（日）
+  post_termination: 可以保留，但不得再修改或用於新的商業用途   # 第 10 條第 3 項
+  governing_law: 中華民國
+  court: 臺灣臺北地方法院
+  legal_reviewed: false           # 法務審閱完成後改成 true
+
+# 個別規約「使用範圍」表的項目與預設值（所有聲庫共用）
+scope_template:
+  - {key: non_commercial,     label: 非商業作品（個人投稿、同好分享）,                   default: 允許，需標示來源}
+  - {key: platform_revenue,   label: 影片或直播的平台收益（廣告分潤、贊助）,             default: 允許，需標示來源}
+  - {key: commercial_release, label: 商業發行（串流上架、CD、下載販售等錄音著作產品）,   default: 需事先書面同意}
+  - {key: advertising,        label: 廣告、代言、品牌合作,                               default: 需事先書面同意}
+  - {key: covers,             label: 翻唱他人歌曲,                                       default: 允許，詞曲權利由使用者自行取得}
+  - {key: live,               label: 公開演出、活動現場播放,                             default: 需事先書面同意}
+  - {key: embedded,           label: 遊戲、App 或其他產品內建**產出音訊**,               default: 需事先書面同意}
+  - {key: corporate,          label: 法人或團體的使用（含法人經營的頻道）,               default: 需事先書面同意}
+  - {key: commission,         label: 接受委託代為合成（代調教）,                         default: 需事先書面同意}
+  - {key: education,          label: 學校課堂教學,                                       default: 允許（共通條款第 4 條第 4 項）}
+  - {key: speech,             label: 語音、對話、旁白（非歌唱）,                         default: 不允許}
+  - {key: artist_name,        label: 使用藝人姓名宣傳作品,                               default: 只能用於標示來源}
+  - {key: controversial,      label: 政治、宗教和其他爭議性用途,                         default: 不允許（共通條款第 6 條第 17～19 款）}
+
+# 藝人
+# contract_id 是本倉庫內部的參照編號（格式 SVS-<年>-<藝人>-<流水號>），
+# 不是實際合約的編號；與實際合約的對照請另外保存，不要放進本倉庫。
+artists:
+  topa:
+    display_name: 多帕（topa）
+    commissioner: null            # 委託單位：經紀公司或藝人本人
+    contract_id: SVS-2026-TOPA-001
+
+# 聲庫（鍵值為 <藝人>/<聲庫>）
+# name 是聲庫（角色）的名稱，可能和藝人名稱不同，例如藝人「多帕」的聲庫叫「犬音多帕」。
+# 對外提到聲庫時一律用 name；提到權利、聯絡窗口時才用藝人名稱。
+voicebanks:
+  topa/ja-normal:
+    artist: topa
+    name: 犬音多帕                  # 聲庫（角色）名稱
+    display_name: 犬音多帕 日文聲庫
+    language: ja
+    framework: DiffSinger
+    singer: Topa_ja_v2
+    phonemizer: DIFFS JA
+    range: A2～F5
+    vocoder: 內建，不需另外安裝
+    status_note: 開發中（v2 尚未試唱評估）
+    rights_holder: null           # 權利人：藝人本人或經紀單位名稱
+    license_period_region: null   # 授權期間 / 地區
+    credit: "Vocal：犬音多帕 SVS 聲庫（Topa_ja_v2 / DiffSinger）"
+    credit_note: null             # 來源標示的補充，例如「本作品非多帕本人演唱」；不需要時寫「無」
+    image_owner: null             # 官方圖片的著作權人（藝人、經紀單位或繪師）
+    hand_drawn_fanart: null       # 手繪臨摹：true = 允許，false = 不允許
+    revenue_share: null           # 收益分潤，例如「無」或「商業發行收益的 10%」
+    extra_restrictions: null      # 本聲庫的額外限制；沒有時寫「無」
+    scope:                        # 使用範圍：null = 未定
+      non_commercial: null
+      platform_revenue: null
+      commercial_release: null
+      advertising: null
+      covers: null
+      live: null
+      embedded: null
+      corporate: null
+      commission: null
+      education: null
+      speech: null
+      artist_name: null
+      controversial: 不允許
+    release:
+      version: v2
+      source: v2/release/topa_v2.zip    # 交付原檔（相對於聲庫資料夾）
+      package_root: topa_v2             # zip 內的最上層資料夾
+      asset: topa_ja-normal_v2.zip      # 上傳到 GitHub Release 的檔名
