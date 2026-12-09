@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/banner.svg" alt="SVS Voicebank Release：SVS 訓練聲庫儲存區" width="100%">
+</p>
+
 # SVS Voicebank Release
 
 本倉庫用於**永久保存**已完成訓練的歌聲合成（Singing Voice Synthesis, SVS）聲庫。

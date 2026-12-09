@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-labelledby="t d">
+  <title id="t">SVS Voicebank Release</title>
+  <desc id="d">SVS 訓練聲庫儲存區</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1530"/>
+      <stop offset="0.55" stop-color="#2a1f4a"/>
+      <stop offset="1" stop-color="#3b2a5c"/>
+    </linearGradient>
+    <linearGradient id="note" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff9ec7"/>
+      <stop offset="1" stop-color="#ffc7a3"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8fd3ff" stop-opacity="0"/>
+      <stop offset="0.25" stop-color="#8fd3ff" stop-opacity="0.9"/>
+      <stop offset="0.75" stop-color="#c9a6ff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#c9a6ff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.78" cy="0.45" r="0.5">
+      <stop offset="0" stop-color="#ff9ec7" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#ff9ec7" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="20" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V20" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <clipPath id="roll"><rect x="600" y="40" width="640" height="320" rx="16"/></clipPath>
+  </defs>
+
+  <!-- background -->
+  <rect width="1280" height="400" fill="url(#bg)"/>
+  <rect width="1280" height="400" fill="url(#glow)"/>
+
+  <!-- piano roll -->
+  <g clip-path="url(#roll)">
+    <rect x="600" y="40" width="640" height="320" fill="#ffffff" fill-opacity="0.04"/>
+    <rect x="600" y="40" width="640" height="320" fill="url(#grid)"/>
+    <!-- keyboard -->
+    <g fill="#ffffff" fill-opacity="0.10">
+      <rect x="600" y="40" width="34" height="320"/>
+    </g>
+    <g fill="#000000" fill-opacity="0.35">
+      <rect x="600" y="60" width="22" height="20"/><rect x="600" y="100" width="22" height="20"/>
+      <rect x="600" y="160" width="22" height="20"/><rect x="600" y="200" width="22" height="20"/>
+      <rect x="600" y="240" width="22" height="20"/><rect x="600" y="300" width="22" height="20"/>
+      <rect x="600" y="340" width="22" height="20"/>
+    </g>
+    <!-- melody notes -->
+    <g fill="url(#note)">
+      <rect x="660" y="241" width="78" height="18" rx="5"/>
+      <rect x="742" y="201" width="58" height="18" rx="5"/>
+      <rect x="804" y="161" width="98" height="18" rx="5"/>
+      <rect x="906" y="181" width="38" height="18" rx="5"/>
+      <rect x="948" y="121" width="118" height="18" rx="5"/>
+      <rect x="1070" y="141" width="58" height="18" rx="5"/>
+      <rect x="1132" y="201" width="90" height="18" rx="5"/>
+    </g>
+    <!-- lyric labels -->
+    <g font-family="'Noto Sans JP','Noto Sans TC','Microsoft JhengHei','Hiragino Sans',sans-serif" font-size="12" fill="#2a1f4a" font-weight="700">
+      <text x="668" y="254">う</text><text x="750" y="214">た</text><text x="812" y="174">を</text>
+      <text x="914" y="194">き</text><text x="956" y="134">か</text><text x="1078" y="154">せ</text>
+      <text x="1140" y="214">て</text>
+    </g>
+    <!-- pitch curve -->
+    <path d="M640 252 C 700 252, 720 210, 760 210 S 790 170, 830 170 S 890 172, 925 190 S 940 132, 990 130 S 1060 128, 1090 150 S 1120 210, 1170 210 S 1220 212, 1240 212"
+          fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <rect x="600" y="40" width="640" height="320" rx="16" fill="none" stroke="#ffffff" stroke-opacity="0.15"/>
+
+  <!-- waveform -->
+  <path d="M0 330 Q 20 318 40 330 T 80 330 T 120 330 Q 140 300 160 330 T 200 330 Q 215 290 230 330 T 260 330 Q 275 305 290 330 T 320 330 Q 340 280 360 330 T 400 330 Q 420 300 440 330 T 480 330 Q 500 315 520 330 T 560 330 T 600 330"
+        fill="none" stroke="url(#wave)" stroke-width="2.5"/>
+  <path d="M0 330 Q 20 342 40 330 T 80 330 T 120 330 Q 140 360 160 330 T 200 330 Q 215 370 230 330 T 260 330 Q 275 355 290 330 T 320 330 Q 340 380 360 330 T 400 330 Q 420 360 440 330 T 480 330 Q 500 345 520 330 T 560 330 T 600 330"
+        fill="none" stroke="url(#wave)" stroke-width="2.5" stroke-opacity="0.6"/>
+
+  <!-- title -->
+  <g font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" fill="#ffffff">
+    <text x="64" y="150" font-size="56" font-weight="700" letter-spacing="1">SVS Voicebank</text>
+    <text x="64" y="212" font-size="56" font-weight="300" letter-spacing="1">Release</text>
+  </g>
+  <rect x="66" y="236" width="72" height="5" rx="2.5" fill="url(#note)"/>
+  <g font-family="'Noto Sans TC','Microsoft JhengHei','PingFang TC','Hiragino Sans',sans-serif" fill="#ffffff">
+    <text x="64" y="278" font-size="22" fill-opacity="0.9">SVS 訓練聲庫儲存區</text>
+  </g>
+</svg>
