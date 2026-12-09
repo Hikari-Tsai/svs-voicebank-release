@@ -14,7 +14,7 @@
 | 製作方 | Hikari |
 | 合約編號 | <!--v:artist.contract_id-->SVS-2026-TOPA-001<!--/v-->（內部參照編號） |
 | 適用版本 | v2（唯一釋出版本） |
-| 規約版本 / 生效日 | <!--v:terms.version-->v1.0<!--/v--> / <!--v:terms.effective_date-->〈未定〉<!--/v--> |
+| 規約版本 / 生效日 | <!--v:terms.version-->v1.0<!--/v--> / <!--v:bank.terms_effective_date-->本聲庫 release 日<!--/v--> |
 
 ## 2. 使用範圍
 

@@ -22,7 +22,7 @@ repo:
 # 共通條款（TERMS_OF_USE.md）
 terms:
   version: v1.0
-  effective_date: null            # YYYY-MM-DD
+  effective_date: auto            # auto = 以各聲庫在 GitHub 公開發佈的日期為生效日；也可以填固定日期 YYYY-MM-DD
   device_limit: 1                 # 第 3 條第 4 項：可使用的裝置數
   takedown_days: 7                # 第 9 條：收到下架通知後的處理期限（日）
   post_termination: 可以保留，但不得再修改或用於新的商業用途   # 第 10 條第 3 項
