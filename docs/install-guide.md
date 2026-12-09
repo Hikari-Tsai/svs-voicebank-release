@@ -34,13 +34,15 @@
 
 ## 各聲庫說明
 
-| 聲庫 | 歌手名稱 | 音素器 | 聲碼器 | 建議音域 |
-|---|---|---|---|---|
-| [topa / ja-normal](../voicebanks/topa/ja-normal/VOICEBANK.md) | `Topa_ja_v2` | DIFFS JA | 內建，不需另外安裝 | A2～F5 |
+<!--auto:install-table-->
+| 聲庫 | 歌手名稱 | 音素器 | 聲碼器 | 建議音域 | 下載 |
+|---|---|---|---|---|---|
+| [犬音多帕](../voicebanks/topa/ja-normal/VOICEBANK.md) | `Topa_ja_v2` | DIFFS JA | 內建，不需另外安裝 | A2～F5 | 尚未提供下載 |
+<!--/auto:install-table-->
 
 ## 發表作品時
 
-依個別規約的格式標示來源，例如：`Vocal：多帕 SVS 聲庫（Topa_ja_v2 / DiffSinger）`，並讓聽眾知道這是合成的歌聲，不是藝人本人演唱。
+依個別規約的格式標示來源，例如：`Vocal：犬音多帕 SVS 聲庫（Topa_ja_v2 / DiffSinger）`，並讓聽眾知道這是合成的歌聲，不是藝人本人演唱。
 
 ---
 

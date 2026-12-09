@@ -6,6 +6,8 @@
 > 本倉庫收錄的所有聲庫，皆為**藝人本人或其經紀單位正式委託**訓練之專案，
 > 具有書面授權，**並非同人創作或二次創作**。
 > 聲音與相關權利屬於原藝人及權利人，詳見下方〈授權與使用限制〉。
+>
+> 為了區分藝人本人與聲庫，每個聲庫都有自己的**聲庫角色**名稱，例如藝人「多帕」的聲庫是「犬音多帕」。
 
 > [!NOTE]
 > **聲庫包目前尚未提供下載。**
@@ -22,6 +24,7 @@
 - [目錄結構](#目錄結構)
 - [授權與使用限制](#授權與使用限制)
 - [新增聲庫流程](#新增聲庫流程)
+- [發佈流程](#發佈流程)
 - [版本與保存原則](#版本與保存原則)
 - [大型檔案](#大型檔案)
 - [聯絡窗口](#聯絡窗口)
@@ -36,11 +39,13 @@
 
 ## 聲庫一覽
 
-| 聲庫 ID | 藝人 / 角色名稱 | 委託單位 | 語言 | 合成框架 | 最新版本 | 授權範圍 | 狀態 |
-|---|---|---|---|---|---|---|---|
-| [`topa/ja-normal`](voicebanks/topa/ja-normal/VOICEBANK.md) | 多帕（topa） | 〈請填寫〉 | ja | DiffSinger | v2 | 〈依合約〉；聲庫包含 CC BY-NC-SA 聲碼器 | 開發中（v2 尚未試唱評估）；**尚未提供下載** |
+<!--auto:catalog-->
+| 聲庫名稱 | 聲庫 ID | 藝人 | 委託單位 | 語言 | 合成框架 | 版本 | 規約 | 狀態 |
+|---|---|---|---|---|---|---|---|---|
+| [犬音多帕](voicebanks/topa/ja-normal/VOICEBANK.md) | `topa/ja-normal` | 多帕（topa） | 〈未定〉 | ja | DiffSinger | v2 | [個別規約](voicebanks/topa/ja-normal/TERMS.md) | 開發中（v2 尚未試唱評估）；**尚未提供下載** |
+<!--/auto:catalog-->
 
-> 每新增一個聲庫或版本，請同步更新此表。
+> 此表由 `scripts/svsrel.py sync` 依 [`voicebanks.yaml`](voicebanks.yaml) 自動產生，請不要手動修改。
 
 ## 目錄結構
 
@@ -50,6 +55,9 @@ svs-voicebank-release/
 ├── LICENSE                          # 授權聲明：各部分適用哪份授權（自訂授權，非開源）
 ├── TERMS_OF_USE.md                  # 聲庫使用規約（共通條款）
 ├── THIRD_PARTY_LICENSES.md          # 第三方元件（聲碼器、訓練工具）的授權與商用限制
+├── voicebanks.yaml                  # 所有未定參數與發佈設定（唯一的設定來源）
+├── release-state.yaml               # 發佈狀態（tag、下載網址、雜湊值；由腳本產生）
+├── scripts/svsrel.py                # 同步文件、檢查參數、建立 Release 草稿
 ├── docs/
 │   ├── license-evidence/            # 上游授權說明的網頁快照（附日期與 SHA256SUMS）
 │   ├── install-guide.md             # 聲庫安裝教學（OpenUtau）
@@ -64,6 +72,7 @@ svs-voicebank-release/
             ├── experiments/         # 訓練實驗紀錄，每個版本一個子資料夾（v2/EXPERIMENT.md …）
             └── <version>/           # 釋出的成品，釋出後不再修改
                 ├── release/         # 交付的聲庫包，原樣保存（例如 topa_v2.zip；不進 git）
+                ├── dist/            # 發佈時產生的發行包（含規約；不進 git）
                 ├── samples/         # 經權利人同意的試聽樣本（不進 git）
                 └── checksums.sha256 # 所有檔案的雜湊值
 ```
@@ -72,7 +81,7 @@ svs-voicebank-release/
 
 **請勿**將下列內容放入本倉庫：
 
-- 委託合約、授權書原件（僅記錄合約編號與授權摘要，原件另行保管）
+- 委託合約、授權書原件與實際合約編號（本倉庫只記錄內部參照編號 `SVS-<年>-<藝人>-<流水號>`，對照表另行保管）
 - 藝人原始錄音素材與訓練資料集
 - 藝人個人資料（身分證字號、聯絡方式等）
 
@@ -109,25 +118,46 @@ svs-voicebank-release/
 
 ## 新增聲庫流程
 
-1. 確認已取得藝人或經紀單位的**書面委託與授權**，並記下合約編號。
-2. 建立 `voicebanks/<artist-id>/<voicebank-id>/<version>/`，放入交付的聲庫包與試聽樣本；實驗紀錄放進同一個聲庫的 `experiments/`。
-3. 撰寫或更新 `VOICEBANK.md`，至少包含：
-   - 藝人 / 角色名稱、委託單位、合約編號
-   - 授權範圍（使用者、用途、期間、地區）與禁止事項
-   - 合成框架與版本、語言、音域、推薦使用參數
-   - 訓練資料概述（時長、錄音日期，不含原始音檔）
-   - 交付日期與負責人
-4. 確認聲庫包內建的聲碼器，以及訓練時用到的模型權重授權，更新 [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md) 第 4 節的表格。
-   依委託合約填寫該聲庫的 `TERMS.md`（可複製 [`voicebanks/topa/ja-normal/TERMS.md`](voicebanks/topa/ja-normal/TERMS.md) 的格式），並請權利人確認。
-5. 產生雜湊檔：
+1. 確認已取得藝人或經紀單位的**書面委託與授權**。
+2. 在 [`voicebanks.yaml`](voicebanks.yaml) 新增藝人和聲庫：
+   - `artists` 底下加上藝人，`contract_id` 依 `SVS-<年>-<藝人>-<流水號>` 編號。
+   - `voicebanks` 底下加上聲庫，可以複製 `topa/ja-normal` 的設定再修改；`name` 填聲庫角色的名稱；還沒決定的值先填 `null`。
+3. 建立 `voicebanks/<artist-id>/<voicebank-id>/<version>/`，把交付的聲庫包放進 `release/`；實驗紀錄放進同一個聲庫的 `experiments/`。
+4. 複製 `voicebanks/topa/` 的 `ARTIST.md`、`VOICEBANK.md`、`TERMS.md`、`CHANGELOG.md` 作為範本，修改說明文字；`<!--v:…-->`、`<!--auto:…-->` 標記保留不動。
+5. 確認聲庫包內建的聲碼器，以及訓練時用到的模型權重授權，更新 [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md) 第 4 節的表格。
+6. 產生雜湊檔：
 
    ```bash
    cd voicebanks/<artist-id>/<voicebank-id>/<version>
-   find . -type f ! -name checksums.sha256 -exec sha256sum {} + > checksums.sha256
+   find . -type f ! -name checksums.sha256 ! -path './dist/*' -exec sha256sum {} + > checksums.sha256
    ```
 
-6. 更新該聲庫的 `CHANGELOG.md` 以及本文件的[聲庫一覽](#聲庫一覽)。
-7. 提交並建立 Git tag，格式為 `<artist-id>/<voicebank-id>/<version>`，例如 `topa/ja-normal/v2`。
+7. 執行 `py scripts/svsrel.py sync`，把設定同步到所有文件；更新 `CHANGELOG.md` 後 commit。
+
+## 發佈流程
+
+聲庫包上傳到 **GitHub Releases**，不放進 git。發佈一律先建立**草稿**，確認後再手動公開。
+
+```powershell
+py scripts/svsrel.py check topa/ja-normal      # 1. 列出還沒填的參數
+py scripts/svsrel.py release topa/ja-normal    # 2. 打包並建立 Release 草稿
+```
+
+`release` 會依序：
+
+1. 驗證交付原檔的雜湊值。
+2. 檢查未定參數；還有未定項目時會停止。加上 `--allow-incomplete` 可以照樣建立草稿，文件會顯示〈未定〉。
+3. 產生發行包 `dist/<聲庫>_<版本>.zip`：交付原檔的內容不變，另外加入 `LICENSE.txt`、`TERMS_OF_USE.md`、`TERMS.md`（已填入參數，連結改成 GitHub 網址）和 `readme.txt`。
+4. 建立 GitHub Release **草稿**（tag 格式 `<藝人>-<聲庫>-<版本>`，例如 `topa-ja-normal-v2`），上傳發行包、兩份規約和 `SHA256SUMS`。
+5. 把發佈狀態寫進 `release-state.yaml`，並同步所有文件。
+
+發佈後：
+
+1. commit 並推送文件變更。
+2. 在 GitHub 的 Releases 頁面確認草稿內容，按 **Publish release** 公開。
+3. 執行 `py scripts/svsrel.py sync`：偵測到 Release 已公開後，文件裡的「尚未提供下載」會自動換成下載連結；再 commit 並推送一次。
+
+只想先產生發行包、不上傳時，加上 `--dry-run`。
 
 ## 版本與保存原則
 
@@ -154,7 +184,7 @@ git 只管理**文件、統計資料和小型程式**。下列檔案由 [`.gitig
 
 **被排除的檔案怎麼保存**：
 
-- 聲庫包和試聽檔只存在本機的工作目錄，請另外備份到 〈NAS / 雲端儲存位置，請填寫〉。
+- 聲庫包和試聽檔只存在本機的工作目錄，請另外備份到 <!--v:repo.backup_location-->〈未定〉<!--/v-->。
 - 每個版本的 `checksums.sha256` **要 commit**。從備份取回檔案後，在版本資料夾執行 `sha256sum -c checksums.sha256`，確認檔案沒有損壞或被改過。
 - 訓練資料和 checkpoint 留在訓練主機上，位置記在各實驗紀錄的「檔案位置」附錄。
 
