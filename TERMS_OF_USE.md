@@ -4,7 +4,7 @@
 > 本文件是**範本**，正式對外提供前，必須經法務審閱，並與各藝人的委託合約核對。
 > 標示〈未定〉的項目，請在 [`voicebanks.yaml`](voicebanks.yaml) 填寫後執行 `py scripts/svsrel.py sync`。
 
-版本：<!--v:terms.version-->v1.0<!--/v-->　生效日：<!--v:terms.effective_date-->〈未定〉<!--/v-->
+版本：<!--v:terms.version-->v1.0<!--/v-->　生效日：<!--v:terms.effective_date_text-->各聲庫的 release 日（見各聲庫個別規約）<!--/v-->
 
 本規約適用於本倉庫收錄的所有歌聲合成聲庫。這些聲庫都由藝人本人或其經紀單位正式委託製作，重現的是**真實藝人的聲音**。因此，使用時除了一般的著作權規範，也必須尊重藝人的人格與名譽。
 

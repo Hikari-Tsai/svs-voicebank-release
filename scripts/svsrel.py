@@ -129,12 +129,33 @@ def bank_view(cfg: dict, state: dict, bank_id: str) -> dict:
         bank["download"] = "尚未提供下載"
         bank["availability"] = "**尚未提供下載**"
     bank["version"] = st.get("version", rel_cfg.get("version"))
+    # 所有日期一律採用 release 日期：執行 release 建立 GitHub Release 的那一天
+    released = st.get("released_at") or st.get("built_at") or st.get("updated_at")
+    if status == "public":
+        bank["release_date"] = released or UNSET
+    elif status == "draft":
+        bank["release_date"] = f"{released}（草稿，尚未公開）"
+    else:
+        bank["release_date"] = "未發佈"
+    # 規約生效日：未指定固定日期時，等於 release 日期
+    eff = cfg["terms"].get("effective_date")
+    if eff and eff != "auto":
+        bank["terms_effective_date"] = str(eff)
+    elif released and status in ("public", "draft"):
+        bank["terms_effective_date"] = f"{released}（本聲庫 release 日）"
+    else:
+        bank["terms_effective_date"] = "本聲庫 release 日"
     return bank
 
 
 def terms_view(cfg: dict) -> dict:
     terms = dict(cfg["terms"])
     terms["legal_review_note"] = "" if terms.get("legal_reviewed") else "〈請法務確認〉"
+    eff = terms.get("effective_date")
+    if eff == "auto":
+        terms["effective_date_text"] = "各聲庫的 release 日（見各聲庫個別規約）"
+    else:
+        terms["effective_date_text"] = fmt(eff)
     return terms
 
 
@@ -261,12 +282,14 @@ def refresh_state(cfg: dict, state: dict) -> bool:
     for bank_id, st in state.items():
         if st.get("status") != "draft":
             continue
-        r = subprocess.run(["gh", "release", "view", st["tag"], "-R", gh_repo(cfg), "--json", "isDraft",
-                            "--jq", ".isDraft"], capture_output=True, text=True)
-        if r.returncode == 0 and r.stdout.strip() == "false":
+        r = subprocess.run(["gh", "release", "view", st["tag"], "-R", gh_repo(cfg), "--json", "isDraft,publishedAt",
+                            "--jq", '"\\(.isDraft) \\(.publishedAt)"'], capture_output=True, text=True)
+        if r.returncode == 0 and r.stdout.strip().startswith("false"):
+            published = r.stdout.split()[1]
             st["status"] = "public"
-            st["published_at"] = dt.date.today().isoformat()
-            print(f"{bank_id}：GitHub 上的 Release 已公開，狀態改為 public")
+            # 使用 GitHub 上實際的公開時間，換算成本機時區的日期
+            st["published_at"] = dt.datetime.fromisoformat(published.replace("Z", "+00:00")).astimezone().date().isoformat()
+            print(f"{bank_id}：GitHub 上的 Release 已於 {st['published_at']} 公開，狀態改為 public")
             changed = True
     if changed:
         save_state(state)
@@ -348,10 +371,25 @@ def strip_markers(text: str) -> str:
     return re.sub(r"<!--/?auto:[\w-]+-->\n?", "", text)
 
 
-def readme_txt(cfg: dict, bank_id: str, bank: dict, version: str) -> str:
+def package_effective(cfg: dict, release_date: str) -> str:
+    eff = cfg["terms"].get("effective_date")
+    return str(eff) if eff and eff != "auto" else release_date
+
+
+def stamp_terms(text: str, cfg: dict, bank: dict, version: str, release_date: str) -> str:
+    """在打包的規約標題下方押上版本與日期（一律採用 release 日期）。"""
+    title, _, rest = text.partition("\n")
+    stamp = (f"\n> 本規約隨「{bank['name']}」{version} 發佈。"
+             f"規約版本：{cfg['terms']['version']}；發佈日期：{release_date}；"
+             f"生效日：{package_effective(cfg, release_date)}。\n")
+    return title + "\n" + stamp + rest
+
+
+def readme_txt(cfg: dict, bank_id: str, bank: dict, version: str, release_date: str) -> str:
     artist = cfg["artists"][bank["artist"]]
     return "\n".join([
         f"{bank['display_name']}　{version}",
+        f"發佈日期：{release_date}",
         f"聲庫名稱：{bank['name']}　歌手名稱：{bank['singer']}",
         f"聲音提供：{artist['display_name']}　製作：{cfg['repo']['producer']}",
         "",
@@ -363,6 +401,7 @@ def readme_txt(cfg: dict, bank_id: str, bank: dict, version: str) -> str:
         "",
         "【使用前請閱讀】",
         "本資料夾內的 LICENSE.txt、TERMS_OF_USE.md（共通條款）、TERMS.md（本聲庫的個別規約）。",
+        f"規約版本：{cfg['terms']['version']}　生效日：{package_effective(cfg, release_date)}",
         f"來源標示：{bank['credit']}",
         f"本聲庫合成的歌聲不是藝人（{artist['display_name']}）本人演唱，發表作品時請清楚標示。",
         "",
@@ -377,10 +416,12 @@ def readme_txt(cfg: dict, bank_id: str, bank: dict, version: str) -> str:
 
 
 def release_notes(cfg: dict, bank_id: str, bank: dict, version: str, asset: str,
-                  terms_asset: str, digest: str) -> str:
+                  terms_asset: str, digest: str, release_date: str) -> str:
     return "\n".join([
         f"## {bank['display_name']} {version}",
         "",
+        f"- 發佈日期：{release_date}",
+        f"- 規約版本：{cfg['terms']['version']}（生效日：{package_effective(cfg, release_date)}）",
         f"- 聲庫名稱：{bank['name']}",
         f"- 歌手名稱：`{bank['singer']}`（{bank['framework']}，音素器 {bank['phonemizer']}）",
         f"- 安裝方式：[聲庫安裝教學]({blob_url(cfg, 'docs/install-guide.md')})",
@@ -455,18 +496,28 @@ def cmd_release(args) -> None:
         exists = r.returncode == 0
     cmd_sync(refresh=False)
 
+    # 所有日期一律採用 release 日期（今天）。先用記憶體中的狀態產生規約，上傳成功後才寫入狀態檔。
+    release_date = dt.date.today().isoformat()
+    new_state = {**state, bank_id: {"version": version, "tag": tag, "asset": asset, "status": "draft",
+                                    "url": download_url(cfg, tag, asset), "released_at": release_date}}
+
+    # 打包的規約裡，生效日直接寫成具體日期
+    cfg_pkg = {**cfg, "terms": {**cfg["terms"], "effective_date": package_effective(cfg, release_date)}}
+
+    def packaged(path: Path) -> str:
+        text = render(path, path.read_text(encoding="utf-8"), cfg_pkg, new_state)
+        return stamp_terms(strip_markers(absolutize_links(text, path, cfg)), cfg, bank, version, release_date)
+
     # 產生發行包
     dist = version_dir / "dist"
     dist.mkdir(parents=True, exist_ok=True)
-    terms_common = strip_markers(absolutize_links((ROOT / "TERMS_OF_USE.md").read_text(encoding="utf-8"),
-                                                  ROOT / "TERMS_OF_USE.md", cfg))
-    terms_bank = strip_markers(absolutize_links((bdir / "TERMS.md").read_text(encoding="utf-8"),
-                                                bdir / "TERMS.md", cfg))
+    terms_common = packaged(ROOT / "TERMS_OF_USE.md")
+    terms_bank = packaged(bdir / "TERMS.md")
     extras = {
         f"{root_dir}/LICENSE.txt": (ROOT / "LICENSE").read_text(encoding="utf-8"),
         f"{root_dir}/TERMS_OF_USE.md": terms_common,
         f"{root_dir}/TERMS.md": terms_bank,
-        f"{root_dir}/readme.txt": readme_txt(cfg, bank_id, bank, version),
+        f"{root_dir}/readme.txt": readme_txt(cfg, bank_id, bank, version, release_date),
     }
     out = dist / asset
     with zipfile.ZipFile(source) as zin, zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as zout:
@@ -484,7 +535,7 @@ def cmd_release(args) -> None:
     (dist / terms_asset).write_text(terms_bank, encoding="utf-8", newline="\n")
     (dist / "SHA256SUMS").write_text(f"{digest} *{asset}\n", encoding="utf-8", newline="\n")
     notes = dist / "RELEASE_NOTES.md"
-    notes.write_text(release_notes(cfg, bank_id, bank, version, asset, terms_asset, digest),
+    notes.write_text(release_notes(cfg, bank_id, bank, version, asset, terms_asset, digest, release_date),
                      encoding="utf-8", newline="\n")
     print(f"發行包：{out.relative_to(ROOT)}（{out.stat().st_size / 1e6:.1f} MB）")
     print(f"SHA-256：{digest}")
@@ -506,16 +557,8 @@ def cmd_release(args) -> None:
                         "--notes-file", str(notes), "--target", cfg["repo"]["branch"], "-R", gh_repo(cfg)],
                        check=True)
 
-    state[bank_id] = {
-        "version": version,
-        "tag": tag,
-        "asset": asset,
-        "status": "draft",
-        "url": download_url(cfg, tag, asset),
-        "sha256": digest,
-        "updated_at": dt.date.today().isoformat(),
-    }
-    save_state(state)
+    new_state[bank_id]["sha256"] = digest
+    save_state(new_state)
     (version_dir / "dist.sha256").write_text(f"{digest} *./dist/{asset}\n", encoding="utf-8", newline="\n")
     cmd_sync(refresh=False)
     print()
