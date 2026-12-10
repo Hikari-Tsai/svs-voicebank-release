@@ -2,7 +2,6 @@
 
 > [!WARNING]
 > 本文件是**範本**。
-> 標示〈未定〉的項目，請在 [`voicebanks.yaml`](voicebanks.yaml) 填寫後執行 `py scripts/svsrel.py sync`。
 
 版本：<!--v:terms.version-->v1.0<!--/v-->　生效日：<!--v:terms.effective_date_text-->各聲庫的 release 日（見各聲庫個別規約）<!--/v-->
 
