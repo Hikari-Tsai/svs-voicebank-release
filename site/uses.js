@@ -1,10 +1,11 @@
 'use strict';
 /* 〈這樣用可以嗎？〉的問答。規約修改時，這裡也要一起檢查。
-   每列：[答案, 情境, 說明, 依據]；答案：ok＝可以，ask＝先取得同意，no＝不可以，bank＝看個別規約 */
+   每列：[答案, 情境, 說明, 依據]；答案：ok＝可以，ask＝先取得同意，no＝不可以，bank＝看個別規約。
+   bank 的第五欄：所有聲庫都允許平台收益時（依 voicebanks.js 自動判斷），答案改成「可以」並顯示這段說明。 */
 window.USES = {
 zh: [
   ['ok', '發表翻唱或原創歌曲', '非商業用途不需申請。請標示來源，並說明是合成歌聲；翻唱時，詞曲的權利要自行取得。', '共通條款第 4 條第 3 項、第 5 條'],
-  ['bank', '影片開啟廣告分潤', '個別規約允許平台收益的聲庫，不需申請。發表前，請先看該聲庫的個別規約。', '共通條款第 4 條第 3 項'],
+  ['bank', '影片開啟廣告分潤', '個別規約允許平台收益的聲庫，不需申請。發表前，請先看該聲庫的個別規約。', '共通條款第 4 條第 3 項、各聲庫個別規約第 2 條', '目前所有聲庫都允許。個人的影片或直播有廣告分潤、贊助，都不需申請。請標示來源，並說明是合成歌聲。公司或團體經營的頻道，仍要先取得書面同意。'],
   ['ask', '上架串流平台或販售', '上架串流平台、發行 CD、付費下載，都要先取得書面同意。', '共通條款第 6 條第 21 款'],
   ['ok', '在免費活動播放或演出', '個人、非營利的演出不需申請：不收門票，演出者也沒有酬勞。請在現場或節目單標示來源，並說明是合成歌聲。', '共通條款第 4 條第 5 項'],
   ['ask', '商演或收費活動', '收費、有酬勞、公司或團體主導，或規模較大的演出，都要先取得書面同意。', '共通條款第 6 條第 21～23 款'],
@@ -20,7 +21,7 @@ zh: [
 ],
 en: [
   ['ok', 'Publish a cover or original song', 'No application is needed for non-commercial use. Credit the voicebank and say that the vocals are synthesized. For covers, obtain the rights to the song yourself.', 'Common Terms, Articles 4.3 and 5'],
-  ['bank', 'Earn ad revenue from a video', 'No application is needed if the voicebank-specific terms allow platform revenue. Check them before you publish.', 'Common Terms, Article 4.3'],
+  ['bank', 'Earn ad revenue from a video', 'No application is needed if the voicebank-specific terms allow platform revenue. Check them before you publish.', 'Common Terms, Article 4.3, and Section 2 of each voicebank\'s specific terms', 'All current voicebanks allow this. Individuals can earn ad revenue and viewer support from videos and live streams without applying. Credit the voicebank and say that the vocals are synthesized. Channels run by companies or organizations still need written consent first.'],
   ['ask', 'Sell it or release it on streaming services', 'Streaming releases, CDs and paid downloads all need written consent first.', 'Common Terms, Article 6, item 21'],
   ['ok', 'Play it at a free event', 'Non-profit performances by individuals need no application, as long as admission is free and the performers are not paid. Give credit at the venue or in the program, and say that the vocals are synthesized.', 'Common Terms, Article 4.5'],
   ['ask', 'Perform at a paid or commercial event', 'Written consent is needed first if admission is charged, performers are paid, a company or organization is behind it, or the event is large.', 'Common Terms, Article 6, items 21 to 23'],
@@ -36,7 +37,7 @@ en: [
 ],
 ja: [
   ['ok', 'カバー曲やオリジナル曲を公開する', '非商用なら申請は不要です。クレジットを表記し、合成音声であることを明示してください。カバーの場合、楽曲の権利はご自身で取得してください。', '共通規約 第4条第3項、第5条'],
-  ['bank', '動画で広告収入を得る', '個別規約がプラットフォーム収益を認めているライブラリなら、申請は不要です。公開前に個別規約をご確認ください。', '共通規約 第4条第3項'],
+  ['bank', '動画で広告収入を得る', '個別規約がプラットフォーム収益を認めているライブラリなら、申請は不要です。公開前に個別規約をご確認ください。', '共通規約 第4条第3項、各ライブラリの個別規約 第2条', '現在、すべてのライブラリで認められています。個人の動画や配信なら、広告収入や投げ銭があっても申請は不要です。クレジットを表記し、合成音声であることを明示してください。法人・団体が運営するチャンネルは、事前に書面による同意が必要です。'],
   ['ask', 'ストリーミング配信や販売をする', 'ストリーミング配信、CD、有料ダウンロードには、事前に書面による同意が必要です。', '共通規約 第6条第21号'],
   ['ok', '無料のイベントで流す・上演する', '個人による非営利の上演なら申請は不要です。入場料を取らず、出演者にも報酬がないことが条件です。会場やプログラムでクレジットを表記し、合成音声であることを明示してください。', '共通規約 第4条第5項'],
   ['ask', '有料・商業イベントで上演する', '料金や報酬が発生する場合、法人・団体が主導する場合、規模が大きい場合は、事前に書面による同意が必要です。', '共通規約 第6条第21～23号'],

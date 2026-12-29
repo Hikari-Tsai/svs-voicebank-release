@@ -263,7 +263,9 @@ copy.onclick = async () => {
 /* ---- 這樣用可以嗎？：問答寫在 uses.js ---- */
 let use = 0;
 function drawUses() {
-  const rows = window.USES[lang], [kind, , why, basis] = rows[use], next = {ask: ['#contact', t.toContact], bank: ['#banks', t.toBanks]}[kind];
+  const rows = window.USES[lang], [answer, , text, basis, allowed] = rows[use], next = {ask: ['#contact', t.toContact], bank: ['#banks', t.toBanks]}[answer];
+  const all = answer === 'bank' && allowed && window.VOICEBANKS.every(b => b.usage?.platform_revenue === 'yes');   // 每個聲庫都允許平台收益時，直接回答「可以」
+  const kind = all ? 'ok' : answer, why = all ? allowed : text;
   $('#uses').setAttribute('aria-label', t.usesA);
   $('#uses').innerHTML = rows.map(([, q], i) => `<button type="button" data-i="${i}" aria-pressed="${i === use}">${esc(q)}</button>`).join('');
   $('#answer').className = 'answer ' + kind;
