@@ -19,7 +19,7 @@ In addition to the provisions below, this voicebank is subject to the [Voicebank
 | Producer | Hikari |
 | Contract number | SVS-2026-TOPA-001 (internal reference number) |
 | Applicable version | v2 |
-| Terms version / effective date | v1.4 / release date of this voicebank |
+| Terms version / effective date | v1.5 / release date of this voicebank |
 
 ## 2. Scope of Use
 
@@ -32,7 +32,7 @@ The table below shows how **Works made with the voicebank** may be used. Accordi
 | Commercial release (streaming, CDs, paid downloads and other sound recording products) | Prior written consent required | Prior written consent required |
 | Advertising, endorsements and brand collaborations | Prior written consent required | Prior written consent required |
 | Covers of other people's songs | Allowed; the User must obtain the rights to the song | Allowed; the User must obtain the rights to the song |
-| Public performance and playback at events | Prior written consent required | Prior written consent required |
+| Public performance and playback at events | Allowed for non-profit performance by individuals, credit required (Common Terms, Article 4.5); otherwise prior written consent required | Allowed for non-profit performance by individuals, credit required (Common Terms, Article 4.5); otherwise prior written consent required |
 | Embedding **Output Audio** in games, apps or other products | Prior written consent required | Prior written consent required |
 | Use by an Organization (including channels operated by a company) | Prior written consent required | Prior written consent required |
 | Commissioned synthesis for others (tuning services) | Prior written consent required | Prior written consent required |

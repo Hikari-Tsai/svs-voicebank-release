@@ -1,11 +1,11 @@
 # Voicebank Terms of Use (Common Terms)
 
-<!--translated-from:v1.4-->
+<!--translated-from:v1.5-->
 **Language**: [繁體中文](TERMS_OF_USE.md) | English | [日本語](TERMS_OF_USE.ja.md)
 
 > This is a translation provided for reference. If it differs from the [Traditional Chinese version](TERMS_OF_USE.md), the Traditional Chinese version prevails.
 
-Version: <!--v:terms.version-->v1.4<!--/v--> | Effective date: <!--v:terms.effective_date_text_en-->the release date of each voicebank (see the voicebank-specific terms)<!--/v-->
+Version: <!--v:terms.version-->v1.5<!--/v--> | Effective date: <!--v:terms.effective_date_text_en-->the release date of each voicebank (see the voicebank-specific terms); for voicebanks released earlier, 2026-12-29, the date this version was announced<!--/v-->
 
 These Terms apply to every singing voicebank in this repository. Each voicebank was formally commissioned by the artist or the artist's management agency and reproduces **the voice of a real artist**. When using a voicebank, you must therefore respect the artist's personality and reputation as well as ordinary copyright rules.
 
@@ -64,6 +64,10 @@ Unless the voicebank-specific terms impose further restrictions, the User may:
 2. Adjust pitch, duration, pronunciation, timbre parameters and so on, and edit Output Audio with the ordinary functions of synthesis software.
 3. Use Works for **non-commercial purposes without applying**. However, the uses listed in Article 6, items 20 to 26 require prior written consent even if they are non-commercial. Commercial Use is governed by the voicebank-specific terms. **Platform Revenue** that those terms allow also requires no application. Commercial Use that they do not expressly allow requires prior written consent.
 4. **Educational use**: In a non-profit school or educational institution, teachers and students may use voicebanks and Official Images to the extent necessary for classes. This does not include use for the school's recruitment, publicity or public relations.
+5. **Non-profit public performance**: An individual may play or perform Works containing Output Audio at a live event **without applying**, provided that all of the following conditions are met:
+   - The audience is not charged any fee, the performers are not paid, and there is no other Commercial Use.
+   - Credit is given at the venue, in the program or on the event page as required by the voicebank-specific terms, together with a statement that the vocals are synthesized.
+   - The use does not fall under Article 6, items 20, 22 or 23, such as advertising, use by an Organization, or large events.
 
 Any other use that the voicebank-specific terms do not expressly allow **requires the prior written consent of the Rights Holder**.
 
@@ -125,7 +129,7 @@ Whether a use falls under items 17 to 19 is **determined by the Rights Holder**.
 **Uses that require separate written consent**
 
 20. Advertising, endorsements, brand collaborations and product promotions.
-21. Public performance, sale through streaming platforms, or embedding Output Audio in games or applications.
+21. Public performance or playback at events (except as allowed under Article 4.5), sale through streaming platforms, or embedding Output Audio in games or applications.
 22. Use by an Organization, including Works published by channels or accounts operated by a company or other organization, whether or not for profit. Educational use under Article 4.4 is excepted.
 23. Use that is non-profit but exceeds the scale of a personal hobby or school teaching, such as large events or mass distribution.
 24. Using a voicebank on behalf of a third party, for example through studio, contract production, rental or commissioned synthesis (tuning) services. Educational use under Article 4.4 is excepted.
@@ -207,3 +211,9 @@ If the User violates these Terms, the Rights Holder and the Producer may termina
 ## Article 15. Contact
 
 For all matters, including applications for use, commercial licensing, leaks, and reports of infringement or violations, contact **the artist's management team or company**. Contact details are listed in the voicebank-specific terms of each voicebank.
+
+## Revision History
+
+| Version | Announced | Changes |
+|---|---|---|
+| v1.5 | 2026-12-29 | Non-profit public performance by individuals no longer requires an application (added Article 4.5, amended Article 6, item 21) |

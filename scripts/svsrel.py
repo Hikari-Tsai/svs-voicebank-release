@@ -199,7 +199,9 @@ def bank_view(cfg: dict, state: dict, bank_id: str) -> dict:
     if eff and eff != "auto":
         bank["terms_effective_date"] = str(eff)
     elif released and status in ("public", "draft"):
-        bank["terms_effective_date"] = f"{released}（本聲庫 release 日）"
+        updated = fmt(cfg["terms"].get("updated") or "")
+        # 規約在聲庫發佈之後才修改時，新版從公告日起適用（共通條款第 13 條）
+        bank["terms_effective_date"] = f"{updated}（規約公告日）" if updated > str(released) else f"{released}（本聲庫 release 日）"
     else:
         bank["terms_effective_date"] = "本聲庫 release 日"
     return bank
@@ -218,6 +220,11 @@ def terms_view(cfg: dict) -> dict:
         terms["effective_date_text"] = "各聲庫的 release 日（見各聲庫個別規約）"
         terms["effective_date_text_en"] = "the release date of each voicebank (see the voicebank-specific terms)"
         terms["effective_date_text_ja"] = "各ライブラリのリリース日（各ライブラリの個別規約を参照）"
+        if terms.get("updated"):
+            day = fmt(terms["updated"])
+            terms["effective_date_text"] += f"；更早發佈的聲庫，自 {day} 公告日起適用"
+            terms["effective_date_text_en"] += f"; for voicebanks released earlier, {day}, the date this version was announced"
+            terms["effective_date_text_ja"] += f"。それより前に公開したライブラリには、公表日の {day} から適用"
     else:
         terms["effective_date_text"] = fmt(eff)
         terms["effective_date_text_en"] = terms["effective_date_text_ja"] = fmt(eff)
@@ -366,14 +373,16 @@ BLOCKS = {
 
 BANK_TERMS = {"zh": "TERMS.md", "en": "TERMS.en.md", "ja": "TERMS.ja.md"}  # 範本在 templates/voicebank/bank/
 BANK_TERMS_TEXT = {
-    "zh": {"unset": UNSET, "scope": "| 用途 | 預設 | 本聲庫（{}） |", "release": "本聲庫 release 日", "dated": "{}（本聲庫 release 日）",
+    "zh": {"unset": UNSET, "scope": "| 用途 | 預設 | 本聲庫（{}） |", "release": "本聲庫 release 日", "dated": "{}（本聲庫 release 日）", "updated": "{}（規約公告日）",
            "notice": "尚未定案。下表的「預設」欄是建議的保守設定；「本聲庫」欄請依委託合約填寫在 "
                      "[`artist.yaml`](../artist.yaml)，再執行 `py scripts/svsrel.py sync`。"},
     "en": {"unset": "(to be determined)", "scope": "| Use | Default | This voicebank ({}) |",
            "release": "release date of this voicebank", "dated": "{} (release date of this voicebank)",
+           "updated": "{} (date these terms were announced)",
            "notice": "These terms are not final. Items marked \"(to be determined)\" have not been decided."},
     "ja": {"unset": "（未定）", "scope": "| 用途 | 標準 | 本ライブラリ（{}） |",
            "release": "本ライブラリのリリース日", "dated": "{}（本ライブラリのリリース日）",
+           "updated": "{}（規約の公表日）",
            "notice": "本規約はまだ確定していません。「（未定）」の項目は決定していません。"},
 }
 GENERATED = "<!--generated: 由 scripts/svsrel.py 產生，請修改 artist.yaml 或 templates/voicebank/bank/ 的範本，不要直接修改本檔-->\n"
@@ -416,6 +425,8 @@ def bank_terms(cfg: dict, state: dict, bank_id: str, lang: str) -> tuple[str, li
 
     def effective() -> str:
         value = bank["terms_effective_date"]
+        if "規約公告日" in value:
+            return words["updated"].format(value.partition("（")[0])
         if "本聲庫 release 日" not in value:
             return value
         date = value.partition("（")[0]
