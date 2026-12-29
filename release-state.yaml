@@ -1,4 +1,13 @@
 # 由 scripts/svsrel.py 自動產生，請不要手動修改。
+colamoon/zh-normal:
+  asset: colamoon_zh-normal_v2.zip
+  published_at: '2026-12-29'
+  released_at: '2026-12-29'
+  sha256: 3d4a7b84785ad0e497e531334b6f49d7b6f73f6723fd38cba84820c4e004c7d7
+  status: public
+  tag: colamoon-zh-normal-v2
+  url: https://github.com/Hikari-Tsai/svs-voicebank-release/releases/download/colamoon-zh-normal-v2/colamoon_zh-normal_v2.zip
+  version: v2
 luoying/ja-normal:
   asset: luoying_ja-normal_v1.zip
   published_at: '2026-12-29'
