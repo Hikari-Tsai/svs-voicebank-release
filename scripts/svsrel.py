@@ -21,6 +21,7 @@ Markdown 中由本工具管理的區塊：
 from __future__ import annotations
 
 import argparse
+import csv
 import datetime as dt
 import hashlib
 import os
@@ -469,6 +470,9 @@ def check_files(cfg: dict, bank_id: str) -> list[str]:
 
 def find_warnings(cfg: dict, bank_id: str) -> list[str]:
     warnings = []
+    version = get_bank(cfg, bank_id)["release"]["version"]
+    if not has_stats(bank_id, version):
+        warnings.append(f"experiments/{version}/data/ 缺少統計 CSV（{'、'.join(STATS_CSV)}），不會附上統計報告")
     note = str(get_bank(cfg, bank_id).get("status_note") or "")
     if "開發中" in note or "尚未" in note:
         warnings.append(f"status_note 仍是「{note}」，公開後文件會照樣顯示")
@@ -541,6 +545,85 @@ def install_guide(cfg: dict, state: dict, bank_id: str, entry: dict) -> str:
     return strip_markers(absolutize_links(text, path, cfg))
 
 
+STATS_CSV = ("segments.csv", "pitch_distribution.csv", "phoneme_distribution.csv")
+STATS_CHARTS = {"pitch_distribution": "音高分佈", "pitch_high_range": "高音區音符數",
+                "phoneme_distribution": "音素分佈", "segment_length": "段落長度"}
+
+
+def stats_dir(bank_id: str, version: str) -> Path:
+    return bank_dir(bank_id) / "experiments" / version
+
+
+def has_stats(bank_id: str, version: str) -> bool:
+    return all((stats_dir(bank_id, version) / "data" / name).exists() for name in STATS_CSV)
+
+
+def stats_report(cfg: dict, bank_id: str, version: str) -> str:
+    """用 experiments/<版本>/data 的 CSV 產生給使用者看的統計報告（STATS.md）。"""
+    exp = stats_dir(bank_id, version)
+
+    def rows(name: str) -> list[dict]:
+        with (exp / "data" / name).open(encoding="utf-8-sig", newline="") as f:
+            return list(csv.DictReader(f))
+
+    def url(path: Path) -> str:
+        return blob_url(cfg, path.relative_to(ROOT).as_posix())
+
+    segments, pitches, phonemes = (rows(name) for name in STATS_CSV)
+    pitches = sorted(((int(r["midi"]), r["note"], int(r["total_notes"]), float(r["total_seconds"]))
+                      for r in pitches if int(r["total_notes"])), key=lambda r: r[0])
+    sung = sum(r[3] for r in pitches)
+
+    def percentile(q: float) -> str:
+        acc = 0.0
+        for _, note, _, seconds in pitches:
+            acc += seconds
+            if acc >= sung * q:
+                return note
+        return pitches[-1][1]
+
+    lengths = [float(r["seconds"]) for r in segments]
+    counts = {r["phoneme"]: int(r["total_count"]) for r in phonemes}
+    rare = [f"`{p}`" for p, n in counts.items() if n < 5]
+    bank = get_bank(cfg, bank_id)
+    lines = [
+        f"# 統計報告：{bank['display_name']} {version}", "",
+        "這份報告說明聲庫使用了多少錄音、涵蓋哪些音高和發音，可以用來判斷哪些音域比較穩定。", "",
+        "## 總覽", "", "| 項目 | 數值 |", "|---|---|",
+        f"| 錄音句數 | {len(segments):,} 句 |",
+        f"| 總時長 | {sum(lengths) / 3600:.2f} 小時 |",
+        f"| 平均每句 | {sum(lengths) / len(lengths):.1f} 秒 |",
+        f"| 音符數 | {sum(r[2] for r in pitches):,} 個 |",
+        f"| 主要音域 | {percentile(0.005)}～{percentile(0.995)}（涵蓋 99% 的演唱時間） |",
+        f"| 音素種類 | {len(counts)} 種（含靜音和換氣） |", "",
+        "## 音高分佈", "", "| 音域 | 音符數 | 演唱時間 | 佔比 |", "|---|---|---|---|",
+    ]
+    for octave in sorted({r[0] // 12 for r in pitches}):
+        part = [r for r in pitches if r[0] // 12 == octave]
+        seconds = sum(r[3] for r in part)
+        name = octave - 1
+        lines.append(f"| C{name}～B{name} | {sum(r[2] for r in part):,} | {seconds:,.0f} 秒 | {seconds / sung:.1%} |")
+    high = [r for r in pitches if r[0] >= 72]
+    if high:
+        lines += ["", "**高音區（C5 以上）**：資料越少的音高，唱起來越可能不穩定。", "",
+                  "| 音高 | 音符數 | 演唱時間 |", "|---|---|---|"]
+        lines += [f"| {note} | {n:,} | {seconds:.1f} 秒 |" for _, note, n, seconds in high]
+    lines += ["", "## 發音", ""]
+    lines.append(f"出現少於 5 次、可能比較不穩定的音素：{'、'.join(rare)}。" if rare else "所有音素都至少出現 5 次。")
+    charts = [(title, exp / f"{key}_{version}.png") for key, title in STATS_CHARTS.items()]
+    charts = [(title, path) for title, path in charts if path.exists()]
+    if charts:
+        lines += ["", "## 圖表", ""]
+        for title, path in charts:
+            lines += [f"![{title}]({url(path)}?raw=true)", ""]
+    lines += ["", "## 原始資料", ""]
+    lines += [f"- [{name}]({url(exp / 'data' / name)})" for name in STATS_CSV]
+    if (exp / "EXPERIMENT.md").exists():
+        lines.append(f"- [完整實驗紀錄]({url(exp / 'EXPERIMENT.md')})")
+    lines += ["", "音高是由程式從錄音推算的，可能有少量誤判。", ""]
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(lines))
+
+
 def stamp_terms(text: str, cfg: dict, bank: dict, version: str, release_date: str) -> str:
     """在打包的規約標題下方押上版本與日期（一律採用 release 日期）。"""
     title, _, rest = text.partition("\n")
@@ -583,50 +666,115 @@ def readme_txt(cfg: dict, bank_id: str, bank: dict, version: str, release_date: 
     ])
 
 
+LANGUAGE_NAMES = {"ja": ("日文", "Japanese", "日本語"), "zh": ("中文", "Chinese", "中国語"), "en": ("英文", "English", "英語")}
+
+
 def release_notes(cfg: dict, bank_id: str, bank: dict, version: str, asset: str,
-                  terms_asset: str, digest: str, release_date: str) -> str:
+                  terms_asset: str, digest: str, release_date: str, stats: bool) -> str:
+    """GitHub Release 頁面的說明：中文、英文、日文三種語言。"""
+    license_, terms = blob_url(cfg, "LICENSE"), blob_url(cfg, "TERMS_OF_USE.md")
+    bank_terms = blob_url(cfg, f"voicebanks/{bank_id}/TERMS.md")
+    guide, third = blob_url(cfg, "docs/install-guide.md"), blob_url(cfg, "THIRD_PARTY_LICENSES.md")
+    openutau = "https://github.com/openutau/OpenUtau/releases"
+    name, singer, phonemizer = bank["name"], bank["singer"], bank["phonemizer"]
+    zh, en, ja = LANGUAGE_NAMES.get(bank["language"], (bank["language"],) * 3)
+    terms_version, effective = cfg["terms"]["version"], package_effective(cfg, release_date)
     return "\n".join([
-        f"## {bank['display_name']} {version}",
+        f"# {bank['display_name']} {version}",
         "",
         "> [!IMPORTANT]",
-        "> **按下下載，即表示你已閱讀並同意下列文件；不同意請勿下載。**",
-        f"> [LICENSE]({blob_url(cfg, 'LICENSE')})｜"
-        f"[聲庫使用規約]({blob_url(cfg, 'TERMS_OF_USE.md')})｜"
-        f"[個別規約]({blob_url(cfg, f'voicebanks/{bank_id}/TERMS.md')})",
+        "> **按下下載，即表示你已閱讀並同意 LICENSE、聲庫使用規約和個別規約；不同意請勿下載。**",
         ">",
-        "> By downloading, you confirm that you have read and agree to the documents above. "
-        "If you do not agree, do not download.",
+        "> **By downloading, you confirm that you have read and agree to the LICENSE, the Terms of Use and the "
+        "voicebank-specific terms. If you do not agree, do not download.**",
+        ">",
+        "> **ダウンロードした時点で、LICENSE、利用規約、個別規約を読み、同意したものとみなします。"
+        "同意しない場合はダウンロードしないでください。**",
+        ">",
+        f"> [LICENSE]({license_})｜[聲庫使用規約 / Terms of Use / 利用規約]({terms})｜"
+        f"[個別規約 / Voicebank terms / 個別規約]({bank_terms})",
         "",
-        f"- 發佈日期：{release_date}",
-        f"- 規約版本：{cfg['terms']['version']}（生效日：{package_effective(cfg, release_date)}）",
-        f"- 聲庫名稱：{bank['name']}",
-        f"- 歌手名稱：`{bank['singer']}`（{bank['framework']}，音素器 {bank['phonemizer']}）",
-        "- 個人非商業使用免費，不需申請。商業用途，以及法人或團體的使用，請依規約事先取得同意。",
-        f"- 來源標示：{bank['credit']}",
+        "## 中文",
         "",
-        "> 本聲庫合成的歌聲不是藝人本人演唱，發表作品時請清楚標示。",
+        f"「{name}」是由真實藝人授權製作的{zh}歌聲合成聲庫。輸入旋律和歌詞，它就會唱出來。"
+        "**個人非商業使用免費，不需申請。**",
         "",
         "### 安裝",
         "",
-        "1. 安裝最新版 [OpenUtau](https://github.com/openutau/OpenUtau/releases)。",
+        f"1. 安裝最新版 [OpenUtau]({openutau})。",
         f"2. 下載 `{asset}`，不用解壓縮，直接拖進 OpenUtau 視窗。",
-        f"3. 歌手選擇 `{bank['singer']}`，音素器選擇 **{bank['phonemizer']}**。",
+        f"3. 歌手選擇 `{singer}`，音素器選擇 **{phonemizer}**。",
         "",
-        f"完整步驟與疑難排解見 `INSTALL.md` 或[線上安裝教學]({blob_url(cfg, 'docs/install-guide.md')})。",
+        f"詳細步驟見 `INSTALL.md` 或[線上安裝教學]({guide})。",
         "",
-        "### 檔案",
+        "### 使用規則",
         "",
-        "| 檔案 | 說明 |",
+        "- 發表作品時請標示來源，並說明這是合成的歌聲，不是藝人本人演唱。",
+        "- 請勿轉傳或販售聲庫檔案、冒充藝人本人，或用於 AI 訓練。",
+        "- 請勿用於政治、宗教、成人、仇恨或其他可能損害藝人名譽的內容。",
+        "- 商業用途，以及法人或團體的使用，請依規約事先取得同意。",
+        "",
+        "## English",
+        "",
+        f"\"{name}\" is a {en} singing voicebank made with the authorization of the real artist behind the voice. "
+        "Enter a melody and lyrics, and it sings them. "
+        "**Free for personal, non-commercial use. No application needed.**",
+        "",
+        "### Installation",
+        "",
+        f"1. Install the latest version of [OpenUtau]({openutau}).",
+        f"2. Download `{asset}` and drag it into the OpenUtau window without unzipping it.",
+        f"3. Select `{singer}` as the singer and **{phonemizer}** as the phonemizer.",
+        "",
+        "### Rules",
+        "",
+        "- Credit the voicebank, and make clear that the vocals are synthesized and not sung by the artist.",
+        "- Do not redistribute or sell the voicebank files, impersonate the artist, or use them for AI training.",
+        "- Do not use it for political, religious, adult or hateful content, or anything that may harm the artist's "
+        "reputation.",
+        "- Commercial use, and use by companies or organizations, requires prior permission as set out in the terms.",
+        "",
+        "## 日本語",
+        "",
+        f"「{name}」は、実在のアーティストの許諾を得て制作された{ja}の歌声合成ライブラリです。"
+        "メロディーと歌詞を入力すると歌います。**個人の非商用利用は無料で、申請は不要です。**",
+        "",
+        "### インストール",
+        "",
+        f"1. 最新版の [OpenUtau]({openutau}) をインストールします。",
+        f"2. `{asset}` をダウンロードし、解凍せずに OpenUtau のウィンドウへドラッグします。",
+        f"3. シンガーに `{singer}`、音素器（Phonemizer）に **{phonemizer}** を選択します。",
+        "",
+        "### 利用ルール",
+        "",
+        "- 作品を公開する際はクレジットを表記し、合成音声であり、アーティスト本人の歌唱ではないことを明示してください。",
+        "- ライブラリの再配布や販売、本人へのなりすまし、AI 学習への利用は禁止です。",
+        "- 政治、宗教、成人向け、ヘイトに関する内容や、アーティストの名誉を損なうおそれのある内容には使用できません。",
+        "- 商用利用、および法人・団体による利用は、規約に従って事前に許可を得てください。",
+        "",
+        "---",
+        "",
+        "**來源標示 / Credit / クレジット表記**",
+        "",
+        f"> {bank['credit']}",
+        "",
+        "| 檔案 / File / ファイル | 說明 / Description / 説明 |",
         "|---|---|",
-        f"| `{asset}` | 聲庫包，內含 LICENSE.txt、規約、安裝教學和 readme.txt（**下載即表示同意使用條款**） |",
-        "| `INSTALL.md` | 安裝教學 |",
-        "| `TERMS_OF_USE.md` | 聲庫使用規約（共通條款） |",
-        f"| `{terms_asset}` | 本聲庫的個別規約 |",
-        "| `SHA256SUMS` | 雜湊值 |",
+        f"| `{asset}` | 聲庫 / Voicebank / 歌声ライブラリ |",
+        "| `INSTALL.md` | 安裝教學 / Installation guide / インストール方法 |",
+        *(["| `STATS.md` | 統計報告 / Statistics report / 統計レポート |"] if stats else []),
+        "| `TERMS_OF_USE.md` | 聲庫使用規約 / Terms of Use / 利用規約 |",
+        f"| `{terms_asset}` | 個別規約 / Voicebank-specific terms / 個別規約 |",
+        "| `SHA256SUMS` | 雜湊值 / Checksums / ハッシュ値 |",
         "",
-        f"聲庫包內的第三方元件依各自的原授權提供，詳見 [第三方元件授權]({blob_url(cfg, 'THIRD_PARTY_LICENSES.md')})。",
+        f"- 發佈日期 / Released / 公開日：{release_date}",
+        f"- 規約版本 / Terms version / 規約バージョン：{terms_version}（{effective}）",
+        f"- 第三方元件 / Third-party components / 第三者コンポーネント：[THIRD_PARTY_LICENSES]({third})",
+        f"- SHA-256：`{digest}`",
         "",
-        f"SHA-256：`{digest}`",
+        "以上為簡化說明，各語言版本與規約有出入時，以中文版規約為準。<br>",
+        "This page is a summary. If it differs from the terms, the Chinese version of the terms prevails.<br>",
+        "このページは要約です。規約と相違がある場合は、中国語版の規約が優先します。",
         "",
     ])
 
@@ -683,6 +831,7 @@ def build_package(cfg: dict, state: dict, bank_id: str) -> dict:
     terms_common = packaged(ROOT / "TERMS_OF_USE.md")
     terms_bank = packaged(bdir / "TERMS.md")
     guide = install_guide(cfg, state, bank_id, entry)
+    stats = stats_report(cfg, bank_id, version) if has_stats(bank_id, version) else None
     extras = {
         f"{root_dir}/LICENSE.txt": (ROOT / "LICENSE").read_text(encoding="utf-8"),
         f"{root_dir}/TERMS_OF_USE.md": terms_common,
@@ -690,6 +839,8 @@ def build_package(cfg: dict, state: dict, bank_id: str) -> dict:
         f"{root_dir}/INSTALL.md": guide,
         f"{root_dir}/readme.txt": readme_txt(cfg, bank_id, bank, version, release_date),
     }
+    if stats:
+        extras[f"{root_dir}/STATS.md"] = stats
     out = dist / asset
     with zipfile.ZipFile(source) as zin:
         clash = set(zin.namelist()).intersection(extras)
@@ -708,15 +859,17 @@ def build_package(cfg: dict, state: dict, bank_id: str) -> dict:
         (dist / "TERMS_OF_USE.md", terms_common),
         (dist / terms_asset, terms_bank),
         (dist / "INSTALL.md", guide),
+        *([(dist / "STATS.md", stats)] if stats else []),
         (dist / "SHA256SUMS", f"{digest} *{asset}\n"),
-        (notes, release_notes(cfg, bank_id, bank, version, asset, terms_asset, digest, release_date)),
+        (notes, release_notes(cfg, bank_id, bank, version, asset, terms_asset, digest, release_date,
+                              stats=bool(stats))),
     ):
         path.write_text(content, encoding="utf-8", newline="\n")
     print(f"發行包：{out.relative_to(ROOT).as_posix()}（{out.stat().st_size / 1e6:.1f} MB）")
     print(f"SHA-256：{digest}")
     return {"entry": entry, "tag": tag, "title": f"{bank['display_name']} {version}", "notes": notes,
             "files": [out, dist / "TERMS_OF_USE.md", dist / terms_asset, dist / "INSTALL.md",
-                      dist / "SHA256SUMS"]}
+                      *([dist / "STATS.md"] if stats else []), dist / "SHA256SUMS"]}
 
 
 def upload_draft(cfg: dict, pkg: dict, exists: bool) -> None:

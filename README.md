@@ -92,6 +92,7 @@
 | [`voicebanks.yaml`](voicebanks.yaml) | 填寫版本、檔名、狀態、權利人和使用範圍等設定 |
 | 該聲庫的 `CHANGELOG.md` | 新增 `## <版本>` 段落，寫下這版的差異 |
 | 該聲庫的 `VOICEBANK.md`、`TERMS.md` | 出新版本時，更新版本表和適用版本 |
+| 該聲庫的 `experiments/<版本>/data/` | 放入統計 CSV，發佈時會自動產生統計報告 |
 | [`TERMS_OF_USE.md`](TERMS_OF_USE.md) | 只有規約改變時才修改，並更新 `voicebanks.yaml` 裡的規約版本 |
 
 聲庫一覽、下載連結和發佈日期會自動更新，不用手動修改。
