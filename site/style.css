@@ -124,7 +124,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--star);curso
 .bars button{flex:1;height:100%;padding:0 1px;border:0;background:none;display:flex;align-items:flex-end;min-width:0}
 .bars i{display:block;width:100%;min-height:3px;border-radius:4px 4px 0 0;background:var(--night);transition:background-color .1s}
 .bars .in i{background:var(--berry)}
-.bars button:hover i,.bars button.hit i{background:var(--star);outline:2px solid var(--ink)}
+.bars button:hover i,.bars button.hit i{background:var(--star)}.bars button:focus-visible{outline:none}
 .ticks{display:flex;justify-content:space-between;font-size:13px}
 .go{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:28px}
 .go .btn{background:var(--night);color:#fff;min-height:54px;font-size:18px}
