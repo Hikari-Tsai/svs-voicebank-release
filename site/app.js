@@ -9,14 +9,13 @@ const link = (url, text) => `<a href="${esc(url)}">${esc(text)}</a>`;
 /* ---- 文字：中文寫在 index.html，這裡放英文、日文，以及由程式組出的句子 ---- */
 const T = {
 zh: {uses:{non_commercial:['非商業作品','個人投稿、同好分享'], platform_revenue:['平台收益','廣告分潤、贊助'], commercial_release:['商業發行','串流上架、CD、下載販售']}, usesH:'可以怎麼用', usesMore:'詳見個別規約', may:{yes:'可以', ask:'需取得授權', no:'不可以', null:'未定'},
-  step:(n,m)=>`第 ${n} / ${m} 步`, loA:'最低音', hiA:'最高音', semis:n=>`${n} 個半音`, fitOk:'原調就能唱', fitShift:n=>`${n > 0 ? '升' : '降'} ${Math.abs(n)} 個半音就能唱`, fitWide:n=>`比建議音域寬 ${n} 個半音，建議調整旋律`, apply:'套用移調', fitSoon:'製作中', copy:'複製來源標示', copied:'已複製', creditFor:'選擇聲庫', usesA:'選擇使用情境', ans:{ok:'可以', ask:'請先取得同意', no:'不可以', bank:'看個別規約'}, basis:'依據：', readTerms:'閱讀共通條款', toContact:'查看聯絡窗口', toBanks:'選擇聲庫，查看個別規約',
+  loA:'最低音', hiA:'最高音', semis:n=>`${n} 個半音`, fitOk:'原調就能唱', fitShift:n=>`${n > 0 ? '升' : '降'} ${Math.abs(n)} 個半音就能唱`, fitWide:n=>`比建議音域寬 ${n} 個半音，建議調整旋律`, apply:'套用移調', fitSoon:'製作中', copy:'複製來源標示', copied:'已複製', creditFor:'選擇聲庫', usesA:'選擇使用情境', ans:{ok:'可以', ask:'請先取得同意', no:'不可以', bank:'看個別規約'}, basis:'依據：', readTerms:'閱讀共通條款', toContact:'查看聯絡窗口', toBanks:'選擇聲庫，查看個別規約',
   pause:'暫停動畫', resume:'播放動畫', title:'虛擬歌手聲庫計畫｜SVS Voicebank Release', menu:'網站選單', livePlay:'播放作曲直播片段', stars:n=>`在 GitHub 給我星星，目前 ${n} 顆`, pick:'選擇要和 OpenUtau 比較的軟體', item:'項目', cmpNote:d=>`資料整理於 ${d}，價格與功能以各家官方網站為準。各產品名稱與標誌屬於各自的權利人。`, singer:'歌手名稱', phonemizer:'音素器', lang:'演唱語言', range:'建議音域', version:'版本',
   by:a=>`聲音提供：${a}`, go:'前往下載頁', soon:'製作中，尚未提供下載', agree:'下載前，請先在 Release 頁面閱讀並同意規約。', limit:'本聲庫另外規定：', terms:'個別規約', more:'詳細介紹',
   chart:'錄音資料的音高分佈', tip:(n,s)=>`${n}：${s} 秒`, tipNone:'點長條可以看錄音秒數', art:(b,o)=>`「${b}」立繪的著作權屬於${o}。© ${o}`, none:'尚未公布', site:'官方網頁', none2:'目前還沒有聲庫。',
   license:'LICENSE', common:'聲庫使用規約', guide:'安裝教學', third:'第三方元件授權（中文）', releases:'所有版本'},
 en: {uses:{non_commercial:['Non-commercial works','personal posts, sharing with fellow fans'], platform_revenue:['Platform revenue','ad revenue, viewer support'], commercial_release:['Commercial release','streaming, CDs, paid downloads']}, usesH:'What you can do', usesMore:'See the voicebank-specific terms', may:{yes:'Allowed', ask:'Permission required', no:'Not allowed', null:'Undecided'},
-  step:(n,m)=>`Step ${n} of ${m}`, loA:'Lowest note', hiA:'Highest note', semis:n=>`${n} semitone${n === 1 ? '' : 's'}`, fitOk:'Fits in the original key', fitShift:n=>`Fits if moved ${n > 0 ? 'up' : 'down'} ${Math.abs(n)} semitone${Math.abs(n) === 1 ? '' : 's'}`, fitWide:n=>`${n} semitone${n === 1 ? '' : 's'} wider than the recommended range; consider adjusting the melody`, apply:'Transpose', fitSoon:'In production', copy:'Copy the credit', copied:'Copied', creditFor:'Choose a voicebank', usesA:'Choose a use', ans:{ok:'Yes', ask:'Ask for consent first', no:'No', bank:'Check the specific terms'}, basis:'Based on: ', readTerms:'Read the Common Terms', toContact:'See the contacts', toBanks:'Choose a voicebank to see its terms',
-  stepL:'Drag to see it take shape',
+  loA:'Lowest note', hiA:'Highest note', semis:n=>`${n} semitone${n === 1 ? '' : 's'}`, fitOk:'Fits in the original key', fitShift:n=>`Fits if moved ${n > 0 ? 'up' : 'down'} ${Math.abs(n)} semitone${Math.abs(n) === 1 ? '' : 's'}`, fitWide:n=>`${n} semitone${n === 1 ? '' : 's'} wider than the recommended range; consider adjusting the melody`, apply:'Transpose', fitSoon:'In production', copy:'Copy the credit', copied:'Copied', creditFor:'Choose a voicebank', usesA:'Choose a use', ans:{ok:'Yes', ask:'Ask for consent first', no:'No', bank:'Check the specific terms'}, basis:'Based on: ', readTerms:'Read the Common Terms', toContact:'See the contacts', toBanks:'Choose a voicebank to see its terms',
   fitH:'Who can sing your song?', fitP:'Drag the two dots to set the lowest and highest notes of your song, and see whether each voicebank can reach them or needs a different key.', fitSong:'Your song', fitNote:'Estimated from each voicebank\'s recommended range. Notes slightly outside it can usually be sung, but the tone may be less stable.',
   creditL:'Example credit to paste into your description', useH:'Can I use it for this?', useP:'Choose a situation to see what the terms say.',
   pause:'Pause animations', resume:'Play animations', title:'Virtual Singer Voicebank Project | SVS Voicebank Release', menu:'Site menu', livePlay:'Play the songwriting stream clip', star:'Star', stars:n=>`Star on GitHub, current stars: ${n}`, pick:'Choose software to compare with OpenUtau', item:'Item', cmpNote:d=>`As of ${d}. See each official website for current prices and features. Product names and logos belong to their respective owners.`, singer:'Singer name', phonemizer:'Phonemizer', lang:'Sings in', range:'Recommended range', version:'Version',
@@ -54,8 +53,7 @@ en: {uses:{non_commercial:['Non-commercial works','personal posts, sharing with 
   contactH:'For licensing and reports, contact the artist\'s team', contactP:'For commercial licensing, use by companies or organizations, and reports of unauthorized distribution or infringement, contact the artist\'s management team or company.',
   foot1:'All voicebanks are formally commissioned by the artists or their management and are not fan works. Please respect intellectual property rights and follow the terms of use.', foot2:'This page is a summary. If it differs from the terms, the Traditional Chinese version of the terms prevails.', foot3:'This is a free project. Voicebanks can be downloaded free of charge, but their use is subject to the terms, and the original commissioning teams reserve all rights.'},
 ja: {uses:{non_commercial:['非商用作品','個人投稿、同好間での共有'], platform_revenue:['プラットフォーム収益','広告収入、投げ銭など'], commercial_release:['商業リリース','ストリーミング配信、CD、ダウンロード販売']}, usesH:'できること', usesMore:'詳しくは個別規約へ', may:{yes:'可', ask:'事前の許諾が必要', no:'不可', null:'未定'},
-  step:(n,m)=>`${n} / ${m} ステップ`, loA:'最低音', hiA:'最高音', semis:n=>`${n} 半音`, fitOk:'原曲キーで歌えます', fitShift:n=>`${Math.abs(n)} 半音${n > 0 ? '上げる' : '下げる'}と歌えます`, fitWide:n=>`推奨音域より ${n} 半音広いため、メロディーの調整をおすすめします`, apply:'移調する', fitSoon:'制作中', copy:'クレジットをコピー', copied:'コピーしました', creditFor:'ライブラリを選ぶ', usesA:'使い方を選ぶ', ans:{ok:'できます', ask:'事前に同意が必要です', no:'できません', bank:'個別規約を確認'}, basis:'根拠：', readTerms:'共通規約を読む', toContact:'連絡窓口を見る', toBanks:'ライブラリを選んで個別規約を見る',
-  stepL:'動かして生成の過程を見る',
+  loA:'最低音', hiA:'最高音', semis:n=>`${n} 半音`, fitOk:'原曲キーで歌えます', fitShift:n=>`${Math.abs(n)} 半音${n > 0 ? '上げる' : '下げる'}と歌えます`, fitWide:n=>`推奨音域より ${n} 半音広いため、メロディーの調整をおすすめします`, apply:'移調する', fitSoon:'制作中', copy:'クレジットをコピー', copied:'コピーしました', creditFor:'ライブラリを選ぶ', usesA:'使い方を選ぶ', ans:{ok:'できます', ask:'事前に同意が必要です', no:'できません', bank:'個別規約を確認'}, basis:'根拠：', readTerms:'共通規約を読む', toContact:'連絡窓口を見る', toBanks:'ライブラリを選んで個別規約を見る',
   fitH:'あなたの曲は誰が歌える？', fitP:'2つの丸を動かして曲の最低音と最高音を決めると、各ライブラリで歌えるか、移調が必要かがわかります。', fitSong:'あなたの曲', fitNote:'各ライブラリの推奨音域をもとにした目安です。少し外れた音も歌えることが多いですが、声が不安定になる場合があります。',
   creditL:'クレジットの例。作品の説明欄に貼り付けられます', useH:'この使い方はできる？', useP:'使い方を選ぶと、規約での扱いを確認できます。',
   pause:'アニメーションを停止', resume:'アニメーションを再生', title:'バーチャルシンガー歌声ライブラリ計画｜SVS Voicebank Release', menu:'サイトメニュー', livePlay:'作曲配信のクリップを再生', star:'スター', stars:n=>`GitHub でスターを付ける、現在のスター数 ${n}`, pick:'OpenUtau と比較するソフトを選ぶ', item:'項目', cmpNote:d=>`${d}時点の情報です。最新の価格と機能は各公式サイトをご確認ください。製品名とロゴは各権利者に帰属します。`, singer:'シンガー名', phonemizer:'音素器', lang:'歌唱言語', range:'推奨音域', version:'バージョン',
@@ -164,10 +162,12 @@ svg.addEventListener('pointerup', e => {
 svg.addEventListener('pointercancel', () => { drag = null; drawRoll(); });
 
 /* ---- 從雜訊到歌聲：把捲簾上的旋律畫成頻譜，再依步數混入雜訊 ---- */
-const diff = $('#diff'), step = $('#step'), DW = diff.width, DH = diff.height, noise = Float32Array.from({length: DW * DH}, () => Math.random());
+const STEPS = 20, HOLD = 14;                 // 算完後停留幾格，再從雜訊重新開始
+let step = STEPS, seen = false;
+const diff = $('#diff'), DW = diff.width, DH = diff.height, noise = Float32Array.from({length: DW * DH}, () => Math.random());
 const COLORS = [[23,17,47],[70,59,128],[168,31,98],[255,184,210],[255,212,59]];
 function drawDiff() {
-  const max = +step.max, a = (step.value / max) ** 1.3, ctx = diff.getContext('2d'), img = ctx.createImageData(DW, DH);
+  const a = (Math.min(step, STEPS) / STEPS) ** 1.3, ctx = diff.getContext('2d'), img = ctx.createImageData(DW, DH);
   for (let x = 0; x < DW; x++) {
     const at = x / DW * COLS, n = noteAt(at), inside = n ? Math.min(1, (at - n[0]) * 5, (n[0] + n[2] - at) * 5) : 0, base = n ? 5.5 + (ROWS - n[1]) * .75 + Math.sin(x * .75) * .16 * Math.min(1, at - n[0]) : 0;
     for (let y = 0; y < DH; y++) {
@@ -180,17 +180,13 @@ function drawDiff() {
     }
   }
   ctx.putImageData(img, 0, 0);
-  $('#stepN').textContent = t.step(step.value, max); step.setAttribute('aria-valuetext', t.step(step.value, max));
 }
-let auto = null;
-const stopAuto = () => { clearInterval(auto); auto = null; };
-step.addEventListener('input', () => { stopAuto(); drawDiff(); });
-new IntersectionObserver(([e], io) => {
-  if (!e.isIntersecting) return;
-  io.disconnect(); if (still) return;
-  step.value = 0; drawDiff();
-  auto = setInterval(() => { step.value = +step.value + 1; drawDiff(); if (step.value === step.max) stopAuto(); }, 130);
-}, {threshold: .6}).observe(diff);
+new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(diff);
+setInterval(() => {                          // 看得到時才播放；按下「暫停動畫」就停在完成的畫面
+  if (still) { if (step !== STEPS) { step = STEPS; drawDiff(); } return; }
+  if (!seen || document.hidden) return;
+  step = (step + 1) % (STEPS + HOLD); if (step <= STEPS) drawDiff();
+}, 130);
 
 /* ---- 聲庫：資料來自 voicebanks.js，由發佈程式產生 ---- */
 const fit = b => `object-fit:${b.image.width > b.image.height ? 'cover' : 'contain'}`;

@@ -78,8 +78,6 @@ button{font:inherit;cursor:pointer}
 .gif{aspect-ratio:3/2;border-radius:18px;overflow:hidden;background:#211a45}
 .gif img{width:100%;height:100%;object-fit:cover}
 .gif canvas{width:100%;height:100%;display:block}
-.denoise{display:grid;grid-template-columns:1fr auto;gap:2px 12px;margin-top:14px;font-size:15px}.denoise output{font-weight:700;color:var(--star);font-variant-numeric:tabular-nums}
-.denoise input{grid-column:1/-1}
 input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--star);cursor:pointer}
 .what .gif{outline:2px solid var(--line)}
 .what .intro+.intro{margin-top:10px}

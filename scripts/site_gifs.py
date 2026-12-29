@@ -86,24 +86,41 @@ def blend(c1: str, c2: str, t: float) -> str:
 
 # ---------------------------------------------------------------- 各個動畫（t：0～1）
 
+def mic(p: Pen, x: float, y: float) -> None:
+    """錄音室的電容式麥克風。x 是中心，y 是頂端。"""
+    w, h, grille = 60, 104, 58                           # 寬、高、上半部網罩的高度
+    body = Pen(PINK)                                     # 先畫在另一張圖上，再裁成膠囊形，邊緣才會整齊
+    body.rect(x - w / 2, y, w, grille, "#ffe3ed")
+    for k in range(-8, 9):
+        body.line([(x + k * 11 - 40, y - 10), (x + k * 11 + 40, y + 70)], "#e39ab9", 2)
+        body.line([(x + k * 11 + 40, y - 10), (x + k * 11 - 40, y + 70)], "#e39ab9", 2)
+    body.rect(x - w / 2, y + grille, w, h, PINK)
+    body.rect(x + w / 2 - 13, y + grille, 13, h, "#f29cbf")
+    body.rect(x - w / 2, y + grille - 4, w, 8, WHITE)
+    body.circle(x, y + grille + 20, 5, STAR)
+    mask = Image.new("L", p.im.size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle([(x - w / 2) * K, y * K, (x + w / 2) * K, (y + h) * K], w / 2 * K, 255)
+    p.im.paste(body.im, (0, 0), mask)
+    r, cy, s = 46, y + 70, 6                             # U 形支架：半徑、圓心高度、粗細
+    p.arc(x, cy, r, 0, 180, WHITE, s)
+    for side in (-1, 1):
+        p.line([(x + side * (r - s / 2), cy - 14), (x + side * (r - s / 2), cy)], WHITE, s)
+    p.line([(x, cy + r - s / 2), (x, y + 166)], WHITE, s)
+    p.rect(x - 34, y + 163, 68, 9, WHITE, 4.5)
+
+
 def record(t: float) -> Pen:
     """歌手的聲音被錄下來，切成一段一段放進聲庫。"""
     p = Pen()
-    for i in range(3):
+    for i in range(3):                                   # 歌聲從左邊傳向麥克風
         q = (t * 2 + i / 3) % 1
-        p.arc(92, 128, 46 + q * 46, -50, 50, blend(SKY, NIGHT, q), 4)
-    p.rect(66, 74, 52, 92, PINK, 26)
-    p.rect(66, 74, 20, 92, "#ffd0e1", 10)
-    for y in (100, 116, 132):
-        p.line([(78, y), (106, y)], "#d97fa5", 3)
-    p.arc(92, 138, 42, 0, 180, WHITE, 6)
-    p.line([(92, 180), (92, 226)], WHITE, 6)
-    p.line([(64, 228), (120, 228)], WHITE, 7)
+        p.arc(mix(-26, 14, q), 112, 50, -34, 34, blend(NIGHT, SKY, math.sin(q * math.pi)), 5)
+    mic(p, 128, 60)
     rnd = random.Random(4)
     amp = [rnd.uniform(.25, 1) for _ in range(12)]
     for i in range(8):                                   # 由麥克風飄向聲庫的片段
         q = (t + i / 8) % 1
-        x, y = mix(172, 372, q), 128 + math.sin(q * math.pi) * -34 + ease((q - .72) / .28) * 78
+        x, y = mix(188, 372, q), 128 + math.sin(q * math.pi) * -34 + ease((q - .72) / .28) * 78
         size = 1 - ease((q - .84) / .16) * .7
         for j in range(5):
             h = 34 * amp[(i + j) % 12] * size * (.75 + .25 * math.sin((t * 6 + j / 3) * math.tau))
