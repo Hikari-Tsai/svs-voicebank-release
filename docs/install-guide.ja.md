@@ -3,8 +3,8 @@
 **言語**：[繁體中文](install-guide.md)｜[English](install-guide.en.md)｜日本語
 
 <!--auto:install-notice-->
-> [!NOTE]
-> **ライブラリはまだダウンロードできません。** 本ガイドは公開後にご利用ください。
+> [!IMPORTANT]
+> ダウンロードリンクは下の表にあります。**ダウンロードした時点で、[LICENSE](../LICENSE.ja.txt)、[利用規約](../TERMS_OF_USE.ja.md)、個別規約を読み、同意したものとみなします。同意しない場合はダウンロードしないでください。**
 <!--/auto:install-notice-->
 
 ご利用の前に、[歌声ライブラリ利用規約](../TERMS_OF_USE.ja.md)をお読みください。
@@ -41,7 +41,7 @@
 <!--auto:install-table-->
 | ライブラリ | シンガー名 | 音素器 | ボコーダー | 推奨音域 | ダウンロード |
 |---|---|---|---|---|---|
-| [月洛櫻](../voicebanks/luoying/ja-normal/VOICEBANK.md) | `月洛櫻` | DIFFS JA | 内蔵（別途インストール不要） | G3～D5 | 未公開（公開準備中） |
+| [月洛櫻](../voicebanks/luoying/ja-normal/VOICEBANK.md) | `月洛櫻` | DIFFS JA | 内蔵（別途インストール不要） | G3～D5 | [luoying_ja-normal_v1.zip](https://github.com/Hikari-Tsai/svs-voicebank-release/releases/download/luoying-ja-normal-v1/luoying_ja-normal_v1.zip)（ダウンロードした時点で規約に同意したものとみなします） |
 | [犬音多帕](../voicebanks/topa/ja-normal/VOICEBANK.md) | `Topa_ja_v2` | DIFFS JA | 内蔵（別途インストール不要） | A2～F5 | 未公開 |
 <!--/auto:install-table-->
 

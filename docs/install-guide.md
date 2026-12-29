@@ -3,8 +3,8 @@
 **語言**：繁體中文｜[English](install-guide.en.md)｜[日本語](install-guide.ja.md)
 
 <!--auto:install-notice-->
-> [!NOTE]
-> **聲庫包目前尚未提供下載。** 本教學供日後開放下載時使用。
+> [!IMPORTANT]
+> 各聲庫的下載連結見下方表格。**按下下載，即表示你已閱讀並同意 [LICENSE](../LICENSE)、[聲庫使用規約](../TERMS_OF_USE.md)和個別規約；不同意請勿下載。**
 <!--/auto:install-notice-->
 
 使用前請先閱讀 [聲庫使用規約](../TERMS_OF_USE.md)。
@@ -41,7 +41,7 @@
 <!--auto:install-table-->
 | 聲庫 | 歌手名稱 | 音素器 | 聲碼器 | 建議音域 | 下載 |
 |---|---|---|---|---|---|
-| [月洛櫻](../voicebanks/luoying/ja-normal/VOICEBANK.md) | `月洛櫻` | DIFFS JA | 內建，不需另外安裝 | G3～D5 | 尚未提供下載（發佈準備中） |
+| [月洛櫻](../voicebanks/luoying/ja-normal/VOICEBANK.md) | `月洛櫻` | DIFFS JA | 內建，不需另外安裝 | G3～D5 | [luoying_ja-normal_v1.zip](https://github.com/Hikari-Tsai/svs-voicebank-release/releases/download/luoying-ja-normal-v1/luoying_ja-normal_v1.zip)（按下下載即表示同意使用規約） |
 | [犬音多帕](../voicebanks/topa/ja-normal/VOICEBANK.md) | `Topa_ja_v2` | DIFFS JA | 內建，不需另外安裝 | A2～F5 | 尚未提供下載 |
 <!--/auto:install-table-->
 

@@ -1,9 +1,10 @@
 # 由 scripts/svsrel.py 自動產生，請不要手動修改。
 luoying/ja-normal:
   asset: luoying_ja-normal_v1.zip
+  published_at: '2026-12-29'
   released_at: '2026-12-29'
-  sha256: d9c82b9b19350ebe9c166c9deef4596807b2086eef9880f39c8d3e6f84575c87
-  status: draft
+  sha256: b4bb53edd34b305840f98b7e7af6e80041128f9415afa145e461472bdcd1ac38
+  status: public
   tag: luoying-ja-normal-v1
   url: https://github.com/Hikari-Tsai/svs-voicebank-release/releases/download/luoying-ja-normal-v1/luoying_ja-normal_v1.zip
   version: v1

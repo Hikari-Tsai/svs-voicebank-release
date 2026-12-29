@@ -20,9 +20,11 @@
 
 <!--auto:readme-notice-->
 > [!NOTE]
-> **聲庫包目前尚未提供下載。**
-> 開放下載的時間另行公告。開放後，個人非商業使用免費，不需申請。
-> 安裝方式已先整理在 [聲庫安裝教學](docs/install-guide.md)。
+> **已開放下載的聲庫，請見下方〈聲庫一覽〉。**
+> 聲庫包放在 [GitHub Releases](https://github.com/Hikari-Tsai/svs-voicebank-release/releases)，不在倉庫內。
+> 個人非商業使用免費，不需申請。
+> **按下下載，即表示你已閱讀並同意 [LICENSE](LICENSE)、[聲庫使用規約](TERMS_OF_USE.md)和個別規約。**
+> 安裝方式見 [聲庫安裝教學](docs/install-guide.md)。
 <!--/auto:readme-notice-->
 
 ## 什麼是聲庫
@@ -45,7 +47,7 @@
 <!--auto:catalog-->
 | 聲庫名稱 | 聲庫 ID | 藝人 | 委託單位 | 語言 | 合成框架 | 版本 | 規約 | 狀態 |
 |---|---|---|---|---|---|---|---|---|
-| [月洛櫻](voicebanks/luoying/ja-normal/VOICEBANK.md) | `luoying/ja-normal` | 月洛櫻（luoying） | 月洛櫻/蕾兒娛樂 | ja | DiffSinger | v1 | [個別規約](voicebanks/luoying/ja-normal/TERMS.md)（[EN](voicebanks/luoying/ja-normal/TERMS.en.md)｜[日本語](voicebanks/luoying/ja-normal/TERMS.ja.md)） | 正式版；**尚未提供下載**（發佈準備中） |
+| [月洛櫻](voicebanks/luoying/ja-normal/VOICEBANK.md) | `luoying/ja-normal` | 月洛櫻（luoying） | 月洛櫻/蕾兒娛樂 | ja | DiffSinger | v1 | [個別規約](voicebanks/luoying/ja-normal/TERMS.md)（[EN](voicebanks/luoying/ja-normal/TERMS.en.md)｜[日本語](voicebanks/luoying/ja-normal/TERMS.ja.md)） | 正式版；[**前往下載**](https://github.com/Hikari-Tsai/svs-voicebank-release/releases/tag/luoying-ja-normal-v1) |
 | [犬音多帕](voicebanks/topa/ja-normal/VOICEBANK.md) | `topa/ja-normal` | 多帕（topa） | 〈未定〉 | ja | DiffSinger | v2 | [個別規約](voicebanks/topa/ja-normal/TERMS.md)（[EN](voicebanks/topa/ja-normal/TERMS.en.md)｜[日本語](voicebanks/topa/ja-normal/TERMS.ja.md)） | 開發中（v2 尚未試唱評估）；**尚未提供下載** |
 <!--/auto:catalog-->
 

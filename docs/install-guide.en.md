@@ -3,8 +3,8 @@
 **Language**: [繁體中文](install-guide.md) | English | [日本語](install-guide.ja.md)
 
 <!--auto:install-notice-->
-> [!NOTE]
-> **The voicebanks are not available for download yet.** This guide is for use once they are released.
+> [!IMPORTANT]
+> Download links are in the table below. **By downloading, you confirm that you have read and agree to the [LICENSE](../LICENSE.en.txt), the [Terms of Use](../TERMS_OF_USE.en.md) and the voicebank-specific terms. If you do not agree, do not download.**
 <!--/auto:install-notice-->
 
 Please read the [Voicebank Terms of Use](../TERMS_OF_USE.en.md) before use.
@@ -41,7 +41,7 @@ That's it.
 <!--auto:install-table-->
 | Voicebank | Singer name | Phonemizer | Vocoder | Recommended range | Download |
 |---|---|---|---|---|---|
-| [月洛櫻](../voicebanks/luoying/ja-normal/VOICEBANK.md) | `月洛櫻` | DIFFS JA | Built in; no separate installation needed | G3～D5 | Not available yet (release in preparation) |
+| [月洛櫻](../voicebanks/luoying/ja-normal/VOICEBANK.md) | `月洛櫻` | DIFFS JA | Built in; no separate installation needed | G3～D5 | [luoying_ja-normal_v1.zip](https://github.com/Hikari-Tsai/svs-voicebank-release/releases/download/luoying-ja-normal-v1/luoying_ja-normal_v1.zip) (by downloading, you agree to the terms) |
 | [犬音多帕](../voicebanks/topa/ja-normal/VOICEBANK.md) | `Topa_ja_v2` | DIFFS JA | Built in; no separate installation needed | A2～F5 | Not available yet |
 <!--/auto:install-table-->
 
