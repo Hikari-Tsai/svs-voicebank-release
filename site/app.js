@@ -44,7 +44,7 @@ en: {pause:'Pause animations', resume:'Play animations', title:'Virtual Singer V
   askH:'Ask for permission first', askP:'Commercial releases, advertising and other commercial use, and any use by companies or organizations. Platform revenue from videos or live streams needs no application where the voicebank-specific terms allow it.',
   fan:'Fan art is welcome. Newly created, non-profit works based on a voicebank character that are published for free need no application. Some voicebanks have additional limits, so check the voicebank-specific terms.',
   contactH:'For licensing and reports, contact the artist\'s team', contactP:'For commercial licensing, use by companies or organizations, and reports of unauthorized distribution or infringement, contact the artist\'s management team or company.',
-  foot:'All voicebanks are formally commissioned by the artists or their management and are not fan works. This page is a summary. If it differs from the terms, the Traditional Chinese version of the terms prevails. This is not an open source project. All rights reserved.'},
+  foot1:'All voicebanks are formally commissioned by the artists or their management and are not fan works. Please respect intellectual property rights and follow the terms of use.', foot2:'This page is a summary. If it differs from the terms, the Traditional Chinese version of the terms prevails.', foot3:'This is a free project. Voicebanks can be downloaded free of charge, but their use is subject to the terms, and the original commissioning teams reserve all rights.'},
 ja: {pause:'アニメーションを停止', resume:'アニメーションを再生', title:'バーチャルシンガー歌声ライブラリ計画｜SVS Voicebank Release', menu:'サイトメニュー', livePlay:'作曲配信のクリップを再生', star:'スター', stars:n=>`GitHub でスターを付ける、現在のスター数 ${n}`, pick:'OpenUtau と比較するソフトを選ぶ', item:'項目', cmpNote:d=>`${d}時点の情報です。最新の価格と機能は各公式サイトをご確認ください。製品名とロゴは各権利者に帰属します。`, singer:'シンガー名', phonemizer:'音素器', lang:'歌唱言語', range:'推奨音域', version:'バージョン',
   by:a=>`音声提供：${a}`, go:'ダウンロードページへ', soon:'制作中（未公開）', agree:'ダウンロードの前に、Release ページで規約を読み、同意してください。', limit:'このライブラリの追加規定：', terms:'個別規約', more:'詳しい紹介（中国語）',
   chart:'収録データの音高分布', tip:(n,s)=>`${n}：${s} 秒`, tipNone:'バーを押すと収録秒数を表示します', art:(b,o)=>`「${b}」の立ち絵の著作権は${o}に帰属します。© ${o}`, none:'未公表', site:'公式サイト', none2:'ライブラリはまだありません。',
@@ -77,7 +77,7 @@ ja: {pause:'アニメーションを停止', resume:'アニメーションを再
   askH:'事前に同意が必要な用途', askP:'商業リリースや広告などの商用利用、および法人・団体による利用。動画・配信のプラットフォーム収益は、個別規約が認める場合は申請不要です。',
   fan:'ファンアートを歓迎します。ライブラリのキャラクターを題材に新しく創作し、非営利かつ無料で公開する場合、申請は不要です。追加の制限があるライブラリもあるため、個別規約をご確認ください。',
   contactH:'許諾や通報は、アーティストの窓口へ', contactP:'商用ライセンス、法人・団体による利用、無断配布や権利侵害の通報は、アーティストのマネジメントチームまたは所属企業までお願いします。',
-  foot:'すべてのライブラリは、アーティスト本人または所属事務所の正式な委託により制作されたもので、同人作品ではありません。このページは要約です。規約と相違がある場合は、繁体字中国語版の規約が優先します。本プロジェクトはオープンソースではなく、すべての権利を留保します。'}};
+  foot1:'すべてのライブラリは、アーティスト本人または所属事務所の正式な委託により制作されたもので、同人作品ではありません。知的財産権を尊重し、利用規約をお守りください。', foot2:'このページは要約です。規約と相違がある場合は、繁体字中国語版の規約が優先します。', foot3:'本プロジェクトは無料プロジェクトです。無料でダウンロードできますが、利用には規約が適用され、すべての権利は委託元のチームが留保します。'}};
 const L = $$('[data-t]'); for (const e of L) T.zh[e.dataset.t] = e.textContent;
 const store = {get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} }};
 const asked = new URLSearchParams(location.search).get('lang') || store.get('lang') || navigator.language || 'zh';
