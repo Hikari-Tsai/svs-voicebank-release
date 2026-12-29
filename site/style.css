@@ -146,6 +146,11 @@ button{font:inherit;cursor:pointer}
 .train .commission .go{margin-top:24px}.commission .go .btn{background:var(--star);color:var(--ink)}
 
 .about{background:var(--pink)}
+.me{display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,28vw,360px);gap:32px clamp(32px,7vw,112px);align-items:center}
+.me p{margin-top:18px;font-size:18px;max-width:36em}.me .go{margin-top:28px}
+.avatar{aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--night);display:grid;place-items:center}
+.avatar span{color:var(--pink);font:900 clamp(90px,13vw,170px)/1 var(--head)}
+.avatar img{width:100%;height:100%;object-fit:cover}
 
 .rules{background:var(--night);color:#fff}
 .rule-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:44px}
@@ -167,7 +172,8 @@ footer>*{width:100%}
 
 @media(max-width:1279px){.top{flex-wrap:wrap}.top nav{order:3;width:100%;overflow-x:auto;scrollbar-width:none}html{scroll-padding-top:120px}}
 @media(max-width:860px){
-  .story,.cols,.rule-grid,.live,.terms,.ways,.commission{grid-template-columns:1fr}
+  .story,.cols,.rule-grid,.live,.terms,.ways,.commission,.me{grid-template-columns:1fr}
+  .avatar{order:-1;width:min(48vw,220px)}
   .live{margin-top:52px}
   .pick{display:flex}.cmp .away{display:none}.cmp{font-size:14px}.cmp thead th:first-child{width:27%}.cmp :is(th,td){padding-inline:9px}
   .story{max-width:560px}
