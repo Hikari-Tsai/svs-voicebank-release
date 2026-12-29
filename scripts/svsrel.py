@@ -281,7 +281,6 @@ def block_readme_notice(md: Path, cfg: dict, state: dict, ctx: dict) -> str:
                 "> 安裝方式見 [聲庫安裝教學](docs/install-guide.md)。\n")
     return ("> [!NOTE]\n"
             "> **聲庫包目前尚未提供下載。**\n"
-            "> 本倉庫目前只公開文件、使用規約、實驗紀錄和統計資料；聲庫包（zip、模型權重）不在倉庫內，也沒有其他下載管道。\n"
             "> 開放下載的時間與方式另行公告。使用申請請洽藝人所屬的經紀團隊或所屬企業。\n"
             "> 安裝方式已先整理在 [聲庫安裝教學](docs/install-guide.md)。\n")
 
