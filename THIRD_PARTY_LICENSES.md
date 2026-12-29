@@ -108,5 +108,6 @@ GAME 的 README 另外規定：**未經本人同意，不得合成任何人的�
 |---|---|---|---|---|
 | topa / ja-normal | v2 | PC-NSF-HiFiGAN 2025.02（CC BY-NC-SA 4.0） | ✅ 不受聲碼器授權限制，依藝人合約 | 免費提供：保留 NOTICE<br>收費提供：先移除聲碼器，或依 2-2 告知 |
 | topa / ja-normal | v1 | — | — | 不釋出（內部版本） |
+| luoying / ja-normal | v1 | PC-NSF-HiFiGAN 2025.02（CC BY-NC-SA 4.0） | ✅ 不受聲碼器授權限制，依藝人合約 | 免費提供：保留 NOTICE<br>收費提供：先移除聲碼器，或依 2-2 告知 |
 
 新增或更新聲庫時，請一併更新這張表。

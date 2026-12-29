@@ -1,0 +1,17 @@
+# 月洛櫻（luoying）
+
+| 項目 | 內容 |
+|---|---|
+| 藝人 ID | `luoying` |
+| 顯示名稱 | 月洛櫻 / Luoying |
+| 委託單位 | <!--v:artist.commissioner-->〈未定〉<!--/v--> |
+| 合約編號 | <!--v:artist.contract_id-->SVS-2026-LUOYING-001<!--/v-->（內部參照編號） |
+| 授權與聯絡窗口 | 月洛櫻所屬的經紀團隊或所屬企業 |
+
+## 聲庫
+
+<!--auto:artist-banks-->
+| 聲庫名稱 | 聲庫 ID | 語言 | 框架 | 最新版本 | 狀態 |
+|---|---|---|---|---|---|
+| [月洛櫻](ja-normal/VOICEBANK.md) | `ja-normal` | ja | DiffSinger | v1 | 開發中（v1 尚未完成試唱評估）；**尚未提供下載** |
+<!--/auto:artist-banks-->

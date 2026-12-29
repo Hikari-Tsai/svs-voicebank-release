@@ -37,6 +37,8 @@ except ModuleNotFoundError:
     sys.exit("缺少 PyYAML，請先執行：py -m pip install pyyaml")
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import dataset_charts  # noqa: E402  同資料夾的產圖程式
 CONFIG = ROOT / "voicebanks.yaml"
 STATE = ROOT / "release-state.yaml"
 UNSET = "〈未定〉"
@@ -554,6 +556,13 @@ def stats_dir(bank_id: str, version: str) -> Path:
     return bank_dir(bank_id) / "experiments" / version
 
 
+def ensure_charts(bank_id: str, version: str) -> None:
+    """由統計 CSV 產生 SVG 圖表；已經有 PNG 圖表的版本不重複產生。"""
+    exp = stats_dir(bank_id, version)
+    if (exp / "data").is_dir() and not any((exp / f"{key}_{version}.png").exists() for key in STATS_CHARTS):
+        dataset_charts.make_charts(exp)
+
+
 def has_stats(bank_id: str, version: str) -> bool:
     return all((stats_dir(bank_id, version) / "data" / name).exists() for name in STATS_CSV)
 
@@ -610,7 +619,12 @@ def stats_report(cfg: dict, bank_id: str, version: str) -> str:
         lines += [f"| {note} | {n:,} | {seconds:.1f} 秒 |" for _, note, n, seconds in high]
     lines += ["", "## 發音", ""]
     lines.append(f"出現少於 5 次、可能比較不穩定的音素：{'、'.join(rare)}。" if rare else "所有音素都至少出現 5 次。")
+    for name, key, label in (("kana_stats.csv", "kana", "假名"), ("syllable_stats.csv", "pinyin", "音節")):
+        if (exp / "data" / name).exists():
+            none = [r[key] for r in rows(name) if r["group"] != "表外" and not int(r["count"])]
+            lines += ["", f"錄音中沒有出現的{label}：{'、'.join(none)}。" if none else f"所有常用{label}都有出現。"]
     charts = [(title, exp / f"{key}_{version}.png") for key, title in STATS_CHARTS.items()]
+    charts += [(title, exp / name) for name, title in dataset_charts.CHART_FILES.items()]
     charts = [(title, path) for title, path in charts if path.exists()]
     if charts:
         lines += ["", "## 圖表", ""]
@@ -831,6 +845,7 @@ def build_package(cfg: dict, state: dict, bank_id: str) -> dict:
     terms_common = packaged(ROOT / "TERMS_OF_USE.md")
     terms_bank = packaged(bdir / "TERMS.md")
     guide = install_guide(cfg, state, bank_id, entry)
+    ensure_charts(bank_id, version)
     stats = stats_report(cfg, bank_id, version) if has_stats(bank_id, version) else None
     extras = {
         f"{root_dir}/LICENSE.txt": (ROOT / "LICENSE").read_text(encoding="utf-8"),

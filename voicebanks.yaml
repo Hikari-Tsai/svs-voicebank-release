@@ -54,6 +54,10 @@ artists:
     display_name: 多帕（topa）
     commissioner: null            # 委託單位：經紀公司或藝人本人
     contract_id: SVS-2026-TOPA-001
+  luoying:
+    display_name: 月洛櫻（luoying）
+    commissioner: null            # 委託單位：經紀公司或藝人本人
+    contract_id: SVS-2026-LUOYING-001
 
 # 聲庫（鍵值為 <藝人>/<聲庫>）
 # name 是聲庫（角色）的名稱，可能和藝人名稱不同，例如藝人「多帕」的聲庫叫「犬音多帕」。
@@ -97,3 +101,42 @@ voicebanks:
       source: v2/release/topa_v2.zip    # 交付原檔（相對於聲庫資料夾）
       package_root: topa_v2             # zip 內的最上層資料夾
       asset: topa_ja-normal_v2.zip      # 上傳到 GitHub Release 的檔名
+
+  luoying/ja-normal:
+    artist: luoying
+    name: 月洛櫻                    # 聲庫（角色）名稱；目前和藝人同名
+    display_name: 月洛櫻 日文聲庫
+    language: ja
+    framework: DiffSinger
+    singer: 月洛櫻
+    phonemizer: DIFFS JA
+    range: G3～D5
+    vocoder: 內建，不需另外安裝
+    status_note: 開發中（v1 尚未完成試唱評估）
+    rights_holder: null           # 權利人：藝人本人或經紀單位名稱
+    license_period_region: null   # 授權期間 / 地區
+    credit: "Vocal：月洛櫻 SVS 聲庫（月洛櫻 v1 / DiffSinger）"
+    credit_note: null             # 來源標示的補充，例如「本作品非月洛櫻本人演唱」；不需要時寫「無」
+    image_owner: null             # 官方圖片的著作權人（藝人、經紀單位或繪師）
+    hand_drawn_fanart: null       # 手繪臨摹：true = 允許，false = 不允許
+    revenue_share: null           # 收益分潤，例如「無」或「商業發行收益的 10%」
+    extra_restrictions: null      # 本聲庫的額外限制；沒有時寫「無」
+    scope:                        # 使用範圍：null = 未定
+      non_commercial: null
+      platform_revenue: null
+      commercial_release: null
+      advertising: null
+      covers: null
+      live: null
+      embedded: null
+      corporate: null
+      commission: null
+      education: null
+      speech: null
+      artist_name: null
+      controversial: 不允許
+    release:
+      version: v1
+      source: v1/release/luoying_v1.zip    # 交付原檔（相對於聲庫資料夾）
+      package_root: luoying_v1             # zip 內的最上層資料夾
+      asset: luoying_ja-normal_v1.zip      # 上傳到 GitHub Release 的檔名

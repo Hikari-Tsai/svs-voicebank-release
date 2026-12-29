@@ -7,6 +7,7 @@
 - [授權文件的關係](#授權文件的關係)
 - [新增聲庫流程](#新增聲庫流程)
 - [發佈流程](#發佈流程)
+- [統計資料與分佈圖](#統計資料與分佈圖)
 - [版本與保存原則](#版本與保存原則)
 - [大型檔案](#大型檔案)
 
@@ -27,6 +28,7 @@ svs-voicebank-release/
 ├── voicebanks.yaml                  # 所有未定參數與發佈設定（唯一的設定來源）
 ├── release-state.yaml               # 發佈狀態（tag、下載網址、雜湊值；由腳本產生）
 ├── scripts/svsrel.py                # 檢查、同步文件、一鍵發佈
+├── scripts/dataset_charts.py        # 由統計 CSV 產生分佈圖（音域、音素、五十音、中文音節）
 ├── docs/
 │   ├── license-evidence/            # 上游授權說明的網頁快照（附日期與 SHA256SUMS）
 │   ├── install-guide.md             # 聲庫安裝教學（OpenUtau）
@@ -106,6 +108,7 @@ py scripts/svsrel.py publish topa/ja-normal    # 一鍵發佈
 4. **公開 Release**：tag 指向剛推送的 commit。
 
 - 統計報告由 `experiments/<版本>/data/` 的 `segments.csv`、`pitch_distribution.csv` 和 `phoneme_distribution.csv` 自動產生；缺少時會提醒，並略過這份報告。
+- 分佈圖也會在發佈時由 CSV 自動產生，見[統計資料與分佈圖](#統計資料與分佈圖)。
 - Release 頁面的說明會自動產生中文、英文和日文版本。
 - 中途失敗時，修正問題後重新執行同一個指令即可。
 - 已公開的版本不會被覆寫；要修改內容，請改用新的版本號。
@@ -118,6 +121,26 @@ py scripts/svsrel.py release topa/ja-normal    # 只建立草稿；加上 --dry-
 ```
 
 只修改了 `voicebanks.yaml`、還沒有要發佈時，執行 `py scripts/svsrel.py sync` 同步文件。
+
+## 統計資料與分佈圖
+
+CSV 放在 `experiments/<版本>/data/`，圖片（SVG）產生在 `experiments/<版本>/`。[`scripts/dataset_charts.py`](../scripts/dataset_charts.py) 不需要安裝套件，也可以單獨執行：
+
+```powershell
+py scripts/dataset_charts.py stats <transcriptions.csv> --lang ja --out voicebanks/<藝人>/<聲庫>/experiments/<版本>/data
+py scripts/dataset_charts.py charts voicebanks/<藝人>/<聲庫>/experiments/<版本>
+```
+
+第一行由訓練用的 `transcriptions.csv` 產生所有統計 CSV（中文聲庫用 `--lang zh`，音素採 opencpop-extension 字典）；第二行由 CSV 產生圖片。
+
+| 圖片 | 使用的 CSV |
+|---|---|
+| `pitch_range.svg` 音域分佈 | `pitch_hist.csv`，沒有時用 `pitch_distribution.csv` |
+| `phoneme_counts.svg` 音素分佈 | `phoneme_stats.csv`，沒有時用 `phoneme_distribution.csv` |
+| `kana_coverage.svg` 五十音覆蓋（日文） | `kana_stats.csv` |
+| `syllable_coverage.svg` 音節覆蓋（中文，聲母 × 韻母，標注音和拼音） | `syllable_stats.csv` |
+
+diffsinger-autopipe 的 `dataset_stats.py` 產生的 `pitch_hist.csv`、`phoneme_stats.csv`、`kana_stats.csv` 可以直接放進 `data/` 使用。
 
 ## 版本與保存原則
 

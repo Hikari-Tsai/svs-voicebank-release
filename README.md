@@ -44,6 +44,7 @@
 | 聲庫名稱 | 聲庫 ID | 藝人 | 委託單位 | 語言 | 合成框架 | 版本 | 規約 | 狀態 |
 |---|---|---|---|---|---|---|---|---|
 | [犬音多帕](voicebanks/topa/ja-normal/VOICEBANK.md) | `topa/ja-normal` | 多帕（topa） | 〈未定〉 | ja | DiffSinger | v2 | [個別規約](voicebanks/topa/ja-normal/TERMS.md) | 開發中（v2 尚未試唱評估）；**尚未提供下載** |
+| [月洛櫻](voicebanks/luoying/ja-normal/VOICEBANK.md) | `luoying/ja-normal` | 月洛櫻（luoying） | 〈未定〉 | ja | DiffSinger | v1 | [個別規約](voicebanks/luoying/ja-normal/TERMS.md) | 開發中（v1 尚未完成試唱評估）；**尚未提供下載** |
 <!--/auto:catalog-->
 
 點聲庫名稱可以看詳細介紹。
@@ -92,7 +93,7 @@
 | [`voicebanks.yaml`](voicebanks.yaml) | 填寫版本、檔名、狀態、權利人和使用範圍等設定 |
 | 該聲庫的 `CHANGELOG.md` | 新增 `## <版本>` 段落，寫下這版的差異 |
 | 該聲庫的 `VOICEBANK.md`、`TERMS.md` | 出新版本時，更新版本表和適用版本 |
-| 該聲庫的 `experiments/<版本>/data/` | 放入統計 CSV，發佈時會自動產生統計報告 |
+| 該聲庫的 `experiments/<版本>/data/` | 放入統計 CSV，發佈時會自動產生統計報告和分佈圖 |
 | [`TERMS_OF_USE.md`](TERMS_OF_USE.md) | 只有規約改變時才修改，並更新 `voicebanks.yaml` 裡的規約版本 |
 
 聲庫一覽、下載連結和發佈日期會自動更新，不用手動修改。
