@@ -186,7 +186,6 @@ def bank_view(cfg: dict, state: dict, bank_id: str) -> dict:
 
 def terms_view(cfg: dict) -> dict:
     terms = dict(cfg["terms"])
-    terms["legal_review_note"] = "" if terms.get("legal_reviewed") else "〈請法務確認〉"
     eff = terms.get("effective_date")
     if eff == "auto":
         terms["effective_date_text"] = "各聲庫的 release 日（見各聲庫個別規約）"
