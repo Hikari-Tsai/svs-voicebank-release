@@ -528,6 +528,14 @@ def package_effective(cfg: dict, release_date: str) -> str:
     return str(eff) if eff and eff != "auto" else release_date
 
 
+def install_guide(cfg: dict, state: dict, bank_id: str, entry: dict) -> str:
+    """附在發行包裡的安裝教學：只列這個聲庫，並視為已公開。"""
+    path = ROOT / "docs" / "install-guide.md"
+    only = {**cfg, "voicebanks": {bank_id: get_bank(cfg, bank_id)}}
+    text = render(path, path.read_text(encoding="utf-8"), only, {**state, bank_id: {**entry, "status": "public"}})
+    return strip_markers(absolutize_links(text, path, cfg))
+
+
 def stamp_terms(text: str, cfg: dict, bank: dict, version: str, release_date: str) -> str:
     """在打包的規約標題下方押上版本與日期（一律採用 release 日期）。"""
     title, _, rest = text.partition("\n")
@@ -549,7 +557,8 @@ def readme_txt(cfg: dict, bank_id: str, bank: dict, version: str, release_date: 
         "1. 安裝最新版 OpenUtau：https://github.com/openutau/OpenUtau/releases",
         "2. 把本 zip 檔拖進 OpenUtau 視窗。",
         f"3. 歌手選擇 {bank['singer']}，音素器選擇 {bank['phonemizer']}。",
-        f"詳細說明：{blob_url(cfg, 'docs/install-guide.md')}",
+        "完整步驟與疑難排解：見本資料夾內的 INSTALL.md",
+        f"線上最新版：{blob_url(cfg, 'docs/install-guide.md')}",
         "",
         "【使用前請閱讀】",
         "本資料夾內的 LICENSE.txt、TERMS_OF_USE.md（共通條款）、TERMS.md（本聲庫的個別規約）。",
@@ -576,7 +585,6 @@ def release_notes(cfg: dict, bank_id: str, bank: dict, version: str, asset: str,
         f"- 規約版本：{cfg['terms']['version']}（生效日：{package_effective(cfg, release_date)}）",
         f"- 聲庫名稱：{bank['name']}",
         f"- 歌手名稱：`{bank['singer']}`（{bank['framework']}，音素器 {bank['phonemizer']}）",
-        f"- 安裝方式：[聲庫安裝教學]({blob_url(cfg, 'docs/install-guide.md')})",
         f"- 使用前請閱讀：[LICENSE]({blob_url(cfg, 'LICENSE')})、"
         f"[聲庫使用規約]({blob_url(cfg, 'TERMS_OF_USE.md')})、"
         f"[個別規約]({blob_url(cfg, f'voicebanks/{bank_id}/TERMS.md')})",
@@ -584,11 +592,20 @@ def release_notes(cfg: dict, bank_id: str, bank: dict, version: str, asset: str,
         "",
         "> 本聲庫合成的歌聲不是藝人本人演唱，發表作品時請清楚標示。",
         "",
+        "### 安裝",
+        "",
+        "1. 安裝最新版 [OpenUtau](https://github.com/openutau/OpenUtau/releases)。",
+        f"2. 下載 `{asset}`，不用解壓縮，直接拖進 OpenUtau 視窗。",
+        f"3. 歌手選擇 `{bank['singer']}`，音素器選擇 **{bank['phonemizer']}**。",
+        "",
+        f"完整步驟與疑難排解見 `INSTALL.md` 或[線上安裝教學]({blob_url(cfg, 'docs/install-guide.md')})。",
+        "",
         "### 檔案",
         "",
         "| 檔案 | 說明 |",
         "|---|---|",
-        f"| `{asset}` | 聲庫包，內含 LICENSE.txt、規約和 readme.txt |",
+        f"| `{asset}` | 聲庫包，內含 LICENSE.txt、規約、安裝教學和 readme.txt |",
+        "| `INSTALL.md` | 安裝教學 |",
         "| `TERMS_OF_USE.md` | 聲庫使用規約（共通條款） |",
         f"| `{terms_asset}` | 本聲庫的個別規約 |",
         "| `SHA256SUMS` | 雜湊值 |",
@@ -651,10 +668,12 @@ def build_package(cfg: dict, state: dict, bank_id: str) -> dict:
     dist.mkdir(parents=True, exist_ok=True)
     terms_common = packaged(ROOT / "TERMS_OF_USE.md")
     terms_bank = packaged(bdir / "TERMS.md")
+    guide = install_guide(cfg, state, bank_id, entry)
     extras = {
         f"{root_dir}/LICENSE.txt": (ROOT / "LICENSE").read_text(encoding="utf-8"),
         f"{root_dir}/TERMS_OF_USE.md": terms_common,
         f"{root_dir}/TERMS.md": terms_bank,
+        f"{root_dir}/INSTALL.md": guide,
         f"{root_dir}/readme.txt": readme_txt(cfg, bank_id, bank, version, release_date),
     }
     out = dist / asset
@@ -674,6 +693,7 @@ def build_package(cfg: dict, state: dict, bank_id: str) -> dict:
     for path, content in (
         (dist / "TERMS_OF_USE.md", terms_common),
         (dist / terms_asset, terms_bank),
+        (dist / "INSTALL.md", guide),
         (dist / "SHA256SUMS", f"{digest} *{asset}\n"),
         (notes, release_notes(cfg, bank_id, bank, version, asset, terms_asset, digest, release_date)),
     ):
@@ -681,7 +701,8 @@ def build_package(cfg: dict, state: dict, bank_id: str) -> dict:
     print(f"發行包：{out.relative_to(ROOT).as_posix()}（{out.stat().st_size / 1e6:.1f} MB）")
     print(f"SHA-256：{digest}")
     return {"entry": entry, "tag": tag, "title": f"{bank['display_name']} {version}", "notes": notes,
-            "files": [out, dist / "TERMS_OF_USE.md", dist / terms_asset, dist / "SHA256SUMS"]}
+            "files": [out, dist / "TERMS_OF_USE.md", dist / terms_asset, dist / "INSTALL.md",
+                      dist / "SHA256SUMS"]}
 
 
 def upload_draft(cfg: dict, pkg: dict, exists: bool) -> None:

@@ -168,8 +168,8 @@ py scripts/svsrel.py publish topa/ja-normal    # 一鍵發佈
 
 `publish` 會先做和 `check` 相同的檢查，有任何一項不通過就停止，不修改任何東西。通過後顯示摘要，輸入 `y` 才開始，接著自動完成：
 
-1. **打包**：產生發行包 `dist/<聲庫>_<版本>.zip`。交付原檔的內容不變，另外加入 `LICENSE.txt`、`TERMS_OF_USE.md`、`TERMS.md`（已填入參數，連結改成 GitHub 網址）和 `readme.txt`。
-2. **上傳草稿**：建立 GitHub Release 草稿（tag 格式 `<藝人>-<聲庫>-<版本>`，例如 `topa-ja-normal-v2`），上傳發行包、兩份規約和 `SHA256SUMS`。
+1. **打包**：產生發行包 `dist/<聲庫>_<版本>.zip`。交付原檔的內容不變，另外加入 `LICENSE.txt`、`TERMS_OF_USE.md`、`TERMS.md`（已填入參數，連結改成 GitHub 網址）、`INSTALL.md`（安裝教學）和 `readme.txt`。
+2. **上傳草稿**：建立 GitHub Release 草稿（tag 格式 `<藝人>-<聲庫>-<版本>`，例如 `topa-ja-normal-v2`），上傳發行包、兩份規約、安裝教學和 `SHA256SUMS`。
 3. **更新文件並推送**：把所有文件換成「可下載」和下載連結，commit 並推送。尚未 commit 的設定、文件和這個聲庫資料夾的變更會一併 commit。
 4. **公開 Release**：tag 指向剛推送的 commit。
 
