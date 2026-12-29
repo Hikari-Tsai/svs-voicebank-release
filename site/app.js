@@ -202,7 +202,7 @@ function chart(b) {
 }
 /* 用途標示：由發佈程式依個別規約的「使用範圍」判斷，寫在 voicebanks.js 的 usage */
 const MARK = {yes: '<circle cx="12" cy="12" r="7.5"/>', ask: '<path d="M12 4.5l8 14.5H4z"/>', no: '<path d="M5.5 5.5l13 13m0-13l-13 13"/>', null: '<path d="M6 12h12"/>'};
-const usage = b => !b.usage ? '' : `<div class="usage"><h4>${esc(t.usesH)}</h4><ul>${Object.entries(t.uses).map(([k, [name, eg]]) => { const s = b.usage[k] ?? 'null'; return `<li class="${s}"><span><b>${esc(name)}</b><small>${esc(eg)}</small></span><strong><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">${MARK[s]}</svg>${esc(t.may[s])}</strong></li>`; }).join('')}</ul><p>${link(b.terms[lang], t.usesMore)}</p></div>`;
+const usage = b => !b.usage ? '' : `<div class="usage"><p><b>${esc(t.usesH)}</b>${link(b.terms[lang], t.usesMore)}</p><ul>${Object.entries(t.uses).map(([k, [name, eg]]) => { const s = b.usage[k] ?? 'null'; return `<li class="${s}"><span>${esc(name)}</span><strong><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">${MARK[s]}</svg>${esc(t.may[s])}</strong><small>${esc(eg)}</small></li>`; }).join('')}</ul></div>`;
 function drawBanks() {
   $('#bankList').innerHTML = BANKS.map((b, i) => {
     const open = b.status === 'public', limit = b.restrictions?.[lang];
