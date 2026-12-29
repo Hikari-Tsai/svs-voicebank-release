@@ -28,6 +28,14 @@ window.VOICEBANKS = [
       "en": "Using the character illustrations as material for AI training or for modified derivative works is prohibited.",
       "ja": "キャラクターの立ち絵を素材として、AI 学習や改変による創作に使用することは禁止です。"
     },
+    "credit": {
+      "text": "Vocal：月洛櫻 SVS 聲庫（月洛櫻 v1 / DiffSinger）",
+      "note": {
+        "zh": "本作品為合成歌聲，非月洛櫻本人演唱",
+        "en": "This work uses synthesized singing and is not performed by 月洛櫻.",
+        "ja": "本作品は合成音声による歌唱であり、月洛櫻本人の歌唱ではありません。"
+      }
+    },
     "contact": "leorlive.project@gmail.com",
     "website": "https://portaly.cc/yueluoying",
     "image": {
@@ -92,6 +100,14 @@ window.VOICEBANKS = [
       "ja": "https://github.com/Hikari-Tsai/svs-voicebank-release/blob/main/voicebanks/topa/ja-normal/TERMS.ja.md"
     },
     "restrictions": null,
+    "credit": {
+      "text": "Vocal：犬音多帕 SVS 聲庫（Topa_ja_v2 / DiffSinger）",
+      "note": {
+        "zh": "本作品為合成歌聲，非多帕本人演唱",
+        "en": "This work uses synthesized singing and is not performed by 多帕.",
+        "ja": "本作品は合成音声による歌唱であり、多帕本人の歌唱ではありません。"
+      }
+    },
     "contact": null,
     "website": null,
     "image": null,

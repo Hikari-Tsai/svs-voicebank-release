@@ -1,0 +1,46 @@
+'use strict';
+/* 〈這樣用可以嗎？〉的問答。規約修改時，這裡也要一起檢查。
+   每列：[答案, 情境, 說明, 依據]；答案：ok＝可以，ask＝先取得同意，no＝不可以，bank＝看個別規約 */
+window.USES = {
+zh: [
+  ['ok', '發表翻唱或原創歌曲', '非商業用途不需申請。請標示來源，並說明是合成歌聲；翻唱時，詞曲的權利要自行取得。', '共通條款第 4 條第 3 項、第 5 條'],
+  ['bank', '影片開啟廣告分潤', '個別規約允許平台收益的聲庫，不需申請。發表前，請先看該聲庫的個別規約。', '共通條款第 4 條第 3 項'],
+  ['ask', '上架串流平台或販售', '上架串流平台、發行 CD、付費下載，都要先取得書面同意。', '共通條款第 6 條第 21 款'],
+  ['ask', '活動現場播放', '公開演出需要先取得書面同意。', '共通條款第 6 條第 21 款'],
+  ['ask', '公司或品牌使用', '法人或團體的使用不論是否營利，都要先取得書面同意。廣告、代言、品牌合作也一樣。', '共通條款第 6 條第 20、22 款'],
+  ['ask', '接案幫別人調教', '替別人用聲庫合成歌聲，需要先取得書面同意。', '共通條款第 6 條第 24 款'],
+  ['ok', '學校上課使用', '非營利的學校或教育機構，可以在課堂必要的範圍內使用，但不能用於招生、宣傳或公關活動。', '共通條款第 4 條第 4 項'],
+  ['ok', '畫同人圖', '以聲庫角色自行重新創作，非營利並免費公開的，不需申請。直接修改官方立繪不算同人圖；部分聲庫另有限制，請看個別規約。', '共通條款第 7 條第 2 項'],
+  ['no', '把聲庫檔案傳給朋友', '請改為分享官方下載頁的連結，讓對方自己閱讀規約後下載。', '共通條款第 5 條第 4 項、第 6 條第 1 款'],
+  ['no', '拿來訓練 AI', '聲庫、合成的歌聲和角色立繪，都不能當作 AI 訓練資料，包括 RVC、SVC 和其他聲庫。', '共通條款第 6 條第 3 款、第 7 條第 4 項'],
+  ['no', '做成語音或旁白', '聲庫只能用來唱歌，不能用於語音、對話或旁白。', '各聲庫個別規約第 2 條'],
+  ['no', '政治或宗教宣傳', '選舉造勢、政策倡議、傳教等用途都不可以。不確定是否屬於這類用途時，請先洽詢藝人的窗口。', '共通條款第 6 條第 17～19 款'],
+],
+en: [
+  ['ok', 'Publish a cover or original song', 'No application is needed for non-commercial use. Credit the voicebank and say that the vocals are synthesized. For covers, obtain the rights to the song yourself.', 'Common Terms, Articles 4.3 and 5'],
+  ['bank', 'Earn ad revenue from a video', 'No application is needed if the voicebank-specific terms allow platform revenue. Check them before you publish.', 'Common Terms, Article 4.3'],
+  ['ask', 'Sell it or release it on streaming services', 'Streaming releases, CDs and paid downloads all need written consent first.', 'Common Terms, Article 6, item 21'],
+  ['ask', 'Play it at a live event', 'Public performance needs written consent first.', 'Common Terms, Article 6, item 21'],
+  ['ask', 'Use it for a company or brand', 'Companies and organizations need written consent first, whether or not the use is for profit. The same goes for advertising, endorsements and brand partnerships.', 'Common Terms, Article 6, items 20 and 22'],
+  ['ask', 'Tune vocals for a client', 'Synthesizing vocals on behalf of someone else needs written consent first.', 'Common Terms, Article 6, item 24'],
+  ['ok', 'Use it in class', 'Non-profit schools and educational institutions may use it as needed for classes, but not for recruitment, publicity or public relations.', 'Common Terms, Article 4.4'],
+  ['ok', 'Draw fan art', 'Newly created, non-profit works based on the character that are published for free need no application. Editing the official illustration does not count as fan art. Some voicebanks have additional limits, so check their specific terms.', 'Common Terms, Article 7, item 2'],
+  ['no', 'Send the voicebank files to a friend', 'Share the link to the official download page instead, so they can read the terms and download it themselves.', 'Common Terms, Article 5, item 4 and Article 6, item 1'],
+  ['no', 'Train AI with it', 'The voicebank, its synthesized vocals and the character illustrations cannot be used as AI training data, including for RVC, SVC and other voicebanks.', 'Common Terms, Article 6, item 3 and Article 7, item 4'],
+  ['no', 'Make speech or narration', 'The voicebanks are for singing only, not for speech, dialogue or narration.', 'Section 2 of each voicebank\'s specific terms'],
+  ['no', 'Promote politics or religion', 'Election campaigns, policy advocacy and missionary work are not allowed. If you are unsure whether your use falls under this, ask the artist\'s contact first.', 'Common Terms, Article 6, items 17 to 19'],
+],
+ja: [
+  ['ok', 'カバー曲やオリジナル曲を公開する', '非商用なら申請は不要です。クレジットを表記し、合成音声であることを明示してください。カバーの場合、楽曲の権利はご自身で取得してください。', '共通規約 第4条第3項、第5条'],
+  ['bank', '動画で広告収入を得る', '個別規約がプラットフォーム収益を認めているライブラリなら、申請は不要です。公開前に個別規約をご確認ください。', '共通規約 第4条第3項'],
+  ['ask', 'ストリーミング配信や販売をする', 'ストリーミング配信、CD、有料ダウンロードには、事前に書面による同意が必要です。', '共通規約 第6条第21号'],
+  ['ask', 'イベント会場で流す', '公の場での上演には、事前に書面による同意が必要です。', '共通規約 第6条第21号'],
+  ['ask', '会社やブランドで使う', '法人・団体による利用は、営利かどうかにかかわらず、事前に書面による同意が必要です。広告、宣伝、ブランドとの提携も同じです。', '共通規約 第6条第20号、第22号'],
+  ['ask', '依頼を受けて調声する', '他の人に代わってライブラリで歌声を合成するには、事前に書面による同意が必要です。', '共通規約 第6条第24号'],
+  ['ok', '学校の授業で使う', '非営利の学校や教育機関では、授業に必要な範囲で利用できます。ただし、学生募集、宣伝、広報活動には使えません。', '共通規約 第4条第4項'],
+  ['ok', 'ファンアートを描く', 'キャラクターを題材に新しく創作し、非営利かつ無料で公開する場合、申請は不要です。公式の立ち絵を直接加工したものは含まれません。追加の制限があるライブラリもあるため、個別規約をご確認ください。', '共通規約 第7条第2項'],
+  ['no', 'ライブラリのファイルを友人に送る', '代わりに公式ダウンロードページのリンクを共有し、相手ご自身が規約を読んでからダウンロードするようにしてください。', '共通規約 第5条第4項、第6条第1号'],
+  ['no', 'AI の学習に使う', 'ライブラリ、合成した歌声、キャラクターの立ち絵は、RVC や SVC、他のライブラリを含め、AI の学習データにできません。', '共通規約 第6条第3号、第7条第4項'],
+  ['no', '話し声やナレーションを作る', 'ライブラリは歌唱専用です。音声、会話、ナレーションには使えません。', '各ライブラリの個別規約 第2条'],
+  ['no', '政治や宗教の宣伝に使う', '選挙活動、政策の主張、布教などには使えません。該当するか迷う場合は、先にアーティストの窓口へお問い合わせください。', '共通規約 第6条第17～19号'],
+]};

@@ -554,6 +554,8 @@ def sync_site(cfg: dict, state: dict) -> list[str]:
             "terms": {lang: blob_url(cfg, f"voicebanks/{bank_id}/{name}") for lang, name in BANK_TERMS.items()},
             "restrictions": None if limits in (None, "無") else {
                 "zh": limits, "en": bank.get("extra_restrictions_en") or limits, "ja": bank.get("extra_restrictions_ja") or limits},
+            "credit": {"text": bank.get("credit"), "note": None if bank.get("credit_note") in (None, "無") else {
+                lang: bank.get("credit_note" + ext) or bank["credit_note"] for lang, ext in (("zh", ""), ("en", "_en"), ("ja", "_ja"))}},
             "contact": (public["contact"] or "").partition("（")[0] or None, "website": public["website"],
             "image": image, "pitch": site_pitch(bank_id, version),
         })

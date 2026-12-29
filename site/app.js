@@ -8,11 +8,16 @@ const link = (url, text) => `<a href="${esc(url)}">${esc(text)}</a>`;
 
 /* ---- 文字：中文寫在 index.html，這裡放英文、日文，以及由程式組出的句子 ---- */
 const T = {
-zh: {pause:'暫停動畫', resume:'播放動畫', title:'虛擬歌手聲庫計畫｜SVS Voicebank Release', menu:'網站選單', livePlay:'播放作曲直播片段', stars:n=>`在 GitHub 給我星星，目前 ${n} 顆`, pick:'選擇要和 OpenUtau 比較的軟體', item:'項目', cmpNote:d=>`資料整理於 ${d}，價格與功能以各家官方網站為準。各產品名稱與標誌屬於各自的權利人。`, singer:'歌手名稱', phonemizer:'音素器', lang:'演唱語言', range:'建議音域', version:'版本',
+zh: {step:(n,m)=>`第 ${n} / ${m} 步`, loA:'最低音', hiA:'最高音', semis:n=>`${n} 個半音`, fitOk:'原調就能唱', fitShift:n=>`${n > 0 ? '升' : '降'} ${Math.abs(n)} 個半音就能唱`, fitWide:n=>`比建議音域寬 ${n} 個半音，建議調整旋律`, apply:'套用移調', fitSoon:'製作中', copy:'複製來源標示', copied:'已複製', creditFor:'選擇聲庫', usesA:'選擇使用情境', ans:{ok:'可以', ask:'請先取得同意', no:'不可以', bank:'看個別規約'}, basis:'依據：', readTerms:'閱讀共通條款', toContact:'查看聯絡窗口', toBanks:'選擇聲庫，查看個別規約',
+  pause:'暫停動畫', resume:'播放動畫', title:'虛擬歌手聲庫計畫｜SVS Voicebank Release', menu:'網站選單', livePlay:'播放作曲直播片段', stars:n=>`在 GitHub 給我星星，目前 ${n} 顆`, pick:'選擇要和 OpenUtau 比較的軟體', item:'項目', cmpNote:d=>`資料整理於 ${d}，價格與功能以各家官方網站為準。各產品名稱與標誌屬於各自的權利人。`, singer:'歌手名稱', phonemizer:'音素器', lang:'演唱語言', range:'建議音域', version:'版本',
   by:a=>`聲音提供：${a}`, go:'前往下載頁', soon:'製作中，尚未提供下載', agree:'下載前，請先在 Release 頁面閱讀並同意規約。', limit:'本聲庫另外規定：', terms:'個別規約', more:'詳細介紹',
   chart:'錄音資料的音高分佈', tip:(n,s)=>`${n}：${s} 秒`, tipNone:'點長條可以看錄音秒數', art:(b,o)=>`「${b}」立繪的著作權屬於${o}。© ${o}`, none:'尚未公布', site:'官方網頁', none2:'目前還沒有聲庫。',
   license:'LICENSE', common:'聲庫使用規約', guide:'安裝教學', third:'第三方元件授權（中文）', releases:'所有版本'},
-en: {pause:'Pause animations', resume:'Play animations', title:'Virtual Singer Voicebank Project | SVS Voicebank Release', menu:'Site menu', livePlay:'Play the songwriting stream clip', star:'Star', stars:n=>`Star on GitHub, current stars: ${n}`, pick:'Choose software to compare with OpenUtau', item:'Item', cmpNote:d=>`As of ${d}. See each official website for current prices and features. Product names and logos belong to their respective owners.`, singer:'Singer name', phonemizer:'Phonemizer', lang:'Sings in', range:'Recommended range', version:'Version',
+en: {step:(n,m)=>`Step ${n} of ${m}`, loA:'Lowest note', hiA:'Highest note', semis:n=>`${n} semitone${n === 1 ? '' : 's'}`, fitOk:'Fits in the original key', fitShift:n=>`Fits if moved ${n > 0 ? 'up' : 'down'} ${Math.abs(n)} semitone${Math.abs(n) === 1 ? '' : 's'}`, fitWide:n=>`${n} semitone${n === 1 ? '' : 's'} wider than the recommended range; consider adjusting the melody`, apply:'Transpose', fitSoon:'In production', copy:'Copy the credit', copied:'Copied', creditFor:'Choose a voicebank', usesA:'Choose a use', ans:{ok:'Yes', ask:'Ask for consent first', no:'No', bank:'Check the specific terms'}, basis:'Based on: ', readTerms:'Read the Common Terms', toContact:'See the contacts', toBanks:'Choose a voicebank to see its terms',
+  lyricL:'Type a lyric', rollReset:'Reset', rollTip:'Drag notes to change the melody, click an empty cell to add one, double-click to remove.', stepL:'Drag to see it take shape',
+  fitH:'Who can sing your song?', fitP:'Drag the two dots to set the lowest and highest notes of your song, and see whether each voicebank can reach them or needs a different key.', fitSong:'Your song', fitNote:'Estimated from each voicebank\'s recommended range. Notes slightly outside it can usually be sung, but the tone may be less stable.',
+  creditL:'Example credit to paste into your description', useH:'Can I use it for this?', useP:'Choose a situation to see what the terms say.',
+  pause:'Pause animations', resume:'Play animations', title:'Virtual Singer Voicebank Project | SVS Voicebank Release', menu:'Site menu', livePlay:'Play the songwriting stream clip', star:'Star', stars:n=>`Star on GitHub, current stars: ${n}`, pick:'Choose software to compare with OpenUtau', item:'Item', cmpNote:d=>`As of ${d}. See each official website for current prices and features. Product names and logos belong to their respective owners.`, singer:'Singer name', phonemizer:'Phonemizer', lang:'Sings in', range:'Recommended range', version:'Version',
   by:a=>`Voice provided by ${a}`, go:'Go to the download page', soon:'In production, not available yet', agree:'Please read and agree to the terms on the Release page before downloading.', limit:'Additional rule for this voicebank: ', terms:'Voicebank-specific terms', more:'Details (in Chinese)',
   chart:'Recorded data by pitch', tip:(n,s)=>`${n}: ${s} s`, tipNone:'Select a bar to see the recorded time', art:(b,o)=>`Copyright in the illustration of "${b}" belongs to ${o}. © ${o}`, none:'To be announced', site:'Official website', none2:'There are no voicebanks yet.',
   license:'LICENSE', common:'Terms of Use', guide:'Installation guide', third:'Third-party licenses (in Chinese)', releases:'All releases',
@@ -35,7 +40,7 @@ en: {pause:'Pause animations', resume:'Play animations', title:'Virtual Singer V
   aboutH:'I\'m Hikari', ab1:'I am a music creator and mixing engineer, and work as a software engineer at a music company. I have trained voicebanks for several artists with over a million followers, and for many independent VTubers.',
   ab2:'Much of the training framework, tools and code behind this comes from the generous work of other engineers. Sharing the finished voicebanks for free is a way to carry that spirit on.', abLink:'My background and music',
   s1h:'A singer records many performances', s1p:'The recordings are cut into short pieces and organized into a voicebank.', s2h:'A composer writes the melody and lyrics', s2p:'Notes are placed in the music software, then the pitch is shaped by hand.',
-  s3h:'The voicebank sings it', s3p:'A neural network turns noise into the spectrum of a singing voice, step by step, and then into sound. It remains an instrument and does not replace the creator.',
+  s3h:'The voicebank sings it', s3p:'A neural network turns noise into the spectrum of a singing voice, step by step, and then into sound. The melody shown is the one you arranged at the top of the page. It remains an instrument and does not replace the creator.',
   banksH:'Choose a voice', howH:'Start creating in three steps', h1h:'Read the terms', h1p:'Read the Terms of Use and the voicebank-specific terms.',
   h2h:'Download from the Release page', h2p:'By downloading, you confirm that you have read and agree to the LICENSE, the Terms of Use and the voicebank-specific terms. If you do not agree, do not download.',
   h3h:'Drag it into OpenUtau', h3p:'Drag the zip file into the OpenUtau window without unzipping it, choose the singer and phonemizer, and start writing.',
@@ -45,7 +50,11 @@ en: {pause:'Pause animations', resume:'Play animations', title:'Virtual Singer V
   fan:'Fan art is welcome. Newly created, non-profit works based on a voicebank character that are published for free need no application. Some voicebanks have additional limits, so check the voicebank-specific terms.',
   contactH:'For licensing and reports, contact the artist\'s team', contactP:'For commercial licensing, use by companies or organizations, and reports of unauthorized distribution or infringement, contact the artist\'s management team or company.',
   foot1:'All voicebanks are formally commissioned by the artists or their management and are not fan works. Please respect intellectual property rights and follow the terms of use.', foot2:'This page is a summary. If it differs from the terms, the Traditional Chinese version of the terms prevails.', foot3:'This is a free project. Voicebanks can be downloaded free of charge, but their use is subject to the terms, and the original commissioning teams reserve all rights.'},
-ja: {pause:'アニメーションを停止', resume:'アニメーションを再生', title:'バーチャルシンガー歌声ライブラリ計画｜SVS Voicebank Release', menu:'サイトメニュー', livePlay:'作曲配信のクリップを再生', star:'スター', stars:n=>`GitHub でスターを付ける、現在のスター数 ${n}`, pick:'OpenUtau と比較するソフトを選ぶ', item:'項目', cmpNote:d=>`${d}時点の情報です。最新の価格と機能は各公式サイトをご確認ください。製品名とロゴは各権利者に帰属します。`, singer:'シンガー名', phonemizer:'音素器', lang:'歌唱言語', range:'推奨音域', version:'バージョン',
+ja: {step:(n,m)=>`${n} / ${m} ステップ`, loA:'最低音', hiA:'最高音', semis:n=>`${n} 半音`, fitOk:'原曲キーで歌えます', fitShift:n=>`${Math.abs(n)} 半音${n > 0 ? '上げる' : '下げる'}と歌えます`, fitWide:n=>`推奨音域より ${n} 半音広いため、メロディーの調整をおすすめします`, apply:'移調する', fitSoon:'制作中', copy:'クレジットをコピー', copied:'コピーしました', creditFor:'ライブラリを選ぶ', usesA:'使い方を選ぶ', ans:{ok:'できます', ask:'事前に同意が必要です', no:'できません', bank:'個別規約を確認'}, basis:'根拠：', readTerms:'共通規約を読む', toContact:'連絡窓口を見る', toBanks:'ライブラリを選んで個別規約を見る',
+  lyricL:'歌詞を入力', rollReset:'元に戻す', rollTip:'音符をドラッグして旋律を変え、空きマスを押して追加、ダブルクリックで削除できます。', stepL:'動かして生成の過程を見る',
+  fitH:'あなたの曲は誰が歌える？', fitP:'2つの丸を動かして曲の最低音と最高音を決めると、各ライブラリで歌えるか、移調が必要かがわかります。', fitSong:'あなたの曲', fitNote:'各ライブラリの推奨音域をもとにした目安です。少し外れた音も歌えることが多いですが、声が不安定になる場合があります。',
+  creditL:'クレジットの例。作品の説明欄に貼り付けられます', useH:'この使い方はできる？', useP:'使い方を選ぶと、規約での扱いを確認できます。',
+  pause:'アニメーションを停止', resume:'アニメーションを再生', title:'バーチャルシンガー歌声ライブラリ計画｜SVS Voicebank Release', menu:'サイトメニュー', livePlay:'作曲配信のクリップを再生', star:'スター', stars:n=>`GitHub でスターを付ける、現在のスター数 ${n}`, pick:'OpenUtau と比較するソフトを選ぶ', item:'項目', cmpNote:d=>`${d}時点の情報です。最新の価格と機能は各公式サイトをご確認ください。製品名とロゴは各権利者に帰属します。`, singer:'シンガー名', phonemizer:'音素器', lang:'歌唱言語', range:'推奨音域', version:'バージョン',
   by:a=>`音声提供：${a}`, go:'ダウンロードページへ', soon:'制作中（未公開）', agree:'ダウンロードの前に、Release ページで規約を読み、同意してください。', limit:'このライブラリの追加規定：', terms:'個別規約', more:'詳しい紹介（中国語）',
   chart:'収録データの音高分布', tip:(n,s)=>`${n}：${s} 秒`, tipNone:'バーを押すと収録秒数を表示します', art:(b,o)=>`「${b}」の立ち絵の著作権は${o}に帰属します。© ${o}`, none:'未公表', site:'公式サイト', none2:'ライブラリはまだありません。',
   license:'LICENSE', common:'利用規約', guide:'インストール方法', third:'第三者コンポーネントのライセンス（中国語）', releases:'すべてのバージョン',
@@ -68,7 +77,7 @@ ja: {pause:'アニメーションを停止', resume:'アニメーションを再
   aboutH:'Hikari です', ab1:'クリエイター、ミックスエンジニアとして活動し、本業は音楽会社のソフトウェアエンジニアです。フォロワー100万人を超える複数のアーティストのほか、多くの個人勢のライブラリも学習してきました。',
   ab2:'学習の仕組みやツール、プログラムの多くは、ほかのエンジニアの惜しみない貢献に支えられています。完成したライブラリを無料で公開することも、この文化を受け継ぐ取り組みの一つです。', abLink:'経歴と音楽作品',
   s1h:'歌い手がたくさんの歌を録音する', s1p:'録音を短く切り分け、ライブラリとして整理します。', s2h:'作り手がメロディーと歌詞を書く', s2p:'音楽ソフトで音符を並べ、音高の動きを整えます。',
-  s3h:'ライブラリがそのとおりに歌う', s3p:'ニューラルネットワークがノイズから少しずつ歌声のスペクトルを作り、音に変えます。役割はあくまで楽器で、作り手の代わりにはなりません。',
+  s3h:'ライブラリがそのとおりに歌う', s3p:'ニューラルネットワークがノイズから少しずつ歌声のスペクトルを作り、音に変えます。ここに映る旋律は、ページ上部で並べた音符です。役割はあくまで楽器で、作り手の代わりにはなりません。',
   banksH:'声を選ぶ', howH:'3ステップではじめる', h1h:'まず規約を読む', h1p:'利用規約と、各ライブラリの個別規約をお読みください。',
   h2h:'Release ページからダウンロード', h2p:'ダウンロードした時点で、LICENSE、利用規約、個別規約を読み、同意したものとみなします。同意しない場合はダウンロードしないでください。',
   h3h:'OpenUtau にドラッグする', h3p:'zip は解凍せずに OpenUtau のウィンドウへドラッグし、シンガーと音素器を選べば、すぐに作り始められます。',
@@ -80,41 +89,112 @@ ja: {pause:'アニメーションを停止', resume:'アニメーションを再
   foot1:'すべてのライブラリは、アーティスト本人または所属事務所の正式な委託により制作されたもので、同人作品ではありません。知的財産権を尊重し、利用規約をお守りください。', foot2:'このページは要約です。規約と相違がある場合は、繁体字中国語版の規約が優先します。', foot3:'本プロジェクトは無料プロジェクトです。無料でダウンロードできますが、利用には規約が適用され、すべての権利は委託元のチームが留保します。'}};
 const L = $$('[data-t]'); for (const e of L) T.zh[e.dataset.t] = e.textContent;
 const store = {get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} }};
-const asked = new URLSearchParams(location.search).get('lang') || store.get('lang') || navigator.language || 'zh';
-let lang = /^ja/i.test(asked) ? 'ja' : /^zh/i.test(asked) ? 'zh' : 'en', t = T[lang];
+let lang = window.SITE.lang, t = T[lang];     // 語言在 index.html 開頭決定
 const ext = {zh: '', en: '.en', ja: '.ja'};
 const docs = () => ({license: FILE + (lang === 'zh' ? 'LICENSE' : `LICENSE${ext[lang]}.txt`), common: `${FILE}TERMS_OF_USE${ext[lang]}.md`, guide: `${FILE}docs/install-guide${ext[lang]}.md`, third: FILE + 'THIRD_PARTY_LICENSES.md', releases: REPO + '/releases'});
 
 const NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'], noteName = m => NAMES[m % 12] + (Math.floor(m / 12) - 1);
 
-/* ---- 首頁的鋼琴捲簾：只有畫面，沒有聲音 ---- */
-const ROWS = 8, KANA = [...'うたをきかせてららら'], svg = $('#roll');
-let notes = [[0,6,2],[2,4,2],[4,2,3],[7,3,1],[8,1,3],[11,3,2],[13,4,2]], cols = 16, head = 0, last = 0, lit = -1;
+/* ---- 首頁的鋼琴捲簾：可以輸入歌詞、拖曳音符；只有畫面，沒有聲音 ---- */
+const ROWS = 8, COLS = 16, LYRIC = 'うたをきかせて', START = [[0,6,2],[2,4,2],[4,2,3],[7,3,1],[8,1,3],[11,3,2],[13,4,2]], CONTOUR = [5,4,2,3,1,3,4,2,1,2,4,3,5,4,2,3];
+const svg = $('#roll'), lyric = $('#lyric'), copyOf = a => a.map(n => [...n]);
+const split = s => s.match(/[a-z0-9'’]+|[^\s、。，．！？,.!?][ぁぃぅぇぉゃゅょァィゥェォャュョー]*/gi) || [];
+let notes = copyOf(START), words = split(LYRIC), head = 0, last = 0, lit = null, drag = null, tapped = null;
 let still = store.get('still') ? store.get('still') === '1' : matchMedia('(prefers-reduced-motion:reduce)').matches;
 function drawRoll() {
-  const w = svg.clientWidth || 900, h = svg.clientHeight || 280, cw = w / cols, rh = h / ROWS;
+  const w = svg.clientWidth || 900, h = svg.clientHeight || 280, cw = w / COLS, rh = h / ROWS;
   svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-  let s = '';
+  let s = '', p = '', text = '';
   for (let r = 0; r < ROWS; r++) s += `<rect x="0" y="${r*rh}" width="${w}" height="${rh}" fill="${r % 2 ? '#30275f' : '#372d6b'}"/>`;
-  for (let c = 1; c < cols; c++) s += `<path d="M${c*cw} 0V${h}" stroke="#463b80" stroke-width="${c % 4 ? 1 : 3}"/>`;
-  const sorted = [...notes].sort((a, b) => a[0] - b[0]);
-  sorted.forEach(([c, r, n], i) => { const x = c*cw + 2, y = r*rh + 3, on = head >= c && head < c + n;
-    s += `<g><rect class="nt" x="${x}" y="${y}" width="${n*cw - 4}" height="${rh - 6}" rx="8" fill="${on ? '#ffd43b' : '#ffb8d2'}"/>${n*cw < 40 ? '' : `<text x="${x + 9}" y="${y + rh/2 + 3}" font-size="${Math.min(18, rh*.55)}" font-weight="700" fill="#1d1738" lang="ja">${KANA[i % KANA.length]}</text>`}</g>`; });
-  let p = '';
-  sorted.forEach(([c, r, n]) => { const y = r*rh + rh/2, a = n*cw < 72 ? (c + n/2)*cw : c*cw + 38; p += `${p ? `S${c*cw - 4} ${y} ` : 'M'}${a} ${y}L${Math.max(a, (c + n)*cw - 16)} ${y}`; });
-  s += `<path d="${p}" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".9" pointer-events="none"/><g id="head" pointer-events="none"><path d="M0 0V${h}" stroke="#9fd4ff" stroke-width="3"/><path d="M-9 0H9L0 13z" fill="#9fd4ff"/></g>`;
-  svg.innerHTML = s; moveHead();
+  for (let c = 1; c < COLS; c++) s += `<path d="M${c*cw} 0V${h}" stroke="#463b80" stroke-width="${c % 4 ? 1 : 3}"/>`;
+  notes.sort((a, b) => a[0] - b[0]).forEach((note, i) => {
+    const [c, r, n] = note, x = c*cw + 2, y = r*rh, mid = y + rh/2, on = head >= c && head < c + n, word = words[i] ?? 'ら', wide = [...word].reduce((k, ch) => k + (/[ -~]/.test(ch) ? .6 : 1), 0);
+    const size = Math.min(18, rh*.58, (n*cw - 8) / wide);
+    s += `<rect class="nt${drag?.note === note ? ' held' : ''}" x="${x}" y="${y + 3}" width="${n*cw - 4}" height="${rh - 6}" rx="8" fill="${on ? '#ffd43b' : '#ffb8d2'}"/>`;
+    if (size >= 9) text += `<text x="${x + Math.min(10, (n*cw - 4 - wide*size)/2)}" y="${mid + size*.36}" font-size="${size}" stroke="${on ? '#ffd43b' : '#ffb8d2'}">${esc(word)}</text>`;
+    p += `${p ? `S${c*cw - cw*.2} ${mid} ` : 'M'}${c*cw + cw*.3} ${mid}L${(c + n)*cw - cw*.3} ${mid}`;
+  });
+  svg.innerHTML = s + `<path d="${p}" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" pointer-events="none"/><g class="words" lang="ja">${text}</g><g id="head" pointer-events="none"><path d="M0 0V${h}" stroke="#9fd4ff" stroke-width="3"/><path d="M-9 0H9L0 13z" fill="#9fd4ff"/></g>`;
+  moveHead();
 }
-const moveHead = () => $('#head')?.setAttribute('transform', `translate(${head / cols * svg.clientWidth} 0)`);
+const moveHead = () => $('#head')?.setAttribute('transform', `translate(${head / COLS * svg.clientWidth} 0)`);
+const noteAt = c => notes.find(n => c >= n[0] && c < n[0] + n[2]);
+const free = (c, n, self) => c >= 0 && c + n <= COLS && !notes.some(o => o !== self && c < o[0] + o[2] && c + n > o[0]);
 function tick(now) {
   const dt = Math.min(.1, (now - last) / 1000); last = now;
   if (!still && !document.hidden && scrollY < innerHeight) {
-    head += dt * 2.4; if (head >= cols) head = 0;
-    const i = notes.findIndex(([c, , n]) => head >= c && head < c + n);
-    if (i !== lit) { lit = i; drawRoll(); } else moveHead();
+    head += dt * 2.4; if (head >= COLS) head = 0;
+    const n = noteAt(Math.floor(head)) || null;
+    if (n !== lit) { lit = n; drawRoll(); } else moveHead();
   }
   requestAnimationFrame(tick);
 }
+const changed = () => { drawRoll(); drawDiff(); };
+const cell = e => { const b = svg.getBoundingClientRect(), k = (v, m) => Math.max(0, Math.min(m - 1, Math.floor(v * m))); return [k((e.clientX - b.left) / b.width, COLS), k((e.clientY - b.top) / b.height, ROWS)]; };
+svg.addEventListener('pointerdown', e => {
+  if (e.button) return;
+  const [c, r] = cell(e), n = noteAt(c), hit = n && n[1] === r;
+  drag = {note: hit ? n : null, from: c - (n?.[0] ?? c), c, r, moved: false};
+  if (hit) { svg.setPointerCapture(e.pointerId); drawRoll(); }
+});
+svg.addEventListener('pointermove', e => {
+  if (!drag?.note) return;
+  const [c, r] = cell(e), n = drag.note, to = c - drag.from;
+  if (r === n[1] && (to === n[0] || !free(to, n[2], n))) return;
+  if (free(to, n[2], n)) n[0] = to;
+  n[1] = r; drag.moved = true; changed();
+});
+svg.addEventListener('pointerup', e => {
+  if (!drag) return;
+  const {note, c, r, moved} = drag; drag = null;
+  if (note) {
+    const twice = !moved && tapped?.note === note && e.timeStamp - tapped.at < 400;
+    if (twice) notes.splice(notes.indexOf(note), 1);
+    tapped = moved || twice ? null : {note, at: e.timeStamp};
+  } else {                                // 同一時間只有一個音：這一格已有音符時，把它移到點的高度
+    const [c2, r2] = cell(e); if (c2 !== c || r2 !== r) return;
+    const n = noteAt(c); if (n) n[1] = r; else notes.push([c, r, free(c, 2) ? 2 : 1]);
+  }
+  changed();
+});
+svg.addEventListener('pointercancel', () => { drag = null; drawRoll(); });
+lyric.addEventListener('input', () => {
+  words = split(lyric.value).slice(0, COLS);
+  if (words.length) { const n = Math.floor(COLS / words.length), extra = COLS % words.length; let c = 0; notes = words.map((_, i) => { const len = Math.min(3, n + (i < extra ? 1 : 0)), note = [c, CONTOUR[i], len]; c += len; return note; }); }
+  else { words = split(LYRIC); notes = copyOf(START); }
+  changed();
+});
+$('#rollReset').onclick = () => { lyric.value = ''; words = split(LYRIC); notes = copyOf(START); changed(); };
+
+/* ---- 從雜訊到歌聲：把捲簾上的旋律畫成頻譜，再依步數混入雜訊 ---- */
+const diff = $('#diff'), step = $('#step'), DW = diff.width, DH = diff.height, noise = Float32Array.from({length: DW * DH}, () => Math.random());
+const COLORS = [[23,17,47],[70,59,128],[168,31,98],[255,184,210],[255,212,59]];
+function drawDiff() {
+  const max = +step.max, a = (step.value / max) ** 1.3, ctx = diff.getContext('2d'), img = ctx.createImageData(DW, DH);
+  for (let x = 0; x < DW; x++) {
+    const at = x / DW * COLS, n = noteAt(at), inside = n ? Math.min(1, (at - n[0]) * 5, (n[0] + n[2] - at) * 5) : 0, base = n ? 5.5 + (ROWS - n[1]) * .75 + Math.sin(x * .75) * .16 * Math.min(1, at - n[0]) : 0;
+    for (let y = 0; y < DH; y++) {
+      const f = DH - y; let v = .05 + .05 * noise[y * DW + x];
+      if (n) { const k = Math.max(1, Math.round(f / base)), d = (f - k * base) / 1.1; v += inside * Math.exp(-d * d) * (.95 * Math.exp(-f / 48) + .25 * Math.exp(-(((f - 46) / 9) ** 2))); }
+      v = Math.min(.999, a * v + (1 - a) * noise[y * DW + x] * .95) * (COLORS.length - 1);
+      const i = Math.floor(v), q = v - i, A = COLORS[i], B = COLORS[i + 1], o = (y * DW + x) * 4;
+      for (let c = 0; c < 3; c++) img.data[o + c] = A[c] + (B[c] - A[c]) * q;
+      img.data[o + 3] = 255;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  $('#stepN').textContent = t.step(step.value, max); step.setAttribute('aria-valuetext', t.step(step.value, max));
+}
+let auto = null;
+const stopAuto = () => { clearInterval(auto); auto = null; };
+step.addEventListener('input', () => { stopAuto(); drawDiff(); });
+new IntersectionObserver(([e], io) => {
+  if (!e.isIntersecting) return;
+  io.disconnect(); if (still) return;
+  step.value = 0; drawDiff();
+  auto = setInterval(() => { step.value = +step.value + 1; drawDiff(); if (step.value === step.max) stopAuto(); }, 130);
+}, {threshold: .6}).observe(diff);
+
 /* ---- 聲庫：資料來自 voicebanks.js，由發佈程式產生 ---- */
 const fit = b => `object-fit:${b.image.width > b.image.height ? 'cover' : 'contain'}`;
 const rays = i => `<svg class="rays" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="200" cy="250" r="190" fill="#30275f"/><circle cx="200" cy="250" r="128" fill="#463b80"/>${[...Array(16)].map((_, k) => { const x = (k*97 + i*53) % 400, y = (k*151 + i*31) % 560, r = 4 + k % 4*3; return `<path fill="${k % 3 ? '#ffb8d2' : '#ffd43b'}" d="M${x} ${y - r}l${r*.3} ${r*.7} ${r*.7} ${r*.3} ${-r*.7} ${r*.3} ${-r*.3} ${r*.7} ${-r*.3} ${-r*.7} ${-r*.7} ${-r*.3} ${r*.7} ${-r*.3}z"/>`; }).join('')}</svg>`;
@@ -142,6 +222,54 @@ function drawBanks() {
 $('#bankList').addEventListener('click', e => { const b = e.target.closest('.bars button'); if (b) show(b); });
 $('#bankList').addEventListener('pointerover', e => { const b = e.target.closest('.bars button'); if (b) show(b); });
 function show(b) { const r = b.closest('.range'); r.querySelector('.hit')?.classList.remove('hit'); b.classList.add('hit'); r.querySelector('output').textContent = t.tip(noteName(+b.dataset.m), Math.round(b.dataset.s)); }
+
+/* 立繪後面的星星跟著游標移動 */
+$('#bankList').addEventListener('pointermove', e => { const s = e.target.closest('.stage'); if (!s || still || e.pointerType === 'touch') return; const b = s.getBoundingClientRect(); s.style.setProperty('--px', ((e.clientX - b.left) / b.width - .5).toFixed(3)); s.style.setProperty('--py', ((e.clientY - b.top) / b.height - .5).toFixed(3)); });
+
+/* ---- 音域工具：比對歌曲音域和各聲庫的建議音域，算出最少要移幾個半音 ---- */
+const lo = $('#lo'), hi = $('#hi'), LOW = +lo.min, SPAN = +lo.max - LOW + 1, bar = (a, b) => `left:${(a - LOW) / SPAN * 100}%;width:${(b - a + 1) / SPAN * 100}%`;
+$('#keys').innerHTML = [...Array(SPAN)].map((_, i) => `<i class="${NAMES[(LOW + i) % 12].includes('#') ? 'black' : ''}">${(LOW + i) % 12 ? '' : `<small>${noteName(LOW + i)}</small>`}</i>`).join('');
+function drawFit() {
+  const a = +lo.value, b = +hi.value;
+  lo.style.zIndex = a > LOW + SPAN / 2 ? 1 : '';      // 兩個圓點重疊時，讓還有空間移動的那個在上面
+  $('#songBar').style = bar(a, b); $('#songOut').textContent = `${noteName(a)}～${noteName(b)}`;
+  lo.setAttribute('aria-label', t.loA); hi.setAttribute('aria-label', t.hiA); lo.setAttribute('aria-valuetext', noteName(a)); hi.setAttribute('aria-valuetext', noteName(b));
+  $('#fitBanks').innerHTML = BANKS.filter(k => k.range_midi).map(k => {
+    const [x, y] = k.range_midi, over = (b - a) - (y - x), shift = over > 0 ? null : a < x ? x - a : b > y ? y - b : 0;
+    const say = shift === null ? t.fitWide(over) : shift ? t.fitShift(shift) : t.fitOk;
+    return `<div class="lane"><b>${esc(k.name)}${k.status === 'public' ? '' : `<small>${esc(t.fitSoon)}</small>`}</b><div class="track"><i style="${bar(x, y)}"></i></div><span>${esc(k.range)}</span><p class="${shift === 0 ? 'yes' : ''}">${esc(say)}${shift ? `<button type="button" data-shift="${shift}" aria-label="${esc(`${t.apply} ${k.name}`)}">${esc(t.apply)}</button>` : ''}</p></div>`;
+  }).join('');
+}
+lo.oninput = () => { if (+lo.value > +hi.value) lo.value = hi.value; drawFit(); };
+hi.oninput = () => { if (+hi.value < +lo.value) hi.value = lo.value; drawFit(); };
+$('#fitBanks').onclick = e => { const n = +e.target.dataset.shift; if (n) { lo.value = +lo.value + n; hi.value = +hi.value + n; drawFit(); lo.focus({preventScroll: true}); } };
+$('#fit').hidden = !BANKS.some(k => k.range_midi);
+
+/* ---- 來源標示：格式取自個別規約，由發佈程式寫進 voicebanks.js ---- */
+const CREDITS = BANKS.filter(b => b.status === 'public' && b.credit?.text), creditText = $('#creditText'), copy = $('#copy');
+let credit = 0, copiedAt = 0;
+function drawCredit() {
+  const b = CREDITS[credit]; $('#credit').hidden = !b; if (!b) return;
+  creditText.value = [b.credit.text, b.credit.note?.[lang]].filter(Boolean).join('\n'); copy.textContent = t.copy;
+  const pickBank = $('#creditPick'); pickBank.hidden = CREDITS.length < 2; pickBank.setAttribute('aria-label', t.creditFor);
+  pickBank.innerHTML = CREDITS.map((k, i) => `<button type="button" data-i="${i}" aria-pressed="${i === credit}">${esc(k.name)}</button>`).join('');
+}
+$('#creditPick').onclick = e => { const b = e.target.closest('button'); if (b) { credit = +b.dataset.i; drawCredit(); $(`#creditPick [data-i="${credit}"]`).focus(); } };
+copy.onclick = async () => {
+  try { await navigator.clipboard.writeText(creditText.value); } catch { creditText.select(); if (!document.execCommand('copy')) return; }
+  copy.textContent = t.copied; clearTimeout(copiedAt); copiedAt = setTimeout(() => { copy.textContent = t.copy; }, 2000);
+};
+
+/* ---- 這樣用可以嗎？：問答寫在 uses.js ---- */
+let use = 0;
+function drawUses() {
+  const rows = window.USES[lang], [kind, , why, basis] = rows[use], next = {ask: ['#contact', t.toContact], bank: ['#banks', t.toBanks]}[kind];
+  $('#uses').setAttribute('aria-label', t.usesA);
+  $('#uses').innerHTML = rows.map(([, q], i) => `<button type="button" data-i="${i}" aria-pressed="${i === use}">${esc(q)}</button>`).join('');
+  $('#answer').className = 'answer ' + kind;
+  $('#answer').innerHTML = `<strong>${esc(t.ans[kind])}</strong><p>${esc(why)}</p><p class="basis">${esc(t.basis + basis)}</p><p class="links">${next ? link(...next) : ''}${link(docs().common, t.readTerms)}</p>`;
+}
+$('#uses').onclick = e => { const b = e.target.closest('button'); if (b) { use = +b.dataset.i; drawUses(); $(`#uses [data-i="${use}"]`).focus({preventScroll: true}); $('#answer').scrollIntoView({block: 'nearest'}); } };   // 手機上答案在按鈕下方，捲到看得見的位置
 
 /* ---- GitHub 星星數：開啟網頁時向 GitHub API 取得；從 GitHub 回來時再更新一次 ---- */
 let stars = null, starred = false;
@@ -171,12 +299,12 @@ $('#play').onclick = () => {
   $('#screen').replaceChildren(f); f.focus();
 };
 
-/* ---- 軟體比較：資料在 engines.js。窄螢幕只顯示 OpenUtau 和選到的那一個 ---- */
+/* ---- 軟體比較：資料在 engines.js。平板和手機只顯示 OpenUtau 和選到的那一個 ---- */
 let pick = 1;
 function drawCompare() {
   const {products: P, rows, checked} = window.ENGINES, cls = i => i === 0 ? 'own' : i === pick ? '' : 'away';
   const cell = s => { const [a, ...more] = s.split('|'); return `${more.length ? `<b>${esc(a)}</b>` : esc(a)}${more.map(m => `<small>${esc(m)}</small>`).join('')}`; };
-  $('#cmp').innerHTML = `<thead><tr><th scope="col" aria-label="${esc(t.item)}"></th>${P.map((p, i) => `<th scope="col" class="${cls(i)}"><a href="${esc(p.url)}"><img${p.dark ? ' class="dark"' : ''} src="${esc(p.logo)}" alt="" width="44" height="44"><span>${esc(p.name)}</span></a></th>`).join('')}</tr></thead><tbody>${rows[lang].map(([h, ...c]) => `<tr><th scope="row">${esc(h)}</th>${c.map((x, i) => `<td class="${cls(i)}">${cell(x)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  $('#cmp').innerHTML = `<thead><tr><th scope="col" aria-label="${esc(t.item)}"></th>${P.map((p, i) => `<th scope="col" class="${cls(i)}"><a href="${esc(p.url)}"><img class="${p.dark ? 'dark' : p.wide ? 'wide' : ''}" src="${esc(p.logo)}" alt="" width="44" height="44"><span>${esc(p.name)}</span></a></th>`).join('')}</tr></thead><tbody>${rows[lang].map(([h, ...c]) => `<tr><th scope="row">${esc(h)}</th>${c.map((x, i) => `<td class="${cls(i)}">${cell(x)}</td>`).join('')}</tr>`).join('')}</tbody>`;
   $('#pick').setAttribute('aria-label', t.pick);
   $('#pick').innerHTML = P.slice(1).map((p, i) => `<button type="button" data-i="${i + 1}" aria-pressed="${i + 1 === pick}">${esc(p.name)}</button>`).join('');
   $('#cmpNote').textContent = t.cmpNote(checked[lang]);
@@ -185,13 +313,13 @@ $('#pick').onclick = e => { const b = e.target.closest('button'); if (b) { pick 
 
 /* ---- 動畫與語言 ---- */
 function drawGifs() {
-  for (const g of $$('.gif')) g.innerHTML = `<img src="gif/${g.dataset.gif}.${still ? 'png' : 'gif'}" width="480" height="320" loading="lazy" alt="">`;
+  for (const g of $$('[data-gif]')) g.innerHTML = `<img src="gif/${g.dataset.gif}.${still ? 'png' : 'gif'}" width="480" height="320" loading="lazy" alt="">`;
   document.documentElement.classList.toggle('still', still);
   $('#motion').textContent = still ? t.resume : t.pause;
 }
 $('#motion').onclick = () => { still = !still; store.set('still', still ? '1' : '0'); drawGifs(); };
 function setLang(l) {
-  lang = l; t = T[l]; document.documentElement.lang = {zh: 'zh-Hant', en: 'en', ja: 'ja'}[l];
+  lang = l; t = T[l]; window.SITE.font(l); document.documentElement.lang = {zh: 'zh-Hant', en: 'en', ja: 'ja'}[l];
   for (const e of L) e.textContent = t[e.dataset.t] ?? T.zh[e.dataset.t];
   for (const b of $$('[data-lang]')) b.setAttribute('aria-pressed', b.dataset.lang === l);
   document.title = t.title; $('.top nav').setAttribute('aria-label', t.menu);
@@ -199,7 +327,8 @@ function setLang(l) {
   $('#license').href = d.license; $('#common').href = d.common; $('#termsLinks').innerHTML = row('common', 'license'); $('#installLinks').innerHTML = row('guide'); $('#footLinks').innerHTML = row('license', 'common', 'guide', 'third', 'releases');
   $('#motion').textContent = still ? t.resume : t.pause;
   $('#play')?.setAttribute('aria-label', t.livePlay); const live = $('#screen iframe'); if (live) live.title = t.livePlay;
-  drawBanks(); drawCompare(); drawStars();
+  lyric.placeholder = LYRIC;
+  drawBanks(); drawCompare(); drawStars(); drawDiff(); drawFit(); drawCredit(); drawUses();
 }
 for (const b of $$('[data-lang]')) b.onclick = () => { store.set('lang', b.dataset.lang); setLang(b.dataset.lang); };
 setLang(lang); drawGifs(); drawRoll(); loadStars();

@@ -152,26 +152,6 @@ def arrange(t: float) -> Pen:
     return p
 
 
-def diffuse(t: float) -> Pen:
-    """雜訊逐步變成歌聲的頻譜。"""
-    p = Pen()
-    rnd = random.Random(int(t * 30) if t < .62 else 99)
-    clean = part(t, .08, .62) * (1 - part(t, .93, 1))
-    cols, rows, cw, ch = 48, 22, 9, 11.6
-    p.rect(16, 22, 448, 276, PANEL, 14)
-    ramp = [PANEL, "#54408f", "#a565ae", PINK, "#ffe3a3"]
-    for c in range(cols):
-        base = 3.1 + 1.1 * math.sin(c / 7.5) + (.18 * math.sin(c * 1.6) if c % 24 > 10 else 0)
-        gate = 0 if c % 16 in (0, 15) else min(1, min(c % 16, 15 - c % 16) / 2.5)
-        for r in range(rows):
-            f = rows - r
-            tone = max(math.exp(-((f - base * h) ** 2) * 1.5) * (1.05 - h * .13) for h in range(1, 7))
-            v = mix(rnd.random() * .95, tone * gate, clean)
-            k = max(0, min(3.999, v * 4))
-            p.rect(24 + c * cw, 32 + r * ch, cw - 1.4, ch - 1.4, ramp[round(k)], 1.5)
-    return p
-
-
 def terms(t: float) -> Pen:
     """看完規約，打勾同意。"""
     p = Pen()
@@ -274,38 +254,9 @@ def install(t: float) -> Pen:
     return p
 
 
-def credit(t: float) -> Pen:
-    """在作品裡標示來源。"""
-    p = Pen()
-    p.rect(50, 26, 392, 226, "#120d2b", 16)
-    p.rect(44, 20, 392, 226, PANEL, 16)
-    p.poly([(44, 200), (150, 120), (230, 186), (318, 96), (436, 190), (436, 232), (44, 232)], LINE)
-    p.circle(362, 74, 24, STAR)
-    p.circle(372, 66, 22, PANEL)
-    for i, (x, y) in enumerate(((92, 62), (150, 88), (214, 50), (276, 78), (410, 118))):
-        p.star(x, y, 5 + 2.5 * math.sin((t * 2 + i / 5) * math.tau), WHITE)
-    for j in range(26):
-        h = 6 + 26 * abs(math.sin((t * 3 + j / 6.5) * math.pi) * math.sin(j * 1.7 + 1))
-        p.rect(66 + j * 13.6, 148 - h / 2, 6, h, PINK, 3)
-    q = part(t, .1, .55)
-    p.rect(62, 188, 356, 42, WHITE, 10)
-    p.rect(74, 200, 18, 18, "#c23a78", 5)
-    widths, x, left = (52, 34, 74, 28, 60), 104, 288 * q
-    for i, w in enumerate(widths):
-        p.rect(x, 205, max(0, min(w, left)), 9, INK if i % 2 == 0 else "#8f83bd", 4)
-        x, left = x + w + 10, left - w - 10
-    if q < 1 or int(t * 12) % 2:
-        p.rect(104 + 288 * q, 198, 3, 23, "#c23a78", 1)
-    p.rect(44, 268, 392, 8, LINE, 4)
-    p.rect(44, 268, 392 * t, 8, PINK, 4)
-    p.circle(44 + 392 * t, 272, 9, WHITE)
-    return p
-
-
 SCENES = {  # 名稱：（繪圖函式、張數、每張毫秒、靜態圖取用的時間點）
-    "record": (record, 40, 60, .4), "arrange": (arrange, 60, 60, .72), "diffuse": (diffuse, 44, 70, .8),
+    "record": (record, 40, 60, .4), "arrange": (arrange, 60, 60, .72),
     "terms": (terms, 48, 60, .85), "release": (release, 50, 60, .85), "install": (install, 60, 60, .92),
-    "credit": (credit, 50, 60, .8),
 }
 
 
