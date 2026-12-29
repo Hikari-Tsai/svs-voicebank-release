@@ -9,7 +9,7 @@ Version: <!--v:terms.version-->v1.4<!--/v--> | Effective date: <!--v:terms.effec
 
 These Terms apply to every singing voicebank in this repository. Each voicebank was formally commissioned by the artist or the artist's management agency and reproduces **the voice of a real artist**. When using a voicebank, you must therefore respect the artist's personality and reputation as well as ordinary copyright rules.
 
-**By downloading, installing, copying or otherwise using a voicebank, you confirm that you have read and agree to the [LICENSE](LICENSE), these Terms and the voicebank-specific terms. If you do not agree, do not download or use it.**
+**By downloading, installing, copying or otherwise using a voicebank, you confirm that you have read and agree to the [LICENSE](LICENSE.en.txt), these Terms and the voicebank-specific terms. If you do not agree, do not download or use it.**
 
 ---
 

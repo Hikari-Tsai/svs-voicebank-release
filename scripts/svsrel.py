@@ -31,6 +31,7 @@ import subprocess
 import sys
 import zipfile
 from pathlib import Path, PurePosixPath
+from urllib.parse import quote
 
 try:
     import yaml
@@ -202,6 +203,9 @@ def bank_view(cfg: dict, state: dict, bank_id: str) -> dict:
     return bank
 
 
+LICENSE_FILES = {"zh": "LICENSE", "en": "LICENSE.en.txt", "ja": "LICENSE.ja.txt"}
+INSTALL_GUIDES = {"zh": "install-guide.md", "en": "install-guide.en.md", "ja": "install-guide.ja.md"}  # 在 docs/
+INSTALL_ASSETS = {"zh": "INSTALL.md", "en": "INSTALL.en.md", "ja": "INSTALL.ja.md"}
 TERMS_TRANSLATIONS = {"en": "TERMS_OF_USE.en.md", "ja": "TERMS_OF_USE.ja.md"}  # 共通條款的參考譯文
 
 
@@ -262,12 +266,43 @@ def block_catalog(md: Path, cfg: dict, state: dict, ctx: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+INSTALL_TEXT = {
+    "zh": {"head": "| 聲庫 | 歌手名稱 | 音素器 | 聲碼器 | 建議音域 | 下載 |",
+           "closed": "> [!NOTE]\n> **聲庫包目前尚未提供下載。** 本教學供日後開放下載時使用。\n",
+           "open": "> [!IMPORTANT]\n> 各聲庫的下載連結見下方表格。**按下下載，即表示你已閱讀並同意 [LICENSE](../LICENSE)、"
+                   "[聲庫使用規約](../TERMS_OF_USE.md)和個別規約；不同意請勿下載。**\n"},
+    "en": {"head": "| Voicebank | Singer name | Phonemizer | Vocoder | Recommended range | Download |",
+           "closed": "> [!NOTE]\n> **The voicebanks are not available for download yet.** This guide is for use once they are released.\n",
+           "open": "> [!IMPORTANT]\n> Download links are in the table below. **By downloading, you confirm that you have read and agree to "
+                   "the [LICENSE](../LICENSE.en.txt), the [Terms of Use](../TERMS_OF_USE.en.md) and the voicebank-specific terms. "
+                   "If you do not agree, do not download.**\n",
+           "public": "[{asset}]({url}) (by downloading, you agree to the terms)", "draft": "Not available yet (release in preparation)",
+           "unreleased": "Not available yet"},
+    "ja": {"head": "| ライブラリ | シンガー名 | 音素器 | ボコーダー | 推奨音域 | ダウンロード |",
+           "closed": "> [!NOTE]\n> **ライブラリはまだダウンロードできません。** 本ガイドは公開後にご利用ください。\n",
+           "open": "> [!IMPORTANT]\n> ダウンロードリンクは下の表にあります。**ダウンロードした時点で、[LICENSE](../LICENSE.ja.txt)、"
+                   "[利用規約](../TERMS_OF_USE.ja.md)、個別規約を読み、同意したものとみなします。同意しない場合はダウンロードしないでください。**\n",
+           "public": "[{asset}]({url})（ダウンロードした時点で規約に同意したものとみなします）", "draft": "未公開（公開準備中）",
+           "unreleased": "未公開"},
+}
+
+
+def guide_lang(md: Path) -> str:
+    return next((lang for lang, name in INSTALL_GUIDES.items() if name == md.name), "zh")
+
+
 def block_install_table(md: Path, cfg: dict, state: dict, ctx: dict) -> str:
-    lines = ["| 聲庫 | 歌手名稱 | 音素器 | 聲碼器 | 建議音域 | 下載 |",
-             "|---|---|---|---|---|---|"]
+    lang = guide_lang(md)
+    words, table = INSTALL_TEXT[lang], cfg.get("translations") or {}
+    lines = [words["head"], "|---|---|---|---|---|---|"]
     for bank_id in cfg.get("voicebanks", {}):
         b = bank_view(cfg, state, bank_id)
         vb = rel(md, f"voicebanks/{bank_id}/VOICEBANK.md")
+        if lang != "zh":
+            st = state.get(bank_id, {})
+            b["download"] = words[st.get("status", "unreleased")].format(asset=st.get("asset"), url=st.get("url"))
+            b["vocoder"] = (table.get(fmt(b.get("vocoder"))) or {}).get(lang) or b.get("vocoder")
+            b["range"] = BANK_TERMS_TEXT[lang]["unset"] if b.get("range") is None else b["range"]
         lines.append(f"| [{fmt(b.get('name'))}]({vb}) | `{fmt(b.get('singer'))}` | {fmt(b.get('phonemizer'))} "
                      f"| {fmt(b.get('vocoder'))} | {fmt(b.get('range'))} | {b['download']} |")
     return "\n".join(lines) + "\n"
@@ -312,10 +347,7 @@ def block_readme_notice(md: Path, cfg: dict, state: dict, ctx: dict) -> str:
 
 
 def block_install_notice(md: Path, cfg: dict, state: dict, ctx: dict) -> str:
-    if any_public(cfg, state):
-        return ("> [!IMPORTANT]\n> 各聲庫的下載連結見下方表格。"
-                "**按下下載，即表示你已閱讀並同意 [LICENSE](../LICENSE)、[聲庫使用規約](../TERMS_OF_USE.md)和個別規約；不同意請勿下載。**\n")
-    return "> [!NOTE]\n> **聲庫包目前尚未提供下載。** 本教學供日後開放下載時使用。\n"
+    return INSTALL_TEXT[guide_lang(md)]["open" if any_public(cfg, state) else "closed"]
 
 
 BLOCKS = {
@@ -431,6 +463,9 @@ def bank_terms(cfg: dict, state: dict, bank_id: str, lang: str) -> tuple[str, li
 
 def missing_translations(cfg: dict, bank_id: str) -> list[str]:
     found = [item for lang in ("en", "ja") for item in bank_terms(cfg, {}, bank_id, lang)[1]]
+    vocoder = get_bank(cfg, bank_id).get("vocoder")
+    found += [f"voicebanks.yaml：translations 的「{vocoder}」（{lang}）" for lang in ("en", "ja")
+              if vocoder and not ((cfg.get("translations") or {}).get(vocoder) or {}).get(lang)]
     return [f"{item} 缺少翻譯" for item in dict.fromkeys(found)]
 
 
@@ -554,7 +589,7 @@ def changed_files() -> list[str]:
 
 def is_managed(path: str, bank_id: str) -> bool:
     """publish 可以一併 commit 的檔案：設定、狀態、文件，以及這個聲庫的資料夾。"""
-    return (path in ("voicebanks.yaml", "release-state.yaml", "LICENSE") or path.endswith(".md")
+    return (path in ("voicebanks.yaml", "release-state.yaml", *LICENSE_FILES.values()) or path.endswith(".md")
             or re.fullmatch(r"voicebanks/[^/]+/artist\.yaml", path) is not None
             or path.startswith(f"voicebanks/{bank_id}/"))
 
@@ -596,6 +631,12 @@ def check_files(cfg: dict, bank_id: str) -> list[str]:
         path = ROOT / name
         if not path.exists() or f"<!--translated-from:{version}-->" not in path.read_text(encoding="utf-8"):
             errors.append(f"{name} 不是規約 {version} 的譯文，請更新譯文和開頭的 translated-from 版本")
+    license_version = re.search(r"^版本：(\S+)", (ROOT / "LICENSE").read_text(encoding="utf-8"), re.M)
+    for lang, prefix in (("en", "Translated from: LICENSE, version "), ("ja", "翻訳元：LICENSE、バージョン ")):
+        path = ROOT / LICENSE_FILES[lang]
+        text = path.read_text(encoding="utf-8") if path.exists() else ""
+        if not license_version or f"{prefix}{license_version[1]}\n" not in text:
+            errors.append(f"{path.name} 不是目前 LICENSE 的譯文，請更新譯文和開頭的版本")
     return errors
 
 
@@ -669,9 +710,9 @@ def package_effective(cfg: dict, release_date: str) -> str:
     return str(eff) if eff and eff != "auto" else release_date
 
 
-def install_guide(cfg: dict, state: dict, bank_id: str, entry: dict) -> str:
+def install_guide(cfg: dict, state: dict, bank_id: str, entry: dict, lang: str) -> str:
     """附在發行包裡的安裝教學：只列這個聲庫，並視為已公開。"""
-    path = ROOT / "docs" / "install-guide.md"
+    path = ROOT / "docs" / INSTALL_GUIDES[lang]
     only = {**cfg, "voicebanks": {bank_id: get_bank(cfg, bank_id)}}
     text = render(path, path.read_text(encoding="utf-8"), only, {**state, bank_id: {**entry, "status": "public"}})
     return strip_markers(absolutize_links(text, path, cfg))
@@ -825,7 +866,8 @@ def readme_txt(cfg: dict, bank_id: str, bank: dict, version: str, release_date: 
         "",
         "【使用前請閱讀】",
         "本資料夾內的 LICENSE.txt、TERMS_OF_USE.md（共通條款）、TERMS.md（本聲庫的個別規約）。",
-        "English: TERMS_OF_USE.en.md, TERMS.en.md / 日本語：TERMS_OF_USE.ja.md、TERMS.ja.md",
+        "English: INSTALL.en.md, LICENSE.en.txt, TERMS_OF_USE.en.md, TERMS.en.md",
+        "日本語：INSTALL.ja.md、LICENSE.ja.txt、TERMS_OF_USE.ja.md、TERMS.ja.md",
         "個人非商業使用免費，不需申請；下載、安裝或使用本聲庫，即表示已閱讀並同意上述文件。",
         ("影片或直播的平台收益（廣告分潤、贊助）也不需申請；其他商業用途" if platform_revenue_allowed(bank) else "商業用途")
         + "，以及法人或團體的使用，請依規約事先取得同意。",
@@ -851,12 +893,23 @@ def platform_revenue_allowed(bank: dict) -> bool:
     return str((bank.get("scope") or {}).get("platform_revenue") or "").startswith("允許")
 
 
+def download_button(url: str, size: int) -> str:
+    """Release 頁面最上方的下載按鈕（Shields.io 徽章），直接連到聲庫 zip。"""
+    label = quote("下載聲庫 / Download / ダウンロード", safe="")
+    message = quote(f"ZIP {size / 1e6:.0f} MB", safe="")
+    return (f"[![下載聲庫 / Download voicebank / ライブラリをダウンロード]"
+            f"(https://img.shields.io/badge/{label}-{message}-2ea44f?style=for-the-badge)]({url})")
+
+
 def release_notes(cfg: dict, bank_id: str, bank: dict, version: str, asset: str,
-                  terms_asset: str, digest: str, release_date: str, stats: bool) -> str:
+                  terms_asset: str, digest: str, release_date: str, stats: bool,
+                  size: int) -> str:
     """GitHub Release 頁面的說明：中文、英文、日文三種語言。"""
-    license_, terms = blob_url(cfg, "LICENSE"), blob_url(cfg, "TERMS_OF_USE.md")
+    terms = blob_url(cfg, "TERMS_OF_USE.md")
+    license_ = {lang: blob_url(cfg, file) for lang, file in LICENSE_FILES.items()}
     specific = {lang: blob_url(cfg, f"voicebanks/{bank_id}/{file}") for lang, file in BANK_TERMS.items()}
-    guide, third = blob_url(cfg, "docs/install-guide.md"), blob_url(cfg, "THIRD_PARTY_LICENSES.md")
+    guide = {lang: blob_url(cfg, f"docs/{file}") for lang, file in INSTALL_GUIDES.items()}
+    third = blob_url(cfg, "THIRD_PARTY_LICENSES.md")
     openutau = "https://github.com/openutau/OpenUtau/releases"
     name, singer, phonemizer = bank["name"], bank["singer"], bank["phonemizer"]
     zh, en, ja = LANGUAGE_NAMES.get(bank["language"], (bank["language"],) * 3)
@@ -889,16 +942,18 @@ def release_notes(cfg: dict, bank_id: str, bank: dict, version: str, asset: str,
     return "\n".join([
         f"# {bank['display_name']} {version}",
         "",
+        download_button(download_url(cfg, tag_for(bank_id, version), asset), size),
+        "",
         "> [!IMPORTANT]",
         # 規約連結直接放在各語言的句子裡，讀者只會看到自己語言的版本
-        f"> **按下下載，即表示你已閱讀並同意 [LICENSE]({license_})、[聲庫使用規約]({terms})和[個別規約]({specific['zh']})；"
+        f"> **按下下載，即表示你已閱讀並同意 [LICENSE]({license_['zh']})、[聲庫使用規約]({terms})和[個別規約]({specific['zh']})；"
         "不同意請勿下載。**",
         ">",
-        f"> **By downloading, you confirm that you have read and agree to the [LICENSE]({license_}), the "
+        f"> **By downloading, you confirm that you have read and agree to the [LICENSE]({license_['en']}), the "
         f"[Terms of Use]({blob_url(cfg, TERMS_TRANSLATIONS['en'])}) and the [voicebank-specific terms]({specific['en']}). "
         "If you do not agree, do not download.**",
         ">",
-        f"> **ダウンロードした時点で、[LICENSE]({license_})、[利用規約]({blob_url(cfg, TERMS_TRANSLATIONS['ja'])})、"
+        f"> **ダウンロードした時点で、[LICENSE]({license_['ja']})、[利用規約]({blob_url(cfg, TERMS_TRANSLATIONS['ja'])})、"
         f"[個別規約]({specific['ja']})を読み、同意したものとみなします。同意しない場合はダウンロードしないでください。**",
         "",
         "## 中文",
@@ -912,7 +967,7 @@ def release_notes(cfg: dict, bank_id: str, bank: dict, version: str, asset: str,
         f"2. 下載 `{asset}`，不用解壓縮，直接拖進 OpenUtau 視窗。",
         f"3. 歌手選擇 `{singer}`，音素器選擇 **{phonemizer}**。",
         "",
-        f"詳細步驟見 `INSTALL.md` 或[線上安裝教學]({guide})。",
+        f"詳細步驟見 `INSTALL.md` 或[線上安裝教學]({guide['zh']})。",
         "",
         "### 使用規則",
         "",
@@ -934,6 +989,8 @@ def release_notes(cfg: dict, bank_id: str, bank: dict, version: str, asset: str,
         f"2. Download `{asset}` and drag it into the OpenUtau window without unzipping it.",
         f"3. Select `{singer}` as the singer and **{phonemizer}** as the phonemizer.",
         "",
+        f"For detailed steps, see `INSTALL.en.md` or the [online installation guide]({guide['en']}).",
+        "",
         "### Rules",
         "",
         "- Credit the voicebank, and make clear that the vocals are synthesized and not sung by the artist.",
@@ -954,6 +1011,8 @@ def release_notes(cfg: dict, bank_id: str, bank: dict, version: str, asset: str,
         f"2. `{asset}` をダウンロードし、解凍せずに OpenUtau のウィンドウへドラッグします。",
         f"3. シンガーに `{singer}`、音素器（Phonemizer）に **{phonemizer}** を選択します。",
         "",
+        f"詳しい手順は `INSTALL.ja.md` または[オンラインのインストール方法]({guide['ja']})をご覧ください。",
+        "",
         "### 利用ルール",
         "",
         "- 作品を公開する際はクレジットを表記し、合成音声であり、アーティスト本人の歌唱ではないことを明示してください。",
@@ -972,7 +1031,8 @@ def release_notes(cfg: dict, bank_id: str, bank: dict, version: str, asset: str,
         "| 檔案 / File / ファイル | 說明 / Description / 説明 |",
         "|---|---|",
         f"| `{asset}` | 聲庫 / Voicebank / 歌声ライブラリ |",
-        "| `INSTALL.md` | 安裝教學 / Installation guide / インストール方法 |",
+        "| `INSTALL.md`<br>`INSTALL.en.md`<br>`INSTALL.ja.md` | 安裝教學 / Installation guide / インストール方法<br>"
+        "（中文 / English / 日本語） |",
         *(["| `STATS.md` | 統計報告 / Statistics report / 統計レポート |"] if stats else []),
         "| `TERMS_OF_USE.md`<br>`TERMS_OF_USE.en.md`<br>`TERMS_OF_USE.ja.md` | 聲庫使用規約 / Terms of Use / 利用規約<br>"
         "（中文 / English / 日本語） |",
@@ -1046,15 +1106,16 @@ def build_package(cfg: dict, state: dict, bank_id: str) -> dict:
     translations = {name: packaged(ROOT / name, lang) for lang, name in TERMS_TRANSLATIONS.items()}
     terms_bank = {name: packaged(bdir / name, lang, bank_terms(cfg_pkg, {**state, bank_id: entry}, bank_id, lang)[0])
                   for lang, name in BANK_TERMS.items()}
-    guide = install_guide(cfg, state, bank_id, entry)
+    guides = {name: install_guide(cfg, state, bank_id, entry, lang) for lang, name in INSTALL_ASSETS.items()}
     ensure_charts(bank_id, version)
     stats = stats_report(cfg, bank_id, version) if has_stats(bank_id, version) else None
     extras = {
-        f"{root_dir}/LICENSE.txt": (ROOT / "LICENSE").read_text(encoding="utf-8"),
+        **{f"{root_dir}/{'LICENSE.txt' if name == 'LICENSE' else name}": (ROOT / name).read_text(encoding="utf-8")
+           for name in LICENSE_FILES.values()},
         f"{root_dir}/TERMS_OF_USE.md": terms_common,
         **{f"{root_dir}/{name}": content for name, content in translations.items()},
         **{f"{root_dir}/{name}": content for name, content in terms_bank.items()},
-        f"{root_dir}/INSTALL.md": guide,
+        **{f"{root_dir}/{name}": content for name, content in guides.items()},
         f"{root_dir}/readme.txt": readme_txt(cfg, bank_id, bank, version, release_date),
     }
     if stats:
@@ -1078,18 +1139,18 @@ def build_package(cfg: dict, state: dict, bank_id: str) -> dict:
         (dist / "TERMS_OF_USE.md", terms_common),
         *((dist / name, content) for name, content in translations.items()),
         *((dist / name, content) for name, content in bank_assets.items()),
-        (dist / "INSTALL.md", guide),
+        *((dist / name, content) for name, content in guides.items()),
         *([(dist / "STATS.md", stats)] if stats else []),
         (dist / "SHA256SUMS", f"{digest} *{asset}\n"),
         (notes, release_notes(cfg, bank_id, bank, version, asset, terms_asset, digest, release_date,
-                              stats=bool(stats))),
+                              stats=bool(stats), size=out.stat().st_size)),
     ):
         path.write_text(content, encoding="utf-8", newline="\n")
     print(f"發行包：{out.relative_to(ROOT).as_posix()}（{out.stat().st_size / 1e6:.1f} MB）")
     print(f"SHA-256：{digest}")
     return {"entry": entry, "tag": tag, "title": f"{bank['display_name']} {version}", "notes": notes,
             "files": [out, dist / "TERMS_OF_USE.md", *(dist / name for name in translations),
-                      *(dist / name for name in bank_assets), dist / "INSTALL.md",
+                      *(dist / name for name in bank_assets), *(dist / name for name in guides),
                       *([dist / "STATS.md"] if stats else []), dist / "SHA256SUMS"]}
 
 

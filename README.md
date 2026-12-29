@@ -6,6 +6,8 @@
 
 ## 🎵 免費聲庫（但不是開源，請見 [LICENSE](LICENSE)）
 
+[LICENSE in English](LICENSE.en.txt)｜[日本語の LICENSE](LICENSE.ja.txt)
+
 這裡收錄**真實藝人授權製作的歌聲合成聲庫**：認識每個聲庫、查看使用規約，並取得安裝說明。
 
 > [!IMPORTANT]
@@ -53,7 +55,7 @@
 
 1. 先閱讀[聲庫使用規約](TERMS_OF_USE.md)（[English](TERMS_OF_USE.en.md)｜[日本語](TERMS_OF_USE.ja.md)）和該聲庫的個別規約。
 2. 從聲庫一覽進入下載頁面。**按下下載，即表示你已閱讀並同意 [LICENSE](LICENSE)、聲庫使用規約和個別規約**；不同意請勿下載。
-3. 依照[安裝教學](docs/install-guide.md)安裝，就可以開始創作。
+3. 依照[安裝教學](docs/install-guide.md)（[English](docs/install-guide.en.md)｜[日本語](docs/install-guide.ja.md)）安裝，就可以開始創作。
 
 **個人非商業使用免費，不需申請。** 影片或直播的平台收益（廣告分潤、贊助），個別規約允許時也不需申請。其他商業用途，以及公司或團體的使用，請先洽藝人所屬的經紀團隊或所屬企業。
 
@@ -115,7 +117,7 @@
 | 3 | 檢查 | `check` | 無，不修改檔案 |
 | 4 | 推送文件和設定 | `git push` | 倉庫的文件會更新，聲庫還不能下載 |
 | 5 | 預覽草稿 | `release` | 上傳草稿，只有維護者看得到 |
-| 6 | 正式公開 | `publish` | **所有人都能下載，不能再覆寫** |
+| 6 | 正式公開 | `publish` | **所有人都能下載**，發佈程式不會再覆寫這個版本 |
 
 依你的情況選擇要做的步驟：
 
@@ -186,6 +188,8 @@ py scripts/dataset_charts.py charts voicebanks/<藝人ID>/<聲庫ID>/experiments
 - 法務審閱完成後，把 `legal_reviewed` 改成 `true`。
 - 修改[聲庫使用規約](TERMS_OF_USE.md)後，更新規約版本，以及[英文版](TERMS_OF_USE.en.md)和[日文版](TERMS_OF_USE.ja.md)。
 
+修改 [LICENSE](LICENSE) 時，也要更新開頭的版本日期，以及[英文版](LICENSE.en.txt)和[日文版](LICENSE.ja.txt)；修改[安裝教學](docs/install-guide.md)時，要一起修改[英文版](docs/install-guide.en.md)和[日文版](docs/install-guide.ja.md)。
+
 填好後存檔，再同步到各文件：
 
 ```powershell
@@ -254,6 +258,7 @@ py scripts/svsrel.py release <藝人ID>/<聲庫ID>
 - [ ] 標題、版本和中英日說明正確。
 - [ ] 規約連結都能打開，三種語言的內容正確。
 - [ ] 分佈圖有顯示出來。
+- [ ] 最上方的下載按鈕有顯示檔案大小。按鈕要等正式公開後才能下載，草稿階段請從頁面最下方的附件下載。
 - [ ] 來源標示、聯絡窗口和官方網頁正確。
 - [ ] 下載 zip，拖進 OpenUtau 後可以安裝，歌手名稱和圖片正確，而且能正常唱歌。
 
@@ -265,7 +270,9 @@ py scripts/svsrel.py release <藝人ID>/<聲庫ID>
 ### 步驟 6：正式公開
 
 > [!WARNING]
-> **公開後任何人都能下載，而且這個版本不能再覆寫。** 要修改聲庫內容，只能用新的版本號重新發佈。
+> **公開後任何人都能下載，發佈程式也不會覆寫已公開的版本。** 要修改聲庫內容，請用新的版本號重新發佈。
+>
+> 這是本倉庫的規則，不是 GitHub 的限制，目的是避免同一個版本號出現不同的檔案，並讓 SHA-256 和隨附的規約可以追溯。只有 Release 說明的錯字，可以直接在 GitHub 頁面按 Edit 修改。
 
 ```powershell
 py scripts/svsrel.py publish <藝人ID>/<聲庫ID>

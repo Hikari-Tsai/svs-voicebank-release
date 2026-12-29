@@ -52,7 +52,7 @@ scope_template:
   - {key: artist_name,        label: 使用藝人姓名宣傳作品,                               default: 只能用於標示來源}
   - {key: controversial,      label: 政治、宗教和其他爭議性用途,                         default: 不允許（共通條款第 6 條第 17～19 款）}
 
-# 個別規約英文版、日文版用的對照表：使用範圍的項目和內容、固定用語、聯絡窗口的身分。
+# 個別規約英文版、日文版用的對照表：使用範圍的項目和內容、固定用語、聯絡窗口的身分，以及安裝教學的聲碼器說明。
 # 使用範圍改用新的寫法時，在這裡加上翻譯；缺少時，發佈前檢查會列出來。
 translations:
   "非商業作品（個人投稿、同好分享）":
@@ -132,3 +132,7 @@ translations:
   "藝人本人":
     en: "the artist"
     ja: "アーティスト本人"
+
+  "內建，不需另外安裝":
+    en: "Built in; no separate installation needed"
+    ja: "内蔵（別途インストール不要）"

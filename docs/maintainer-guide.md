@@ -23,6 +23,7 @@
 svs-voicebank-release/
 ├── README.md
 ├── LICENSE                          # 授權聲明：各部分適用哪份授權（自訂授權，非開源）
+├── LICENSE.en.txt、.ja.txt          # 授權聲明的英文、日文參考譯文
 ├── TERMS_OF_USE.md                  # 聲庫使用規約（共通條款）
 ├── TERMS_OF_USE.en.md、.ja.md       # 共通條款的英文、日文參考譯文
 ├── THIRD_PARTY_LICENSES.md          # 第三方元件（聲碼器、訓練工具）的授權與商用限制
@@ -32,7 +33,7 @@ svs-voicebank-release/
 ├── scripts/dataset_charts.py        # 由統計 CSV 產生分佈圖（音域、音素、五十音、中文音節）
 ├── docs/
 │   ├── license-evidence/            # 上游授權說明的網頁快照（附日期與 SHA256SUMS）
-│   ├── install-guide.md             # 聲庫安裝教學（OpenUtau）
+│   ├── install-guide.md、.en.md、.ja.md  # 聲庫安裝教學（OpenUtau）
 │   ├── maintainer-guide.md          # 維護指南（本文件）
 │   └── own-vocoder-plan.md          # 自製可商用聲碼器的計畫
 ├── templates/voicebank/             # 新增藝人用的範本（不含任何藝人的資料）
@@ -64,6 +65,8 @@ svs-voicebank-release/
 
 - **[共通條款](../TERMS_OF_USE.md)**：所有聲庫都適用。有[英文](../TERMS_OF_USE.en.md)和[日文](../TERMS_OF_USE.ja.md)參考譯文，以中文版為準。
   修改共通條款時，要一起更新兩份譯文，再把譯文開頭的 `<!--translated-from:版本-->` 改成新的規約版本；版本不一致時，發佈前檢查會擋下。
+- **[授權聲明](../LICENSE)**：說明各部分適用哪份授權。有[英文](../LICENSE.en.txt)和[日文](../LICENSE.ja.txt)參考譯文，以中文版為準。
+  修改時要更新開頭的「版本」日期，並同步更新兩份譯文和譯文開頭的版本；不一致時，發佈前檢查會擋下。
 - **個別規約 `voicebanks/<藝人ID>/<聲庫ID>/TERMS.md`**：各聲庫允許的用途、來源標示格式和分潤。
   中文、英文（`TERMS.en.md`）和日文（`TERMS.ja.md`）三個版本都由 `sync`、`new` 和發佈指令自動產生，**請不要直接修改**：
   - 個別聲庫的內容改 `artist.yaml`。自由填寫的欄位要一起填 `_en`、`_ja` 翻譯，例如 `revenue_share_en`。
@@ -119,16 +122,17 @@ py scripts/svsrel.py publish <藝人ID>/<聲庫ID>    # 一鍵發佈
 
 `publish` 會先做和 `check` 相同的檢查，有任何一項不通過就停止，不修改任何東西。通過後顯示摘要，輸入 `y` 才開始，接著自動完成：
 
-1. **打包**：產生發行包 `dist/<聲庫>_<版本>.zip`。交付原檔的內容不變，另外加入 `LICENSE.txt`、中英日三種語言的 `TERMS_OF_USE` 和 `TERMS`（已填入參數，連結改成 GitHub 網址）、`INSTALL.md`（安裝教學）、`STATS.md`（統計報告）和 `readme.txt`。
+1. **打包**：產生發行包 `dist/<聲庫>_<版本>.zip`。交付原檔的內容不變，另外加入中英日三種語言的 `LICENSE`、`TERMS_OF_USE`、`TERMS`（已填入參數，連結改成 GitHub 網址）和 `INSTALL`（安裝教學），以及`STATS.md`（統計報告）和 `readme.txt`。
 2. **上傳草稿**：建立 GitHub Release 草稿（tag 格式 `<藝人ID>-<聲庫ID>-<版本>`，例如 `artist-ja-normal-v1`），上傳發行包、中英日三種語言的共通條款和個別規約、安裝教學、統計報告和 `SHA256SUMS`。
 3. **更新文件並推送**：把所有文件換成「可下載」和下載連結，commit 並推送。尚未 commit 的設定、文件和這個聲庫資料夾的變更會一併 commit。
 4. **公開 Release**：tag 指向剛推送的 commit。
 
 - 統計報告由 `experiments/<版本>/data/` 的 `segments.csv`、`pitch_distribution.csv` 和 `phoneme_distribution.csv` 自動產生；缺少時會提醒，並略過這份報告。
 - 分佈圖也會在發佈時由 CSV 自動產生，見[統計資料與分佈圖](#統計資料與分佈圖)。
+- Release 頁面最上方會自動加上下載按鈕（Shields.io），直接連到聲庫 zip；草稿階段連結還不能用，公開後才會生效。
 - Release 頁面的說明會自動產生中文、英文和日文版本，並直接顯示分佈圖。
 - 中途失敗時，修正問題後重新執行同一個指令即可。
-- 已公開的版本不會被覆寫；要修改內容，請改用新的版本號。
+- 發佈程式不會覆寫已公開的版本；要修改內容，請改用新的版本號。這是本倉庫的規則，不是 GitHub 的限制。
 - 只有一個聲庫時，可以省略 `<藝人ID>/<聲庫ID>`。
 
 想在公開前先看過草稿時，改用 `release`，確認後再執行 `publish`：

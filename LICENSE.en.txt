@@ -1,0 +1,120 @@
+SVS Voicebank Release - License Notice
+======================================
+
+Translated from: LICENSE, version 2026-12-29
+This is a translation provided for reference. If it differs from the
+Traditional Chinese version (LICENSE), the Traditional Chinese version
+prevails.
+
+Voicebanks: © 2026 the respective artists and their management agencies
+(the "Rights Holders")
+Producer: Hikari
+All rights reserved.
+
+This repository is NOT an open source project and is not offered under any
+open source license (such as MIT, Apache, GPL or Creative Commons). Except
+as expressly provided below, you may not copy, distribute, modify or use
+any content of this repository. Fair use permitted by copyright law and
+other laws is not affected.
+
+This document explains which license applies to each part. If it is
+inconsistent with the Voicebank Terms of Use or the voicebank-specific
+terms on the conditions for using the voicebanks and the Official Images,
+those terms prevail.
+
+
+1. Licenses for Each Part
+-------------------------
+
+  (1) Voicebanks
+      Scope:   The voicebank packages under voicebanks/, including model
+               weights, configuration files, dictionaries and
+               documentation, and the Output Audio synthesized with the
+               voicebanks.
+      License: Custom license. Use is governed by these two documents:
+               - Voicebank Terms of Use (Common Terms): TERMS_OF_USE.md
+                 (reference translations: TERMS_OF_USE.en.md,
+                 TERMS_OF_USE.ja.md)
+               - Voicebank-specific terms of each voicebank:
+                 voicebanks/<artist>/<voicebank>/TERMS.md
+                 (reference translations: TERMS.en.md, TERMS.ja.md)
+               If the two conflict, the voicebank-specific terms prevail.
+               If a written contract with the Rights Holder provides
+               otherwise, that contract applies.
+
+  (2) Official Images
+      Scope:   Images in the voicebank packages, such as character art and
+               illustrations, and images that the Rights Holder has marked
+               as available for use.
+      License: Licensed separately from the voicebanks, under Article 7 of
+               the Voicebank Terms of Use and the voicebank-specific terms.
+
+  (3) Third-party components
+      Scope:   Third-party components in the voicebank packages, such as
+               the vocoder in dsvocoder/.
+      License: The original license of each component, such as
+               CC BY-NC-SA 4.0. The restrictions in this notice, the
+               Voicebank Terms of Use and the voicebank-specific terms do
+               not apply to the third-party components themselves. The
+               User's rights to a third-party component are determined by
+               the license of that component.
+               See THIRD_PARTY_LICENSES.md (in Chinese).
+
+  (4) Documents, experiment records, statistics and programs
+      Scope:   All other content of this repository, including README.md,
+               docs/, assets/ and scripts/, and the documents, charts, CSV
+               files and code under experiments/.
+      License: All rights reserved. Copying or distribution without
+               written consent is not allowed.
+
+
+2. Ownership
+------------
+
+  - The voices reproduced by the voicebanks, and the artists' personality
+    and publicity rights in their names, likenesses and so on, belong to
+    the artists.
+  - Ownership of the voicebank models is determined by the commission
+    contract between the Rights Holder and the Producer.
+  - Copyright in the Official Images belongs to the Rights Holder or the
+    original copyright owner (such as the illustrator).
+  - Rights in content created by the User, such as songs, lyrics,
+    arrangements, mixes and videos, remain with the User.
+  - Rights in third-party components belong to their respective owners.
+
+
+3. Obtaining the Right to Use
+-----------------------------
+
+  By downloading, installing, copying or otherwise using a voicebank, you
+  confirm that you have read and agree to this license notice, the
+  Voicebank Terms of Use and the voicebank-specific terms of that
+  voicebank. If you do not agree, do not download or use it.
+
+  The voicebanks are provided to individuals free of charge, and no
+  application is needed. After downloading from an official release channel,
+  such as the GitHub Releases of this repository, and agreeing to the
+  documents above, you may use the voicebank within the scope allowed by
+  the terms.
+
+  Use by companies or organizations, commercial use and the other uses
+  listed in the terms still require prior written consent, unless the
+  terms expressly allow them (for example, classroom teaching at schools,
+  or platform revenue from videos or live streams where the
+  voicebank-specific terms allow it). Obtaining voicebank files from any
+  other channel does not give you the right to use them.
+
+
+4. Reservation of Rights
+------------------------
+
+  All rights not expressly granted in this license notice and the terms
+  above are reserved by the Rights Holders and the Producer.
+
+
+5. Contact
+----------
+
+  For all matters, including applications for use, commercial licensing,
+  and reports of leaks, infringement or violations, contact the artist's
+  management team or company.

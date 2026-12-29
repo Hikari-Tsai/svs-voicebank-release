@@ -1,5 +1,7 @@
 # 聲庫安裝教學（OpenUtau）
 
+**語言**：繁體中文｜[English](install-guide.en.md)｜[日本語](install-guide.ja.md)
+
 <!--auto:install-notice-->
 > [!NOTE]
 > **聲庫包目前尚未提供下載。** 本教學供日後開放下載時使用。

@@ -1,6 +1,10 @@
 SVS Voicebank Release 授權聲明
 ==============================
 
+版本：2026-12-29
+參考譯文：LICENSE.en.txt（英文）、LICENSE.ja.txt（日文）。內容有出入時，
+以繁體中文版為準。
+
 聲庫：© 2026 各聲庫所屬藝人及其經紀單位（以下稱「權利人」）
 製作：Hikari
 All rights reserved.
@@ -83,32 +87,10 @@ Creative Commons）。除了下列明文規定的情形以外，不得複製、�
 
 --------------------------------------------------------------------------
 
-SVS Voicebank Release - License Notice (English summary)
+This repository is NOT open source. An English translation of this notice
+is available in LICENSE.en.txt.
 
-This repository is NOT open source. All rights reserved, except:
-
-  - Voicebanks are licensed under a custom license: see TERMS_OF_USE.md
-    and the TERMS.md of each voicebank.
-  - Official images are licensed separately from the voicebanks: see
-    Article 7 of TERMS_OF_USE.md.
-  - An English translation of TERMS_OF_USE.md is provided for reference
-    in TERMS_OF_USE.en.md.
-  - Third-party components (e.g. the vocoder in dsvocoder/) remain under
-    their original licenses (e.g. CC BY-NC-SA 4.0). The restrictions of
-    this repository do not apply to them. See THIRD_PARTY_LICENSES.md.
-
-By downloading, installing, copying or otherwise using a voicebank, you
-confirm that you have read and agree to this notice, TERMS_OF_USE.md and
-the TERMS.md of that voicebank. If you do not agree, do not download or
-use it.
-
-The voices belong to the respective artists. Individuals may download the
-voicebanks from the official releases and use them free of charge, without
-applying, as long as they agree to and follow the terms. Unless the terms
-expressly allow it (e.g. classroom teaching, or video and streaming
-platform revenue where the voicebank's TERMS.md permits it), use by
-companies or organizations, commercial use, and other uses listed in the
-terms require prior written permission. For any inquiry, please contact the artist's
-management agency or company.
+本リポジトリはオープンソースではありません。日本語訳は LICENSE.ja.txt を
+ご覧ください。
 
 The Traditional Chinese version prevails in case of any discrepancy.
