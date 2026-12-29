@@ -113,6 +113,13 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--star);curso
 .info .by{margin-top:8px;font-size:18px}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px 24px;margin:24px 0 0}
 .facts dt{font-size:14px;color:#33466b}.facts dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.usage{margin-top:28px;padding:16px 22px 8px;border-radius:18px;background:#fff}
+.usage h4{margin:0 0 6px;font:700 17px/1.4 var(--body)}
+.usage li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 18px;padding:10px 0;border-top:2px solid #1d173822}
+.usage small{display:block;font-size:14px;line-height:1.45;color:#33466b}
+.usage strong{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+.usage svg{flex:none;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.usage .yes strong{color:#14663f}.usage .ask strong{color:#8a4b00}.usage .no strong{color:var(--berry)}
 .range{margin-top:28px}
 .range p{font-size:15px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px}
 .range output{font-weight:700;color:var(--berry)}

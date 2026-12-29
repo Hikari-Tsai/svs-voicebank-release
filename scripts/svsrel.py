@@ -528,6 +528,19 @@ def site_pitch(bank_id: str, version: str) -> list[list[float]]:
     return [[midi, dict(rows).get(midi, 0)] for midi in range(rows[0][0], rows[-1][0] + 1)] if rows else []
 
 
+SITE_USAGES = ("non_commercial", "platform_revenue", "commercial_release")  # 網頁上每個聲庫都會標示的用途
+
+
+def usage_status(value) -> str | None:
+    """從 scope 的文字判斷能不能用：yes = 可以，ask = 要先取得授權，no = 不可以，None = 未定或看不出來。"""
+    text = "" if value is None else fmt(value).strip()
+    if re.match("不允許|不可|不得|禁止", text):
+        return "no"
+    if re.search("(?<!不)需[^，。；]*(?:同意|授權|申請|洽談)", text):
+        return "ask"
+    return "yes" if re.match("允許|可以", text) else None
+
+
 def sync_site(cfg: dict, state: dict) -> list[str]:
     """更新網頁的聲庫清單和立繪，傳回有變更的檔案。"""
     if not (SITE / "index.html").exists():
@@ -554,6 +567,7 @@ def sync_site(cfg: dict, state: dict) -> list[str]:
             "terms": {lang: blob_url(cfg, f"voicebanks/{bank_id}/{name}") for lang, name in BANK_TERMS.items()},
             "restrictions": None if limits in (None, "無") else {
                 "zh": limits, "en": bank.get("extra_restrictions_en") or limits, "ja": bank.get("extra_restrictions_ja") or limits},
+            "usage": {key: usage_status((bank.get("scope") or {}).get(key)) for key in SITE_USAGES},
             "credit": {"text": bank.get("credit"), "note": None if bank.get("credit_note") in (None, "無") else {
                 lang: bank.get("credit_note" + ext) or bank["credit_note"] for lang, ext in (("zh", ""), ("en", "_en"), ("ja", "_ja"))}},
             "contact": (public["contact"] or "").partition("（")[0] or None, "website": public["website"],
@@ -664,6 +678,10 @@ def find_missing(cfg: dict, bank_id: str) -> list[str]:
         missing.append("voicebanks.yaml：terms.legal_reviewed（規約尚未經法務審閱）")
     missing += missing_params(cfg, bank_id)
     missing += missing_translations(cfg, bank_id)
+    scope = get_bank(cfg, bank_id).get("scope") or {}
+    missing += [f"{artist_config(bank_id)}：{bank_id.split('/', 1)[1]}.scope.{k} 的「{fmt(scope[k])}」看不出能不能用，"
+                "請以「允許」「需事先書面同意」或「不允許」開頭，網頁才能正確標示"
+                for k in SITE_USAGES if scope.get(k) is not None and usage_status(scope[k]) is None]
     bdir = bank_dir(bank_id)
     for path in (ROOT / "TERMS_OF_USE.md", bdir / "VOICEBANK.md", bdir / "CHANGELOG.md"):
         text = path.read_text(encoding="utf-8")
@@ -994,7 +1012,7 @@ LANGUAGE_NAMES = {"ja": ("日文", "Japanese", "日本語"), "zh": ("中文", "C
 
 
 def platform_revenue_allowed(bank: dict) -> bool:
-    return str((bank.get("scope") or {}).get("platform_revenue") or "").startswith("允許")
+    return usage_status((bank.get("scope") or {}).get("platform_revenue")) == "yes"
 
 
 def download_button(url: str, size: int) -> str:

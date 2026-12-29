@@ -174,7 +174,7 @@ diffsinger-autopipe 的 `dataset_stats.py` 產生的 `pitch_hist.csv`、`phoneme
 
 | 檔案 | 內容 | 誰更新 |
 |---|---|---|
-| `site/voicebanks.js` | 聲庫清單、音域圖資料、來源標示格式、規約和 Release 連結 | `sync`、`release`、`publish` 自動產生，不要手動修改 |
+| `site/voicebanks.js` | 聲庫清單、音域圖資料、用途標示、來源標示格式、規約和 Release 連結 | `sync`、`release`、`publish` 自動產生，不要手動修改 |
 | `site/voicebanks/` | 立繪，取自聲庫包裡 `image_portrait` 指定的檔案 | 同上 |
 | `site/index.html`、`site/app.js` | 介紹文字；中文在前者，英文和日文在後者 | 手動修改，三種語言要一起改 |
 | `site/engines.js`、`site/logos/` | 歌聲合成軟體比較表和各家標誌 | 手動修改；價格和功能會變動，修改後要更新裡面的 `checked` 年月 |
@@ -183,6 +183,7 @@ diffsinger-autopipe 的 `dataset_stats.py` 產生的 `pitch_hist.csv`、`phoneme
 
 - 下載按鈕一律連到 Release 頁面，不直接連到 zip，讓使用者先看到規約。
 - **立繪在聲庫正式公開後才會放上網頁**；尚未公開的聲庫只顯示名稱和基本資料。
+- **每個聲庫的用途標示**（非商業作品、平台收益、商業發行）由發佈程式從 `artist.yaml` 的 `scope` 判斷：「允許…」顯示「可以」，「需…同意」或「需…授權」顯示「需取得授權」，「不允許」顯示「不可以」。看不出來的寫法，`check` 會提醒，也不能發佈。
 - 規約內容有變時，記得檢查網頁上的〈使用規則〉和 `site/uses.js` 是否也要修改。
 - 字體從 Google Fonts 載入，都採用 SIL Open Font License：中文是昭源環方（Chiron GoRound TC），日文是 Zen Maru Gothic，英文是 Fredoka 和 Nunito。只會載入目前語言需要的中文或日文字體，設定在 `site/index.html` 開頭。
 - 在自己的電腦預覽：用瀏覽器打開 `site/index.html`。

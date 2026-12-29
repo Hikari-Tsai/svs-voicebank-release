@@ -28,6 +28,11 @@ window.VOICEBANKS = [
       "en": "Using the character illustrations as material for AI training or for modified derivative works is prohibited.",
       "ja": "キャラクターの立ち絵を素材として、AI 学習や改変による創作に使用することは禁止です。"
     },
+    "usage": {
+      "non_commercial": "yes",
+      "platform_revenue": "yes",
+      "commercial_release": "ask"
+    },
     "credit": {
       "text": "Vocal：月洛櫻 SVS 聲庫（月洛櫻 v1 / DiffSinger）",
       "note": {
@@ -100,6 +105,11 @@ window.VOICEBANKS = [
       "ja": "https://github.com/Hikari-Tsai/svs-voicebank-release/blob/main/voicebanks/topa/ja-normal/TERMS.ja.md"
     },
     "restrictions": null,
+    "usage": {
+      "non_commercial": "yes",
+      "platform_revenue": "yes",
+      "commercial_release": "ask"
+    },
     "credit": {
       "text": "Vocal：犬音多帕 SVS 聲庫（Topa_ja_v2 / DiffSinger）",
       "note": {

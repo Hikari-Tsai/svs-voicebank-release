@@ -184,7 +184,7 @@ py scripts/dataset_charts.py charts voicebanks/<藝人ID>/<聲庫ID>/experiments
 | 權利 | `rights_holder`、`license_period_region` | 依委託合約填寫 |
 | 圖片 | `image_owner`、`image_icon`、`image_portrait` | 檔名要和聲庫包裡的相同 |
 | 規約 | `credit`、`credit_note`、`revenue_share`、`extra_restrictions` | 後三項要一起填 `_en`、`_ja` 譯文；寫「無」時不用 |
-| 使用範圍 | `scope` 底下的各項 | 範本帶入的是建議值，請依合約確認 |
+| 使用範圍 | `scope` 底下的各項 | 範本帶入的是建議值，請依合約確認；網頁會依這裡標示能不能商用 |
 | 發佈 | `release` 底下的 `version`、`source`、`package_root`、`asset` | 出新版本時四項都要改，`credit` 裡的版本也要一起改 |
 
 共用的 [`voicebanks.yaml`](voicebanks.yaml) 平常不用改，只有這些情況例外：
