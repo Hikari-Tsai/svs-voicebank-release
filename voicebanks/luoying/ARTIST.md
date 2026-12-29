@@ -14,5 +14,5 @@
 <!--auto:artist-banks-->
 | 聲庫名稱 | 聲庫 ID | 語言 | 框架 | 最新版本 | 狀態 |
 |---|---|---|---|---|---|
-| [月洛櫻](ja-normal/VOICEBANK.md) | `ja-normal` | ja | DiffSinger | v1 | 正式版；**尚未提供下載** |
+| [月洛櫻](ja-normal/VOICEBANK.md) | `ja-normal` | ja | DiffSinger | v1 | 正式版；**尚未提供下載**（發佈準備中） |
 <!--/auto:artist-banks-->

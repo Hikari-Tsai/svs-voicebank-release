@@ -34,13 +34,20 @@ voicebanks:
     license_period_region: 不限期（可依共通條款第 10 條終止） / 全世界   # 授權期間 / 地區
     credit: "Vocal：月洛櫻 SVS 聲庫（月洛櫻 v1 / DiffSinger）"  # 來源標示格式，使用者發表作品時要照這樣寫
     credit_note: 本作品為合成歌聲，非月洛櫻本人演唱   # 來源標示的補充；不需要時寫「無」
+    credit_note_en: This work uses synthesized singing and is not performed by 月洛櫻.  # 上一項的英文翻譯
+    credit_note_ja: 本作品は合成音声による歌唱であり、月洛櫻本人の歌唱ではありません。  # 上一項的日文翻譯
     image_owner: 月洛櫻             # 官方圖片的著作權人（藝人、經紀單位或繪師）；委託繪師繪製時，先確認授權包含共通條款第 7 條的使用方式
+    image_icon: icon_white.png    # 聲庫包裡的圖示檔名
+    image_portrait: portrait.png  # 聲庫包裡的立繪檔名
+    ban_illustration_edits: true  # 是否另外禁止立繪二改：true = 禁止，要和 extra_restrictions 的內容一致
     hand_drawn_fanart: false      # 手繪臨摹：true = 允許，false = 不允許
     revenue_share: 平台收益（廣告分潤、贊助）不需分潤；其他商業用途請個別洽談。         # 收益分潤，例如「無」或「商業發行收益的 10%」
-    # 本聲庫的額外限制；沒有時寫「無」。_en、_ja 是 Release 頁面用的翻譯，可以省略
+    revenue_share_en: Platform revenue (ad revenue and viewer support) does not need to be shared. Other commercial use is subject to individual agreement.  # 上一項的英文翻譯
+    revenue_share_ja: プラットフォーム収益（広告収入、投げ銭など）は分配不要です。その他の商用利用については、個別にご相談ください。  # 上一項的日文翻譯
+    # 本聲庫的額外限制；沒有時寫「無」，也不需要翻譯。
     extra_restrictions: 禁止將角色立繪作為素材用於 AI 訓練及二改創作。  # 個別規約第 5 條的中文內容
-    extra_restrictions_en: Using the character illustrations as material for AI training or for modified derivative works is prohibited.  # 英文翻譯，只用於 Release 頁面
-    extra_restrictions_ja: キャラクターの立ち絵を素材として、AI 学習や改変による創作に使用することは禁止です。  # 日文翻譯，只用於 Release 頁面
+    extra_restrictions_en: Using the character illustrations as material for AI training or for modified derivative works is prohibited.  # 英文翻譯，用於英文版個別規約和 Release 頁面
+    extra_restrictions_ja: キャラクターの立ち絵を素材として、AI 学習や改変による創作に使用することは禁止です。  # 日文翻譯，用於日文版個別規約和 Release 頁面
     scope:                        # 使用範圍：先採用建議的預設值，請依合約確認；null = 未定
       non_commercial: 允許，不需申請，需標示來源  # 非商業作品：個人投稿、同好分享
       platform_revenue: 允許，需標示來源  # 影片或直播的平台收益：廣告分潤、贊助

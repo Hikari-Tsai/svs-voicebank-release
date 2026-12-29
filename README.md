@@ -43,15 +43,15 @@
 <!--auto:catalog-->
 | 聲庫名稱 | 聲庫 ID | 藝人 | 委託單位 | 語言 | 合成框架 | 版本 | 規約 | 狀態 |
 |---|---|---|---|---|---|---|---|---|
-| [月洛櫻](voicebanks/luoying/ja-normal/VOICEBANK.md) | `luoying/ja-normal` | 月洛櫻（luoying） | 月洛櫻/蕾兒娛樂 | ja | DiffSinger | v1 | [個別規約](voicebanks/luoying/ja-normal/TERMS.md) | 正式版；**尚未提供下載** |
-| [犬音多帕](voicebanks/topa/ja-normal/VOICEBANK.md) | `topa/ja-normal` | 多帕（topa） | 〈未定〉 | ja | DiffSinger | v2 | [個別規約](voicebanks/topa/ja-normal/TERMS.md) | 開發中（v2 尚未試唱評估）；**尚未提供下載** |
+| [月洛櫻](voicebanks/luoying/ja-normal/VOICEBANK.md) | `luoying/ja-normal` | 月洛櫻（luoying） | 月洛櫻/蕾兒娛樂 | ja | DiffSinger | v1 | [個別規約](voicebanks/luoying/ja-normal/TERMS.md)（[EN](voicebanks/luoying/ja-normal/TERMS.en.md)｜[日本語](voicebanks/luoying/ja-normal/TERMS.ja.md)） | 正式版；**尚未提供下載**（發佈準備中） |
+| [犬音多帕](voicebanks/topa/ja-normal/VOICEBANK.md) | `topa/ja-normal` | 多帕（topa） | 〈未定〉 | ja | DiffSinger | v2 | [個別規約](voicebanks/topa/ja-normal/TERMS.md)（[EN](voicebanks/topa/ja-normal/TERMS.en.md)｜[日本語](voicebanks/topa/ja-normal/TERMS.ja.md)） | 開發中（v2 尚未試唱評估）；**尚未提供下載** |
 <!--/auto:catalog-->
 
 點聲庫名稱可以看詳細介紹。
 
 ## 怎麼使用
 
-1. 先閱讀[聲庫使用規約](TERMS_OF_USE.md)和該聲庫的個別規約。
+1. 先閱讀[聲庫使用規約](TERMS_OF_USE.md)（[English](TERMS_OF_USE.en.md)｜[日本語](TERMS_OF_USE.ja.md)）和該聲庫的個別規約。
 2. 從聲庫一覽進入下載頁面。**按下下載，即表示你已閱讀並同意 [LICENSE](LICENSE)、聲庫使用規約和個別規約**；不同意請勿下載。
 3. 依照[安裝教學](docs/install-guide.md)安裝，就可以開始創作。
 
@@ -105,11 +105,11 @@ py scripts/svsrel.py new <藝人>/<聲庫> --artist-name <藝人名稱>
 | `voicebanks/<藝人>/<聲庫>/<版本>/release/` | 放入聲庫 zip 檔 |
 | 該藝人的 `artist.yaml` | 填寫版本、檔名、狀態、權利人和使用範圍等設定 |
 | 該聲庫的 `CHANGELOG.md` | 新增 `## <版本>` 段落，寫下這版的差異 |
-| 該聲庫的 `VOICEBANK.md`、`TERMS.md` | 出新版本時，更新版本表和適用版本 |
+| 該聲庫的 `VOICEBANK.md` | 出新版本時，更新版本表 |
 | 該聲庫的 `experiments/<版本>/data/` | 放入統計 CSV，發佈時會自動產生統計報告和分佈圖 |
-| [`TERMS_OF_USE.md`](TERMS_OF_USE.md) | 只有規約改變時才修改，並更新 `voicebanks.yaml` 裡的規約版本 |
+| [`TERMS_OF_USE.md`](TERMS_OF_USE.md) | 只有規約改變時才修改，並更新 `voicebanks.yaml` 裡的規約版本，以及[英文版](TERMS_OF_USE.en.md)和[日文版](TERMS_OF_USE.ja.md) |
 
-聲庫一覽、下載連結和發佈日期會自動更新，不用手動修改。
+聲庫一覽、下載連結和發佈日期會自動更新，中英日三種語言的個別規約也會由 `artist.yaml` 自動產生，不用手動修改。
 
 **2. 檢查是否準備好**
 

@@ -34,9 +34,16 @@ voicebanks:
     license_period_region: null   # 授權期間 / 地區
     credit: "Vocal：犬音多帕 SVS 聲庫（Topa_ja_v2 / DiffSinger）"  # 來源標示格式，使用者發表作品時要照這樣寫
     credit_note: 本作品為合成歌聲，非多帕本人演唱   # 來源標示的補充；不需要時寫「無」
+    credit_note_en: This work uses synthesized singing and is not performed by 多帕.  # 上一項的英文翻譯
+    credit_note_ja: 本作品は合成音声による歌唱であり、多帕本人の歌唱ではありません。  # 上一項的日文翻譯
     image_owner: null             # 官方圖片的著作權人（藝人、經紀單位或繪師）；委託繪師繪製時，先確認授權包含共通條款第 7 條的使用方式
+    image_icon: topa.jpg          # 聲庫包裡的圖示檔名
+    image_portrait: topa_body.png # 聲庫包裡的立繪檔名
+    ban_illustration_edits: false # 是否另外禁止立繪二改：true = 禁止，要和 extra_restrictions 的內容一致
     hand_drawn_fanart: false      # 手繪臨摹：true = 允許，false = 不允許
     revenue_share: null           # 收益分潤，例如「無」或「商業發行收益的 10%」
+    revenue_share_en: null  # 上一項的英文翻譯
+    revenue_share_ja: null  # 上一項的日文翻譯
     extra_restrictions: 無        # 本聲庫的額外限制；沒有時寫「無」
     scope:                        # 使用範圍：先採用建議的預設值，請依合約確認；null = 未定
       non_commercial: 允許，不需申請，需標示來源  # 非商業作品：個人投稿、同好分享

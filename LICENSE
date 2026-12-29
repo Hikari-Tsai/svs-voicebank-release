@@ -21,6 +21,7 @@ Creative Commons）。除了下列明文規定的情形以外，不得複製、�
             和說明文件，以及用聲庫合成的產出音訊。
       授權：自訂授權。依下列兩份文件使用：
             - 聲庫使用規約（共通條款）：TERMS_OF_USE.md
+              （參考譯文：TERMS_OF_USE.en.md、TERMS_OF_USE.ja.md）
             - 各聲庫的個別規約：voicebanks/<藝人>/<聲庫>/TERMS.md
             兩者有衝突時，以個別規約為準；與權利人簽訂的書面合約另有
             約定的，以合約為準。
@@ -90,6 +91,8 @@ This repository is NOT open source. All rights reserved, except:
     and the TERMS.md of each voicebank.
   - Official images are licensed separately from the voicebanks: see
     Article 7 of TERMS_OF_USE.md.
+  - An English translation of TERMS_OF_USE.md is provided for reference
+    in TERMS_OF_USE.en.md.
   - Third-party components (e.g. the vocoder in dsvocoder/) remain under
     their original licenses (e.g. CC BY-NC-SA 4.0). The restrictions of
     this repository do not apply to them. See THIRD_PARTY_LICENSES.md.

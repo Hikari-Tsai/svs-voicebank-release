@@ -24,6 +24,7 @@ svs-voicebank-release/
 ├── README.md
 ├── LICENSE                          # 授權聲明：各部分適用哪份授權（自訂授權，非開源）
 ├── TERMS_OF_USE.md                  # 聲庫使用規約（共通條款）
+├── TERMS_OF_USE.en.md、.ja.md       # 共通條款的英文、日文參考譯文
 ├── THIRD_PARTY_LICENSES.md          # 第三方元件（聲碼器、訓練工具）的授權與商用限制
 ├── voicebanks.yaml                  # 所有藝人共用的設定：規約參數、使用範圍的項目
 ├── release-state.yaml               # 發佈狀態（tag、下載網址、雜湊值；由腳本產生）
@@ -41,7 +42,7 @@ svs-voicebank-release/
         ├── ARTIST.md                # 藝人資料、委託單位、合約編號
         └── <voicebank-id>/          # 聲庫：<語言>-<音色>，例如 ja-normal
             ├── VOICEBANK.md         # 框架、音域、版本一覽
-            ├── TERMS.md             # 個別規約：允許的用途、來源標示格式、分潤
+            ├── TERMS.md、.en.md、.ja.md  # 個別規約（自動產生）：允許的用途、來源標示格式、分潤
             ├── CHANGELOG.md         # 各版本差異
             ├── experiments/         # 訓練實驗紀錄，每個版本一個子資料夾（v2/EXPERIMENT.md …）
             └── <version>/           # 釋出的成品，釋出後不再修改
@@ -61,8 +62,14 @@ svs-voicebank-release/
 
 ## 授權文件的關係
 
-- **[共通條款](../TERMS_OF_USE.md)**：所有聲庫都適用。
+- **[共通條款](../TERMS_OF_USE.md)**：所有聲庫都適用。有[英文](../TERMS_OF_USE.en.md)和[日文](../TERMS_OF_USE.ja.md)參考譯文，以中文版為準。
+  修改共通條款時，要一起更新兩份譯文，再把譯文開頭的 `<!--translated-from:版本-->` 改成新的規約版本；版本不一致時，發佈前檢查會擋下。
 - **個別規約 `voicebanks/<藝人>/<聲庫>/TERMS.md`**：各聲庫允許的用途、來源標示格式和分潤。
+  中文、英文（`TERMS.en.md`）和日文（`TERMS.ja.md`）三個版本都由 `sync`、`new` 和發佈指令自動產生，**請不要直接修改**：
+  - 個別聲庫的內容改 `artist.yaml`。自由填寫的欄位要一起填 `_en`、`_ja` 翻譯，例如 `revenue_share_en`。
+  - 使用範圍的固定用語，翻譯在 `voicebanks.yaml` 的 `translations`。
+  - 所有聲庫共用的條文改 [`templates/voicebank/bank/`](../templates/voicebank/bank/) 的三份範本。
+  - 缺少翻譯時，發佈前檢查會列出來。
 
 兩者有衝突時，以個別規約為準；書面合約另有約定的，以合約為準。合約到期或終止時，該聲庫狀態改為「停用」，檔案依合約處理（保留歸檔或移除），並在 `CHANGELOG.md` 註記。
 

@@ -8,7 +8,7 @@
     py scripts/svsrel.py publish [<藝人>/<聲庫>]      一鍵發佈：檢查、打包、上傳、更新文件、commit、推送、公開
         --yes                不詢問，直接發佈
     py scripts/svsrel.py new <藝人>/<聲庫> --artist-name <藝人名稱>   從 templates/voicebank 新增藝人或聲庫
-    py scripts/svsrel.py sync                         只把 YAML 的值同步到各 Markdown
+    py scripts/svsrel.py sync                         把 YAML 的值同步到各 Markdown，並產生三種語言的個別規約
     py scripts/svsrel.py release [<藝人>/<聲庫>]      只打包並建立 GitHub Release 草稿，不公開
         --allow-incomplete   還有未定參數時仍繼續（只警告）
         --dry-run            只打包，不上傳、不改發佈狀態
@@ -202,13 +202,19 @@ def bank_view(cfg: dict, state: dict, bank_id: str) -> dict:
     return bank
 
 
+TERMS_TRANSLATIONS = {"en": "TERMS_OF_USE.en.md", "ja": "TERMS_OF_USE.ja.md"}  # 共通條款的參考譯文
+
+
 def terms_view(cfg: dict) -> dict:
     terms = dict(cfg["terms"])
     eff = terms.get("effective_date")
     if eff == "auto":
         terms["effective_date_text"] = "各聲庫的 release 日（見各聲庫個別規約）"
+        terms["effective_date_text_en"] = "the release date of each voicebank (see the voicebank-specific terms)"
+        terms["effective_date_text_ja"] = "各ライブラリのリリース日（各ライブラリの個別規約を参照）"
     else:
         terms["effective_date_text"] = fmt(eff)
+        terms["effective_date_text_en"] = terms["effective_date_text_ja"] = fmt(eff)
     return terms
 
 
@@ -252,7 +258,7 @@ def block_catalog(md: Path, cfg: dict, state: dict, ctx: dict) -> str:
         terms = rel(md, f"voicebanks/{bank_id}/TERMS.md")
         lines.append(f"| [{fmt(b.get('name'))}]({vb}) | `{bank_id}` | {fmt(a['display_name'])} | {fmt(a.get('commissioner'))} "
                      f"| {fmt(b.get('language'))} | {fmt(b.get('framework'))} | {fmt(b['version'])} "
-                     f"| [個別規約]({terms}) | {fmt(b.get('status_note'))}；{b['availability']} |")
+                     f"| [個別規約]({terms})（[EN]({terms[:-3]}.en.md)｜[日本語]({terms[:-3]}.ja.md)） | {fmt(b.get('status_note'))}；{b['availability']} |")
     return "\n".join(lines) + "\n"
 
 
@@ -287,16 +293,6 @@ def block_contacts(md: Path, cfg: dict, state: dict, ctx: dict) -> str:
     return "\n".join(rows) + "\n"
 
 
-def block_scope(md: Path, cfg: dict, state: dict, ctx: dict) -> str:
-    bank = ctx["bank"]
-    version = bank["version"]
-    lines = [f"| 用途 | 預設 | 本聲庫（{version}） |", "|---|---|---|"]
-    scope = bank.get("scope") or {}
-    for item in cfg["scope_template"]:
-        lines.append(f"| {item['label']} | {item['default']} | {fmt(scope.get(item['key']))} |")
-    return "\n".join(lines) + "\n"
-
-
 def any_public(cfg: dict, state: dict) -> bool:
     return any(state.get(b, {}).get("status") == "public" for b in cfg.get("voicebanks", {}))
 
@@ -322,26 +318,120 @@ def block_install_notice(md: Path, cfg: dict, state: dict, ctx: dict) -> str:
     return "> [!NOTE]\n> **聲庫包目前尚未提供下載。** 本教學供日後開放下載時使用。\n"
 
 
-def block_terms_notice(md: Path, cfg: dict, state: dict, ctx: dict) -> str:
-    """個別規約的「尚未定案」提醒：參數都填好後自動消失。"""
-    if not missing_params(cfg, ctx["_bank_id"]):
-        return ""
-    config, script = rel(md, artist_config(ctx["_bank_id"])), "py scripts/svsrel.py sync"
-    return ("> [!WARNING]\n"
-            "> 尚未定案。下表的「預設」欄是建議的保守設定；「本聲庫」欄請依委託合約填寫在 "
-            f"[`artist.yaml`]({config})，再執行 `{script}`。\n")
-
-
 BLOCKS = {
     "readme-notice": block_readme_notice,
     "install-notice": block_install_notice,
-    "terms-notice": block_terms_notice,
     "catalog": block_catalog,
     "install-table": block_install_table,
     "artist-banks": block_artist_banks,
-    "scope": block_scope,
     "contacts": block_contacts,
 }
+
+
+# ---------------------------------------------------------------- 個別規約（中、英、日）
+
+BANK_TERMS = {"zh": "TERMS.md", "en": "TERMS.en.md", "ja": "TERMS.ja.md"}  # 範本在 templates/voicebank/bank/
+BANK_TERMS_TEXT = {
+    "zh": {"unset": UNSET, "scope": "| 用途 | 預設 | 本聲庫（{}） |", "release": "本聲庫 release 日", "dated": "{}（本聲庫 release 日）",
+           "notice": "尚未定案。下表的「預設」欄是建議的保守設定；「本聲庫」欄請依委託合約填寫在 "
+                     "[`artist.yaml`](../artist.yaml)，再執行 `py scripts/svsrel.py sync`。"},
+    "en": {"unset": "(to be determined)", "scope": "| Use | Default | This voicebank ({}) |",
+           "release": "release date of this voicebank", "dated": "{} (release date of this voicebank)",
+           "notice": "These terms are not final. Items marked \"(to be determined)\" have not been decided."},
+    "ja": {"unset": "（未定）", "scope": "| 用途 | 標準 | 本ライブラリ（{}） |",
+           "release": "本ライブラリのリリース日", "dated": "{}（本ライブラリのリリース日）",
+           "notice": "本規約はまだ確定していません。「（未定）」の項目は決定していません。"},
+}
+GENERATED = "<!--generated: 由 scripts/svsrel.py 產生，請修改 artist.yaml 或 templates/voicebank/bank/ 的範本，不要直接修改本檔-->\n"
+
+
+def bank_terms(cfg: dict, state: dict, bank_id: str, lang: str) -> tuple[str, list[str]]:
+    """由範本和設定檔產生一種語言的個別規約。回傳內容，以及缺少的翻譯。"""
+    bank, artist = bank_view(cfg, state, bank_id), dict(cfg["artists"][get_bank(cfg, bank_id)["artist"]])
+    words, table, untranslated = BANK_TERMS_TEXT[lang], cfg.get("translations") or {}, []
+
+    def phrase(value) -> str:
+        """固定用語：查 voicebanks.yaml 的 translations。"""
+        if value is None:
+            return words["unset"]
+        value = fmt(value)
+        if lang == "zh":
+            return value
+        translated = (table.get(value) or {}).get(lang)
+        if not translated:
+            untranslated.append(f"voicebanks.yaml：translations 的「{value}」（{lang}）")
+        return translated or value
+
+    def free_text(key: str) -> str:
+        """自由填寫的文字：優先用 <欄位>_en、<欄位>_ja。"""
+        value = bank.get(key)
+        if lang == "zh" or value is None or fmt(value) in table:
+            return phrase(value)
+        translated = bank.get(f"{key}_{lang}")
+        if not translated:
+            untranslated.append(f"{artist_config(bank_id)}：{bank_id.split('/', 1)[1]}.{key}_{lang}")
+        return translated or fmt(value)
+
+    def contact() -> str:
+        value = artist.get("contact")
+        address, bracket, role = fmt(value).partition("（")
+        if lang == "zh" or value is None or not bracket:
+            return phrase(value) if value in (None, "無") else fmt(value)
+        role = phrase(role.rstrip("）"))
+        return f"{address} ({role})" if lang == "en" else f"{address}（{role}）"
+
+    def effective() -> str:
+        value = bank["terms_effective_date"]
+        if "本聲庫 release 日" not in value:
+            return value
+        date = value.partition("（")[0]
+        return words["release"] if date == value else words["dated"].format(date)
+
+    def scope() -> str:
+        chosen = bank.get("scope") or {}
+        rows = [f"| {phrase(i['label'])} | {phrase(i['default'])} | {phrase(chosen.get(i['key']))} |"
+                for i in cfg["scope_template"]]
+        return "\n".join([words["scope"].format(bank["version"]), "|---|---|---|", *rows])
+
+    special = {
+        "bank.id": lambda: bank_id.replace("/", " / "),
+        "bank.terms_effective_date": effective,
+        "bank.hand_drawn_fanart": lambda: phrase(bank.get("hand_drawn_fanart")),
+        "artist.name": lambda: str(artist["display_name"]).partition("（")[0],
+        "artist.contact": contact,
+        "artist.website": lambda: phrase(artist.get("website")) if artist.get("website") in (None, "無") else artist["website"],
+        "auto.scope": scope,
+        "auto.terms-notice": lambda: f"> [!WARNING]\n> {words['notice']}" if missing_params(cfg, bank_id) else "",
+        **{f"bank.{key}": (lambda key=key: free_text(key)) for key in ("credit_note", "revenue_share", "extra_restrictions")},
+    }
+    ctx = {"terms": terms_view(cfg), "artist": artist, "bank": bank}
+
+    def value_of(m: re.Match) -> str:
+        path = m.group(1)
+        if path in special:
+            return special[path]()
+        try:
+            value = resolve(path, ctx)
+        except KeyError:
+            die(f"{artist_config(bank_id)} 缺少個別規約需要的欄位 {path}")
+        return words["unset"] if value is None else fmt(value)
+
+    template = (TEMPLATE / "bank" / BANK_TERMS[lang]).read_text(encoding="utf-8")
+    lines = []
+    for line in template.splitlines():
+        if cond := re.match(r"〔([?!])bank\.(\w+)〕", line):  # 〔?欄位〕= true 時才保留；〔!欄位〕= 不是 true 時才保留
+            if (bank.get(cond[2]) is True) != (cond[1] == "?"):
+                continue
+            line = line[cond.end():]
+        lines.append(line)
+    text = re.sub(r"〔([\w.-]+)〕", value_of, "\n".join(lines) + "\n")
+    title, _, rest = re.sub(r"\n{3,}", "\n\n", text).partition("\n")
+    return f"{title}\n\n{GENERATED}{rest.lstrip(chr(10))}", untranslated
+
+
+def missing_translations(cfg: dict, bank_id: str) -> list[str]:
+    found = [item for lang in ("en", "ja") for item in bank_terms(cfg, {}, bank_id, lang)[1]]
+    return [f"{item} 缺少翻譯" for item in dict.fromkeys(found)]
 
 
 # ---------------------------------------------------------------- sync
@@ -349,7 +439,7 @@ BLOCKS = {
 def markdown_files() -> list[Path]:
     files = []
     for p in ROOT.rglob("*.md"):
-        if SKIP_DIRS.intersection(p.relative_to(ROOT).parts):
+        if SKIP_DIRS.intersection(p.relative_to(ROOT).parts) or p.name in BANK_TERMS.values():  # 個別規約整份重新產生
             continue
         files.append(p)
     return sorted(files)
@@ -406,6 +496,12 @@ def cmd_sync(args=None, refresh: bool = True) -> None:
         if new != old:
             md.write_text(new, encoding="utf-8", newline="\n")
             changed.append(md.relative_to(ROOT).as_posix())
+    for bank_id in cfg["voicebanks"]:
+        for lang, name in BANK_TERMS.items():
+            path, new = bank_dir(bank_id) / name, bank_terms(cfg, state, bank_id, lang)[0]
+            if not path.exists() or path.read_text(encoding="utf-8") != new:
+                path.write_text(new, encoding="utf-8", newline="\n")
+                changed.append(path.relative_to(ROOT).as_posix())
     print("已更新：" + ("、".join(changed) if changed else "（沒有變更）"))
 
 
@@ -421,7 +517,8 @@ def missing_params(cfg: dict, bank_id: str) -> list[str]:
             missing.append(f"{artist_config(bank_id)}：artist.{k}")
     scope = bank.get("scope") or {}
     missing += [f"{where}.scope.{i['key']}" for i in cfg["scope_template"] if scope.get(i["key"]) is None]
-    missing += [f"{where}.{k}" for k, v in bank.items() if k != "scope" and v is None]
+    missing += [f"{where}.{k}" for k, v in bank.items()
+                if k != "scope" and v is None and not k.endswith(("_en", "_ja"))]
     return missing
 
 
@@ -430,8 +527,9 @@ def find_missing(cfg: dict, bank_id: str) -> list[str]:
     if not cfg["terms"].get("legal_reviewed"):
         missing.append("voicebanks.yaml：terms.legal_reviewed（規約尚未經法務審閱）")
     missing += missing_params(cfg, bank_id)
+    missing += missing_translations(cfg, bank_id)
     bdir = bank_dir(bank_id)
-    for path in (ROOT / "TERMS_OF_USE.md", bdir / "TERMS.md", bdir / "VOICEBANK.md", bdir / "CHANGELOG.md"):
+    for path in (ROOT / "TERMS_OF_USE.md", bdir / "VOICEBANK.md", bdir / "CHANGELOG.md"):
         text = path.read_text(encoding="utf-8")
         for n, line in enumerate(text.splitlines(), 1):
             if "〈請填寫〉" in line:
@@ -493,6 +591,11 @@ def check_files(cfg: dict, bank_id: str) -> list[str]:
     text = changelog.read_text(encoding="utf-8") if changelog.exists() else ""
     if not re.search(rf"^## {re.escape(version)}(?![\w.])", text, re.M):
         errors.append(f"CHANGELOG.md 沒有 {version} 的段落（## {version}）")
+    version = cfg["terms"]["version"]
+    for name in TERMS_TRANSLATIONS.values():
+        path = ROOT / name
+        if not path.exists() or f"<!--translated-from:{version}-->" not in path.read_text(encoding="utf-8"):
+            errors.append(f"{name} 不是規約 {version} 的譯文，請更新譯文和開頭的 translated-from 版本")
     return errors
 
 
@@ -557,6 +660,7 @@ def absolutize_links(text: str, src: Path, cfg: dict) -> str:
 
 def strip_markers(text: str) -> str:
     text = INLINE_RE.sub(lambda m: m.group(2), text)
+    text = re.sub(r"<!--(translated-from|generated):.*?-->\n", "", text)
     return re.sub(r"<!--/?auto:[\w-]+-->\n?", "", text)
 
 
@@ -689,12 +793,18 @@ def stats_report(cfg: dict, bank_id: str, version: str) -> str:
     return re.sub(r"\n{3,}", "\n\n", "\n".join(lines))
 
 
-def stamp_terms(text: str, cfg: dict, bank: dict, version: str, release_date: str) -> str:
+def stamp_terms(text: str, cfg: dict, bank: dict, version: str, release_date: str, lang: str = "zh") -> str:
     """在打包的規約標題下方押上版本與日期（一律採用 release 日期）。"""
     title, _, rest = text.partition("\n")
-    stamp = (f"\n> 本規約隨「{bank['name']}」{version} 發佈。"
-             f"規約版本：{cfg['terms']['version']}；發佈日期：{release_date}；"
-             f"生效日：{package_effective(cfg, release_date)}。\n")
+    terms, effective = cfg["terms"]["version"], package_effective(cfg, release_date)
+    stamp = {
+        "zh": f"本規約隨「{bank['name']}」{version} 發佈。規約版本：{terms}；發佈日期：{release_date}；生效日：{effective}。",
+        "en": f"Released with \"{bank['name']}\" {version}. Terms version: {terms}; release date: {release_date}; "
+              f"effective date: {effective}.",
+        "ja": f"本規約は「{bank['name']}」{version} とともに公開されました。規約バージョン：{terms}、公開日：{release_date}、"
+              f"発効日：{effective}。",
+    }[lang]
+    stamp = f"\n> {stamp}\n"
     return title + "\n" + stamp + rest
 
 
@@ -715,6 +825,7 @@ def readme_txt(cfg: dict, bank_id: str, bank: dict, version: str, release_date: 
         "",
         "【使用前請閱讀】",
         "本資料夾內的 LICENSE.txt、TERMS_OF_USE.md（共通條款）、TERMS.md（本聲庫的個別規約）。",
+        "English: TERMS_OF_USE.en.md, TERMS.en.md / 日本語：TERMS_OF_USE.ja.md、TERMS.ja.md",
         "個人非商業使用免費，不需申請；下載、安裝或使用本聲庫，即表示已閱讀並同意上述文件。",
         ("影片或直播的平台收益（廣告分潤、贊助）也不需申請；其他商業用途" if platform_revenue_allowed(bank) else "商業用途")
         + "，以及法人或團體的使用，請依規約事先取得同意。",
@@ -744,7 +855,7 @@ def release_notes(cfg: dict, bank_id: str, bank: dict, version: str, asset: str,
                   terms_asset: str, digest: str, release_date: str, stats: bool) -> str:
     """GitHub Release 頁面的說明：中文、英文、日文三種語言。"""
     license_, terms = blob_url(cfg, "LICENSE"), blob_url(cfg, "TERMS_OF_USE.md")
-    bank_terms = blob_url(cfg, f"voicebanks/{bank_id}/TERMS.md")
+    specific = {lang: blob_url(cfg, f"voicebanks/{bank_id}/{file}") for lang, file in BANK_TERMS.items()}
     guide, third = blob_url(cfg, "docs/install-guide.md"), blob_url(cfg, "THIRD_PARTY_LICENSES.md")
     openutau = "https://github.com/openutau/OpenUtau/releases"
     name, singer, phonemizer = bank["name"], bank["singer"], bank["phonemizer"]
@@ -787,8 +898,10 @@ def release_notes(cfg: dict, bank_id: str, bank: dict, version: str, asset: str,
         "> **ダウンロードした時点で、LICENSE、利用規約、個別規約を読み、同意したものとみなします。"
         "同意しない場合はダウンロードしないでください。**",
         ">",
-        f"> [LICENSE]({license_})｜[聲庫使用規約 / Terms of Use / 利用規約]({terms})｜"
-        f"[個別規約 / Voicebank terms / 個別規約]({bank_terms})",
+        f"> [LICENSE]({license_})｜[聲庫使用規約]({terms})｜"
+        f"[Terms of Use (English)]({blob_url(cfg, TERMS_TRANSLATIONS['en'])})｜"
+        f"[利用規約（日本語）]({blob_url(cfg, TERMS_TRANSLATIONS['ja'])})｜"
+        f"[個別規約]({specific['zh']})｜[Voicebank terms (English)]({specific['en']})｜[個別規約（日本語）]({specific['ja']})",
         "",
         "## 中文",
         "",
@@ -863,8 +976,12 @@ def release_notes(cfg: dict, bank_id: str, bank: dict, version: str, asset: str,
         f"| `{asset}` | 聲庫 / Voicebank / 歌声ライブラリ |",
         "| `INSTALL.md` | 安裝教學 / Installation guide / インストール方法 |",
         *(["| `STATS.md` | 統計報告 / Statistics report / 統計レポート |"] if stats else []),
-        "| `TERMS_OF_USE.md` | 聲庫使用規約 / Terms of Use / 利用規約 |",
-        f"| `{terms_asset}` | 個別規約 / Voicebank-specific terms / 個別規約 |",
+        "| `TERMS_OF_USE.md` | 聲庫使用規約（中文）/ Terms of Use (Chinese) / 利用規約（中国語） |",
+        "| `TERMS_OF_USE.en.md` | 聲庫使用規約（英文）/ Terms of Use (English) / 利用規約（英語） |",
+        "| `TERMS_OF_USE.ja.md` | 聲庫使用規約（日文）/ Terms of Use (Japanese) / 利用規約（日本語） |",
+        f"| `{terms_asset}` | 個別規約（中文）/ Voicebank-specific terms (Chinese) / 個別規約（中国語） |",
+        f"| `{terms_asset[:-3]}.en.md` | 個別規約（英文）/ Voicebank-specific terms (English) / 個別規約（英語） |",
+        f"| `{terms_asset[:-3]}.ja.md` | 個別規約（日文）/ Voicebank-specific terms (Japanese) / 個別規約（日本語） |",
         "| `SHA256SUMS` | 雜湊值 / Checksums / ハッシュ値 |",
         "",
         *links,
@@ -923,21 +1040,24 @@ def build_package(cfg: dict, state: dict, bank_id: str) -> dict:
     # 打包的規約裡，生效日直接寫成具體日期
     cfg_pkg = {**cfg, "terms": {**cfg["terms"], "effective_date": package_effective(cfg, release_date)}}
 
-    def packaged(path: Path) -> str:
-        text = render(path, path.read_text(encoding="utf-8"), cfg_pkg, {**state, bank_id: entry})
-        return stamp_terms(strip_markers(absolutize_links(text, path, cfg)), cfg, bank, version, release_date)
+    def packaged(path: Path, lang: str = "zh", text: str | None = None) -> str:
+        text = text or render(path, path.read_text(encoding="utf-8"), cfg_pkg, {**state, bank_id: entry})
+        return stamp_terms(strip_markers(absolutize_links(text, path, cfg)), cfg, bank, version, release_date, lang)
 
     dist = version_dir / "dist"
     dist.mkdir(parents=True, exist_ok=True)
     terms_common = packaged(ROOT / "TERMS_OF_USE.md")
-    terms_bank = packaged(bdir / "TERMS.md")
+    translations = {name: packaged(ROOT / name, lang) for lang, name in TERMS_TRANSLATIONS.items()}
+    terms_bank = {name: packaged(bdir / name, lang, bank_terms(cfg_pkg, {**state, bank_id: entry}, bank_id, lang)[0])
+                  for lang, name in BANK_TERMS.items()}
     guide = install_guide(cfg, state, bank_id, entry)
     ensure_charts(bank_id, version)
     stats = stats_report(cfg, bank_id, version) if has_stats(bank_id, version) else None
     extras = {
         f"{root_dir}/LICENSE.txt": (ROOT / "LICENSE").read_text(encoding="utf-8"),
         f"{root_dir}/TERMS_OF_USE.md": terms_common,
-        f"{root_dir}/TERMS.md": terms_bank,
+        **{f"{root_dir}/{name}": content for name, content in translations.items()},
+        **{f"{root_dir}/{name}": content for name, content in terms_bank.items()},
         f"{root_dir}/INSTALL.md": guide,
         f"{root_dir}/readme.txt": readme_txt(cfg, bank_id, bank, version, release_date),
     }
@@ -956,10 +1076,12 @@ def build_package(cfg: dict, state: dict, bank_id: str) -> dict:
     digest = sha256(out)
     entry["sha256"] = digest
     terms_asset = f"TERMS_{bank_id.replace('/', '_')}.md"
+    bank_assets = {name.replace("TERMS", f"TERMS_{bank_id.replace('/', '_')}", 1): content for name, content in terms_bank.items()}
     notes = dist / "RELEASE_NOTES.md"
     for path, content in (
         (dist / "TERMS_OF_USE.md", terms_common),
-        (dist / terms_asset, terms_bank),
+        *((dist / name, content) for name, content in translations.items()),
+        *((dist / name, content) for name, content in bank_assets.items()),
         (dist / "INSTALL.md", guide),
         *([(dist / "STATS.md", stats)] if stats else []),
         (dist / "SHA256SUMS", f"{digest} *{asset}\n"),
@@ -970,7 +1092,8 @@ def build_package(cfg: dict, state: dict, bank_id: str) -> dict:
     print(f"發行包：{out.relative_to(ROOT).as_posix()}（{out.stat().st_size / 1e6:.1f} MB）")
     print(f"SHA-256：{digest}")
     return {"entry": entry, "tag": tag, "title": f"{bank['display_name']} {version}", "notes": notes,
-            "files": [out, dist / "TERMS_OF_USE.md", dist / terms_asset, dist / "INSTALL.md",
+            "files": [out, dist / "TERMS_OF_USE.md", *(dist / name for name in translations),
+                      *(dist / name for name in bank_assets), dist / "INSTALL.md",
                       *([dist / "STATS.md"] if stats else []), dist / "SHA256SUMS"]}
 
 
@@ -1144,7 +1267,7 @@ def cmd_new(args) -> None:
         write(adir / "artist.yaml", settings)
         write(adir / "ARTIST.md", fill("ARTIST.md"))
     bdir = bank_dir(args.bank)
-    for name in ("VOICEBANK.md", "TERMS.md", "CHANGELOG.md"):
+    for name in ("VOICEBANK.md", "CHANGELOG.md"):  # 個別規約由 sync 產生
         write(bdir / name, fill(f"bank/{name}"))
     write(bdir / "experiments" / args.version / "EXPERIMENT.md", fill("bank/EXPERIMENT.md"))
     (bdir / args.version / "release").mkdir(parents=True)

@@ -26,8 +26,14 @@ terms:                            # 共通條款的參數
   effective_date: auto            # auto = 以各聲庫在 GitHub 公開發佈的日期為生效日；也可以填固定日期 YYYY-MM-DD
   takedown_days: 7                # 第 9 條：收到下架通知後的處理期限（日）
   post_termination: 可以保留，個別規約允許的平台收益也可以繼續取得，但不得再修改或用於新的商業用途   # 第 10 條第 3 項
+  post_termination_en: they may remain published and may continue to earn Platform Revenue that the voicebank-specific terms allow, but must not be further modified or used for new commercial purposes  # 上一項的英文翻譯
+  post_termination_ja: 公開を継続でき、個別規約が認めるプラットフォーム収益も引き続き得られますが、さらに改変したり、新たな商用目的に利用したりすることはできません  # 上一項的日文翻譯
   governing_law: 中華民國         # 準據法
+  governing_law_en: the Republic of China (Taiwan)  # 準據法的英文翻譯
+  governing_law_ja: 中華民国（台湾）  # 準據法的日文翻譯
   court: 臺灣臺北地方法院         # 第一審管轄法院
+  court_en: Taiwan Taipei District Court  # 管轄法院的英文翻譯
+  court_ja: 台湾台北地方法院      # 管轄法院的日文翻譯
   legal_reviewed: true           # 法務審閱完成後改成 true
 
 # 個別規約「使用範圍」表的項目與預設值（所有聲庫共用）
@@ -45,3 +51,84 @@ scope_template:
   - {key: speech,             label: 語音、對話、旁白（非歌唱）,                         default: 不允許}
   - {key: artist_name,        label: 使用藝人姓名宣傳作品,                               default: 只能用於標示來源}
   - {key: controversial,      label: 政治、宗教和其他爭議性用途,                         default: 不允許（共通條款第 6 條第 17～19 款）}
+
+# 個別規約英文版、日文版用的對照表：使用範圍的項目和內容、固定用語、聯絡窗口的身分。
+# 使用範圍改用新的寫法時，在這裡加上翻譯；缺少時，發佈前檢查會列出來。
+translations:
+  "非商業作品（個人投稿、同好分享）":
+    en: "Non-commercial Works (personal posts, sharing with fellow fans)"
+    ja: "非商用作品（個人投稿、同好間での共有）"
+  "影片或直播的平台收益（廣告分潤、贊助）":
+    en: "Platform Revenue from videos or live streams (ad revenue, viewer support)"
+    ja: "動画・配信のプラットフォーム収益（広告収入、投げ銭など）"
+  "商業發行（串流上架、CD、下載販售等錄音著作產品）":
+    en: "Commercial release (streaming, CDs, paid downloads and other sound recording products)"
+    ja: "商業リリース（ストリーミング配信、CD、ダウンロード販売などの録音製品）"
+  "廣告、代言、品牌合作":
+    en: "Advertising, endorsements and brand collaborations"
+    ja: "広告、推薦、ブランドとのコラボレーション"
+  "翻唱他人歌曲":
+    en: "Covers of other people's songs"
+    ja: "他者の楽曲のカバー"
+  "公開演出、活動現場播放":
+    en: "Public performance and playback at events"
+    ja: "公の場での上演、イベント会場での再生"
+  "遊戲、App 或其他產品內建**產出音訊**":
+    en: "Embedding **Output Audio** in games, apps or other products"
+    ja: "ゲーム、アプリ、その他の製品への**出力音声**の組み込み"
+  "法人或團體的使用（含法人經營的頻道）":
+    en: "Use by an Organization (including channels operated by a company)"
+    ja: "法人・団体による利用（法人が運営するチャンネルを含む）"
+  "接受委託代為合成（代調教）":
+    en: "Commissioned synthesis for others (tuning services)"
+    ja: "合成の代行（調声代行）"
+  "學校課堂教學":
+    en: "Classroom teaching at schools"
+    ja: "学校の授業での利用"
+  "語音、對話、旁白（非歌唱）":
+    en: "Speech, dialogue and narration (non-singing)"
+    ja: "音声、会話、ナレーション（歌唱以外）"
+  "使用藝人姓名宣傳作品":
+    en: "Using the artist's name to promote Works"
+    ja: "アーティスト名を使った作品の宣伝"
+  "政治、宗教和其他爭議性用途":
+    en: "Political, religious and other controversial uses"
+    ja: "政治、宗教、その他の議論を呼ぶ用途"
+
+  "允許，不需申請，需標示來源":
+    en: "Allowed without applying; credit required"
+    ja: "可、申請不要、クレジット表記が必要"
+  "允許，需標示來源":
+    en: "Allowed; credit required"
+    ja: "可、クレジット表記が必要"
+  "需事先書面同意":
+    en: "Prior written consent required"
+    ja: "事前に書面による同意が必要"
+  "允許，詞曲權利由使用者自行取得":
+    en: "Allowed; the User must obtain the rights to the song"
+    ja: "可、楽曲の権利は利用者自身で取得"
+  "允許（共通條款第 4 條第 4 項）":
+    en: "Allowed (Common Terms, Article 4.4)"
+    ja: "可（共通規約第4条第4項）"
+  "只能用於標示來源":
+    en: "For credit only"
+    ja: "クレジット表記のみ可"
+  "不允許（共通條款第 6 條第 17～19 款）":
+    en: "Not allowed (Common Terms, Article 6, items 17 to 19)"
+    ja: "不可（共通規約第6条第17号～第19号）"
+  "允許":
+    en: "Allowed"
+    ja: "可"
+  "不允許":
+    en: "Not allowed"
+    ja: "不可"
+  "無":
+    en: "None"
+    ja: "なし"
+
+  "經紀人":
+    en: "manager"
+    ja: "マネージャー"
+  "藝人本人":
+    en: "the artist"
+    ja: "アーティスト本人"
