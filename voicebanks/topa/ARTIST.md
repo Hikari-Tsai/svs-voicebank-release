@@ -6,7 +6,8 @@
 | 顯示名稱 | 多帕 / Topa |
 | 委託單位 | <!--v:artist.commissioner-->〈未定〉<!--/v--> |
 | 合約編號 | <!--v:artist.contract_id-->SVS-2026-TOPA-001<!--/v-->（內部參照編號） |
-| 授權與聯絡窗口 | 多帕所屬的經紀團隊或所屬企業 |
+| 官方網頁 | <!--v:artist.website-->〈未定〉<!--/v--> |
+| 授權與聯絡窗口 | <!--v:artist.contact-->〈未定〉<!--/v--> |
 
 ## 聲庫
 

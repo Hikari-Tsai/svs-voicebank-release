@@ -39,8 +39,8 @@
 <!--auto:install-table-->
 | 聲庫 | 歌手名稱 | 音素器 | 聲碼器 | 建議音域 | 下載 |
 |---|---|---|---|---|---|
-| [犬音多帕](../voicebanks/topa/ja-normal/VOICEBANK.md) | `Topa_ja_v2` | DIFFS JA | 內建，不需另外安裝 | A2～F5 | 尚未提供下載 |
 | [月洛櫻](../voicebanks/luoying/ja-normal/VOICEBANK.md) | `月洛櫻` | DIFFS JA | 內建，不需另外安裝 | G3～D5 | 尚未提供下載 |
+| [犬音多帕](../voicebanks/topa/ja-normal/VOICEBANK.md) | `Topa_ja_v2` | DIFFS JA | 內建，不需另外安裝 | A2～F5 | 尚未提供下載 |
 <!--/auto:install-table-->
 
 ## 發表作品時

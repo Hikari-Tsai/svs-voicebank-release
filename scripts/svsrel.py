@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """svsrel：聲庫發佈工具。
 
-所有未定參數集中在 voicebanks.yaml；發佈狀態由本工具寫在 release-state.yaml。
+共用設定在 voicebanks.yaml，各藝人和聲庫的設定在 voicebanks/<藝人>/artist.yaml；發佈狀態由本工具寫在 release-state.yaml。
 
 用法（只有一個聲庫時，<藝人>/<聲庫> 可以省略）：
     py scripts/svsrel.py check   [<藝人>/<聲庫>]      檢查能不能發佈，一次列出所有問題
     py scripts/svsrel.py publish [<藝人>/<聲庫>]      一鍵發佈：檢查、打包、上傳、更新文件、commit、推送、公開
         --yes                不詢問，直接發佈
+    py scripts/svsrel.py new <藝人>/<聲庫> --artist-name <藝人名稱>   從 templates/voicebank 新增藝人或聲庫
     py scripts/svsrel.py sync                         只把 YAML 的值同步到各 Markdown
     py scripts/svsrel.py release [<藝人>/<聲庫>]      只打包並建立 GitHub Release 草稿，不公開
         --allow-incomplete   還有未定參數時仍繼續（只警告）
@@ -15,7 +16,7 @@
 publish 中途失敗時，修正問題後重新執行同一個指令即可。
 
 Markdown 中由本工具管理的區塊：
-    <!--v:路徑-->值<!--/v-->                 單一值，例如 <!--v:terms.device_limit-->1<!--/v-->
+    <!--v:路徑-->值<!--/v-->                 單一值，例如 <!--v:terms.takedown_days-->7<!--/v-->
     <!--auto:名稱--> ... <!--/auto:名稱-->     整段產生的表格（見 BLOCKS）
 """
 from __future__ import annotations
@@ -42,7 +43,8 @@ import dataset_charts  # noqa: E402  同資料夾的產圖程式
 CONFIG = ROOT / "voicebanks.yaml"
 STATE = ROOT / "release-state.yaml"
 UNSET = "〈未定〉"
-SKIP_DIRS = {".git", "experiments", "license-evidence", "dist"}
+SKIP_DIRS = {".git", "experiments", "license-evidence", "dist", "templates"}
+TEMPLATE = ROOT / "templates" / "voicebank"
 
 INLINE_RE = re.compile(r"<!--v:([\w.]+)-->(.*?)<!--/v-->")
 BLOCK_RE = re.compile(r"(<!--auto:([\w-]+)-->\n)(.*?)(<!--/auto:\2-->)", re.S)
@@ -52,6 +54,14 @@ BLOCK_RE = re.compile(r"(<!--auto:([\w-]+)-->\n)(.*?)(<!--/auto:\2-->)", re.S)
 
 def load() -> tuple[dict, dict]:
     cfg = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
+    cfg["artists"], cfg["voicebanks"] = {}, {}
+    for path in sorted(ROOT.glob("voicebanks/*/artist.yaml")):
+        data, artist_id = yaml.safe_load(path.read_text(encoding="utf-8")) or {}, path.parent.name
+        if not data.get("artist"):
+            die(f"{path.relative_to(ROOT).as_posix()} 缺少 artist 區塊")
+        cfg["artists"][artist_id] = data["artist"]
+        for name, bank in (data.get("voicebanks") or {}).items():
+            cfg["voicebanks"][f"{artist_id}/{name}"] = {"artist": artist_id, **bank}
     state = {}
     if STATE.exists():
         state = yaml.safe_load(STATE.read_text(encoding="utf-8")) or {}
@@ -134,8 +144,13 @@ def rel(from_file: Path, target: str) -> str:
 def get_bank(cfg: dict, bank_id: str) -> dict:
     bank = cfg.get("voicebanks", {}).get(bank_id)
     if bank is None:
-        die(f"voicebanks.yaml 裡沒有聲庫 {bank_id}")
+        die(f"{artist_config(bank_id)} 裡沒有聲庫 {bank_id}")
     return bank
+
+
+def artist_config(bank_id: str) -> str:
+    """這個聲庫的設定檔（相對於根目錄）。"""
+    return f"voicebanks/{bank_id.split('/')[0]}/artist.yaml"
 
 
 def pick_bank(cfg: dict, bank_id: str | None) -> str:
@@ -265,6 +280,13 @@ def block_artist_banks(md: Path, cfg: dict, state: dict, ctx: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+def block_contacts(md: Path, cfg: dict, state: dict, ctx: dict) -> str:
+    rows = ["| 藝人 | 官方網頁 | 聯絡窗口 |", "|---|---|---|"]
+    rows += [f"| {fmt(a.get('display_name'))} | {fmt(a.get('website'))} | {fmt(a.get('contact'))} |"
+             for a in cfg["artists"].values()]
+    return "\n".join(rows) + "\n"
+
+
 def block_scope(md: Path, cfg: dict, state: dict, ctx: dict) -> str:
     bank = ctx["bank"]
     version = bank["version"]
@@ -304,10 +326,10 @@ def block_terms_notice(md: Path, cfg: dict, state: dict, ctx: dict) -> str:
     """個別規約的「尚未定案」提醒：參數都填好後自動消失。"""
     if not missing_params(cfg, ctx["_bank_id"]):
         return ""
-    config, script = rel(md, "voicebanks.yaml"), "py scripts/svsrel.py sync"
+    config, script = rel(md, artist_config(ctx["_bank_id"])), "py scripts/svsrel.py sync"
     return ("> [!WARNING]\n"
             "> 尚未定案。下表的「預設」欄是建議的保守設定；「本聲庫」欄請依委託合約填寫在 "
-            f"[`voicebanks.yaml`]({config})，再執行 `{script}`。\n")
+            f"[`artist.yaml`]({config})，再執行 `{script}`。\n")
 
 
 BLOCKS = {
@@ -318,6 +340,7 @@ BLOCKS = {
     "install-table": block_install_table,
     "artist-banks": block_artist_banks,
     "scope": block_scope,
+    "contacts": block_contacts,
 }
 
 
@@ -392,21 +415,23 @@ def missing_params(cfg: dict, bank_id: str) -> list[str]:
     """這個聲庫和所屬藝人還沒填的參數。"""
     missing = []
     bank = get_bank(cfg, bank_id)
+    where = f"{artist_config(bank_id)}：{bank_id.split('/', 1)[1]}"
     for k, v in cfg["artists"].get(bank["artist"], {}).items():
         if v is None:
-            missing.append(f"artists.{bank['artist']}.{k}")
+            missing.append(f"{artist_config(bank_id)}：artist.{k}")
     scope = bank.get("scope") or {}
-    missing += [f"voicebanks.{bank_id}.scope.{i['key']}" for i in cfg["scope_template"] if scope.get(i["key"]) is None]
-    missing += [f"voicebanks.{bank_id}.{k}" for k, v in bank.items() if k != "scope" and v is None]
+    missing += [f"{where}.scope.{i['key']}" for i in cfg["scope_template"] if scope.get(i["key"]) is None]
+    missing += [f"{where}.{k}" for k, v in bank.items() if k != "scope" and v is None]
     return missing
 
 
 def find_missing(cfg: dict, bank_id: str) -> list[str]:
-    missing = [f"terms.{k}" for k, v in cfg["terms"].items() if v is None]
+    missing = [f"voicebanks.yaml：terms.{k}" for k, v in cfg["terms"].items() if v is None]
     if not cfg["terms"].get("legal_reviewed"):
-        missing.append("terms.legal_reviewed（規約尚未經法務審閱）")
+        missing.append("voicebanks.yaml：terms.legal_reviewed（規約尚未經法務審閱）")
     missing += missing_params(cfg, bank_id)
-    for path in (ROOT / "TERMS_OF_USE.md", bank_dir(bank_id) / "TERMS.md"):
+    bdir = bank_dir(bank_id)
+    for path in (ROOT / "TERMS_OF_USE.md", bdir / "TERMS.md", bdir / "VOICEBANK.md", bdir / "CHANGELOG.md"):
         text = path.read_text(encoding="utf-8")
         for n, line in enumerate(text.splitlines(), 1):
             if "〈請填寫〉" in line:
@@ -432,6 +457,7 @@ def changed_files() -> list[str]:
 def is_managed(path: str, bank_id: str) -> bool:
     """publish 可以一併 commit 的檔案：設定、狀態、文件，以及這個聲庫的資料夾。"""
     return (path in ("voicebanks.yaml", "release-state.yaml", "LICENSE") or path.endswith(".md")
+            or re.fullmatch(r"voicebanks/[^/]+/artist\.yaml", path) is not None
             or path.startswith(f"voicebanks/{bank_id}/"))
 
 
@@ -665,7 +691,8 @@ def readme_txt(cfg: dict, bank_id: str, bank: dict, version: str, release_date: 
         "【使用前請閱讀】",
         "本資料夾內的 LICENSE.txt、TERMS_OF_USE.md（共通條款）、TERMS.md（本聲庫的個別規約）。",
         "個人非商業使用免費，不需申請；下載、安裝或使用本聲庫，即表示已閱讀並同意上述文件。",
-        "商業用途，以及法人或團體的使用，請依規約事先取得同意。",
+        ("影片或直播的平台收益（廣告分潤、贊助）也不需申請；其他商業用途" if platform_revenue_allowed(bank) else "商業用途")
+        + "，以及法人或團體的使用，請依規約事先取得同意。",
         f"規約版本：{cfg['terms']['version']}　生效日：{package_effective(cfg, release_date)}",
         f"來源標示：{bank['credit']}",
         f"本聲庫合成的歌聲不是藝人（{artist['display_name']}）本人演唱，發表作品時請清楚標示。",
@@ -675,12 +702,17 @@ def readme_txt(cfg: dict, bank_id: str, bank: dict, version: str, release_date: 
         f"詳見：{blob_url(cfg, 'THIRD_PARTY_LICENSES.md')}",
         "",
         "【聯絡】",
-        f"商業授權與所有聯絡事項，請洽{cfg['repo']['contact']}。",
+        f"商業授權與所有聯絡事項，請洽{cfg['repo']['contact']}：{fmt(artist.get('contact'))}",
+        f"官方網頁：{fmt(artist.get('website'))}",
         "",
     ])
 
 
 LANGUAGE_NAMES = {"ja": ("日文", "Japanese", "日本語"), "zh": ("中文", "Chinese", "中国語"), "en": ("英文", "English", "英語")}
+
+
+def platform_revenue_allowed(bank: dict) -> bool:
+    return str((bank.get("scope") or {}).get("platform_revenue") or "").startswith("允許")
 
 
 def release_notes(cfg: dict, bank_id: str, bank: dict, version: str, asset: str,
@@ -692,6 +724,23 @@ def release_notes(cfg: dict, bank_id: str, bank: dict, version: str, asset: str,
     openutau = "https://github.com/openutau/OpenUtau/releases"
     name, singer, phonemizer = bank["name"], bank["singer"], bank["phonemizer"]
     zh, en, ja = LANGUAGE_NAMES.get(bank["language"], (bank["language"],) * 3)
+    limits = bank.get("extra_restrictions")
+    extra = {"zh": [], "en": [], "ja": []}
+    revenue = platform_revenue_allowed(bank)
+    free = {"zh": "影片或直播的平台收益（廣告分潤、贊助）也不需申請。" if revenue else "",
+            "en": " Ad revenue and viewer support on video and streaming platforms are also allowed without applying." if revenue else "",
+            "ja": "動画・配信プラットフォームでの収益（広告収入、投げ銭など）も申請不要です。" if revenue else ""}
+    other = {"zh": "其他商業用途" if revenue else "商業用途", "en": "Other commercial use" if revenue else "Commercial use",
+             "ja": "その他の商用利用" if revenue else "商用利用"}
+    if limits and limits != "無":
+        extra = {"zh": [f"- **本聲庫另外規定**：{limits}"],
+                 "en": ["- **Additional rule for this voicebank**: " + bank.get("extra_restrictions_en", "see the voicebank-specific terms.")],
+                 "ja": ["- **このライブラリの追加規定**：" + bank.get("extra_restrictions_ja", "個別規約をご確認ください。")]}
+    artist = cfg["artists"][bank["artist"]]
+    contact = fmt(artist.get("contact")).split("（")[0]  # 括號裡的身分只用於中文文件
+    links = [f"- 聯絡窗口 / Contact / お問い合わせ：{contact}"]
+    if artist.get("website") not in (None, "無"):
+        links.append(f"- 官方網頁 / Official website / 公式サイト：{artist['website']}")
     terms_version, effective = cfg["terms"]["version"], package_effective(cfg, release_date)
     return "\n".join([
         f"# {bank['display_name']} {version}",
@@ -711,7 +760,7 @@ def release_notes(cfg: dict, bank_id: str, bank: dict, version: str, asset: str,
         "## 中文",
         "",
         f"「{name}」是由真實藝人授權製作的{zh}歌聲合成聲庫。輸入旋律和歌詞，它就會唱出來。"
-        "**個人非商業使用免費，不需申請。**",
+        "**個人非商業使用免費，不需申請。**" + free["zh"],
         "",
         "### 安裝",
         "",
@@ -726,13 +775,14 @@ def release_notes(cfg: dict, bank_id: str, bank: dict, version: str, asset: str,
         "- 發表作品時請標示來源，並說明這是合成的歌聲，不是藝人本人演唱。",
         "- 請勿轉傳或販售聲庫檔案、冒充藝人本人，或用於 AI 訓練。",
         "- 請勿用於政治、宗教、成人、仇恨或其他可能損害藝人名譽的內容。",
-        "- 商業用途，以及法人或團體的使用，請依規約事先取得同意。",
+        f"- {other['zh']}，以及法人或團體的使用，請依規約事先取得同意。",
+        *extra["zh"],
         "",
         "## English",
         "",
         f"\"{name}\" is a {en} singing voicebank made with the authorization of the real artist behind the voice. "
         "Enter a melody and lyrics, and it sings them. "
-        "**Free for personal, non-commercial use. No application needed.**",
+        "**Free for personal, non-commercial use. No application needed.**" + free["en"],
         "",
         "### Installation",
         "",
@@ -746,12 +796,13 @@ def release_notes(cfg: dict, bank_id: str, bank: dict, version: str, asset: str,
         "- Do not redistribute or sell the voicebank files, impersonate the artist, or use them for AI training.",
         "- Do not use it for political, religious, adult or hateful content, or anything that may harm the artist's "
         "reputation.",
-        "- Commercial use, and use by companies or organizations, requires prior permission as set out in the terms.",
+        f"- {other['en']}, and use by companies or organizations, requires prior permission as set out in the terms.",
+        *extra["en"],
         "",
         "## 日本語",
         "",
         f"「{name}」は、実在のアーティストの許諾を得て制作された{ja}の歌声合成ライブラリです。"
-        "メロディーと歌詞を入力すると歌います。**個人の非商用利用は無料で、申請は不要です。**",
+        "メロディーと歌詞を入力すると歌います。**個人の非商用利用は無料で、申請は不要です。**" + free["ja"],
         "",
         "### インストール",
         "",
@@ -764,7 +815,8 @@ def release_notes(cfg: dict, bank_id: str, bank: dict, version: str, asset: str,
         "- 作品を公開する際はクレジットを表記し、合成音声であり、アーティスト本人の歌唱ではないことを明示してください。",
         "- ライブラリの再配布や販売、本人へのなりすまし、AI 学習への利用は禁止です。",
         "- 政治、宗教、成人向け、ヘイトに関する内容や、アーティストの名誉を損なうおそれのある内容には使用できません。",
-        "- 商用利用、および法人・団体による利用は、規約に従って事前に許可を得てください。",
+        f"- {other['ja']}、および法人・団体による利用は、規約に従って事前に許可を得てください。",
+        *extra["ja"],
         "",
         "---",
         "",
@@ -781,6 +833,7 @@ def release_notes(cfg: dict, bank_id: str, bank: dict, version: str, asset: str,
         f"| `{terms_asset}` | 個別規約 / Voicebank-specific terms / 個別規約 |",
         "| `SHA256SUMS` | 雜湊值 / Checksums / ハッシュ値 |",
         "",
+        *links,
         f"- 發佈日期 / Released / 公開日：{release_date}",
         f"- 規約版本 / Terms version / 規約バージョン：{terms_version}（{effective}）",
         f"- 第三方元件 / Third-party components / 第三者コンポーネント：[THIRD_PARTY_LICENSES]({third})",
@@ -919,7 +972,7 @@ def cmd_release(args) -> None:
     if errors:
         sys.exit(1)
     if missing and not args.allow_incomplete:
-        die("請先填寫 voicebanks.yaml，或加上 --allow-incomplete（文件會顯示〈未定〉）")
+        die("請先填寫上列設定，或加上 --allow-incomplete（文件會顯示〈未定〉）")
     if args.dry_run:
         build_package(cfg, state, bank_id)
         print("--dry-run：沒有上傳，也沒有修改發佈狀態。")
@@ -1014,13 +1067,78 @@ def cmd_publish(args) -> None:
 
 # ---------------------------------------------------------------- main
 
+def cmd_new(args) -> None:
+    """從範本建立藝人和聲庫的檔案；不覆寫任何已存在的檔案。"""
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9-]*", args.bank):
+        die("名稱格式是 <藝人>/<聲庫>，只能用小寫英數與連字號，例如 artist-id/ja-normal")
+    if not re.fullmatch(r"v\d[\w.]*", args.version):
+        die("版本號格式例如 v1、v1.2")
+    artist_id, bank_name_id = args.bank.split("/")
+    cfg, _ = load()
+    if args.bank in cfg["voicebanks"] or bank_dir(args.bank).exists():
+        die(f"{args.bank} 已經存在")
+    existing = cfg["artists"].get(artist_id)
+    adir = ROOT / "voicebanks" / artist_id
+    if not existing and adir.exists():
+        die(f"voicebanks/{artist_id} 已經存在，但沒有 artist.yaml")
+    artist_name = args.artist_name or (existing["display_name"].split("（")[0] if existing else None)
+    if not artist_name:
+        die("新藝人請加上 --artist-name <藝人名稱>")
+    for value in (artist_name, args.bank_name or ""):
+        if re.search(r"[\n\"#:〔〕|<>]", value):
+            die(f"名稱不能包含換行、引號或 # : | < > 等符號：{value}")
+    tokens = {"藝人ID大寫": artist_id.upper(), "藝人ID": artist_id, "藝人名稱": artist_name, "聲庫ID": bank_name_id,
+              "聲庫名稱": args.bank_name or artist_name, "語言代碼": args.lang, "語言": LANGUAGE_NAMES[args.lang][0],
+              "音素器": "DIFFS JA" if args.lang == "ja" else "null", "版本": args.version, "年": str(dt.date.today().year)}
+
+    def fill(name: str) -> str:
+        text = (TEMPLATE / name).read_text(encoding="utf-8")
+        return re.sub(r"〔([^〕]+)〕", lambda m: tokens[m[1]], text)
+
+    def write(path: Path, text: str) -> None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8", newline="\n")
+        print(f"  {path.relative_to(ROOT).as_posix()}")
+
+    print("已建立：")
+    settings = fill("artist.yaml")
+    if existing:
+        block = settings.split("\nvoicebanks:\n", 1)[1]
+        old = (adir / "artist.yaml").read_text(encoding="utf-8").rstrip("\n")
+        write(adir / "artist.yaml", old + "\n\n" + block)
+    else:
+        write(adir / "artist.yaml", settings)
+        write(adir / "ARTIST.md", fill("ARTIST.md"))
+    bdir = bank_dir(args.bank)
+    for name in ("VOICEBANK.md", "TERMS.md", "CHANGELOG.md"):
+        write(bdir / name, fill(f"bank/{name}"))
+    write(bdir / "experiments" / args.version / "EXPERIMENT.md", fill("bank/EXPERIMENT.md"))
+    (bdir / args.version / "release").mkdir(parents=True)
+    (bdir / "experiments" / args.version / "data").mkdir()
+    cmd_sync(refresh=False)
+    print(f"""
+接下來：
+  1. 填寫 voicebanks/{artist_id}/artist.yaml 裡的 null，以及各文件的〈請填寫〉
+  2. 聲庫包放進 voicebanks/{args.bank}/{args.version}/release/{artist_id}_{args.version}.zip
+  3. 統計 CSV 放進 voicebanks/{args.bank}/experiments/{args.version}/data/
+  4. 在 THIRD_PARTY_LICENSES.md 第 4 節加上這個聲庫
+  5. 檢查：py scripts/svsrel.py check {args.bank}""")
+
+
 def main() -> None:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
         sys.stderr.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(description="聲庫發佈工具")
     sub = p.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("sync", help="把 voicebanks.yaml 的值同步到 Markdown").set_defaults(func=cmd_sync)
+    sub.add_parser("sync", help="把 YAML 設定的值同步到 Markdown").set_defaults(func=cmd_sync)
+    n = sub.add_parser("new", help="從範本新增藝人或聲庫")
+    n.add_argument("bank", help="<藝人>/<聲庫>，小寫英數與連字號，例如 artist-id/ja-normal")
+    n.add_argument("--artist-name", help="藝人名稱；藝人已存在時可以省略")
+    n.add_argument("--bank-name", help="聲庫（角色）名稱，預設和藝人名稱相同")
+    n.add_argument("--lang", choices=sorted(LANGUAGE_NAMES), default="ja", help="語言，預設 ja")
+    n.add_argument("--version", default="v1", help="第一個版本號，預設 v1")
+    n.set_defaults(func=cmd_new)
     bank_help = "<藝人>/<聲庫>，例如 topa/ja-normal；只有一個聲庫時可以省略"
     c = sub.add_parser("check", help="檢查能不能發佈，列出所有問題")
     c.add_argument("bank", nargs="?", help=bank_help)

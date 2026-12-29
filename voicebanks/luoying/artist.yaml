@@ -1,0 +1,62 @@
+# =====================================================================
+# 月洛櫻（luoying）的專屬設定：藝人資料，以及這位藝人的所有聲庫。
+# 所有藝人共用的設定（規約版本、使用範圍的項目）在根目錄的 voicebanks.yaml。
+#
+#   null 表示「未定」，同步到文件時會顯示為〈未定〉。
+#   修改後執行：py scripts/svsrel.py sync
+#   檢查未定項目：py scripts/svsrel.py check luoying/ja-normal
+# =====================================================================
+
+# contract_id 是本倉庫內部的參照編號（格式 SVS-<年>-<藝人>-<流水號>），
+# 不是實際合約的編號；與實際合約的對照請另外保存，不要放進本倉庫。
+artist:
+  display_name: 月洛櫻（luoying）  # 藝人的顯示名稱，會出現在 README 的聲庫列表
+  commissioner: 月洛櫻/蕾兒娛樂       # 委託單位：經紀公司或藝人本人
+  contract_id: SVS-2026-LUOYING-001  # 內部參照編號，不是實際合約編號
+  website: https://portaly.cc/yueluoying  # 藝人的官方網頁；沒有時寫「無」
+  contact: leorlive.project@gmail.com（經紀人）  # 聯絡窗口（信箱或表單網址），會公開顯示；身分寫在括號裡，例如（經紀人）
+
+# 聲庫（鍵值為聲庫 ID，例如 ja-normal）
+# name 是聲庫（角色）的名稱，可能和藝人名稱不同，例如藝人「多帕」的聲庫叫「犬音多帕」。
+# 對外提到聲庫時一律用 name；提到權利、聯絡窗口時才用藝人名稱。
+voicebanks:
+  ja-normal:
+    name: 月洛櫻                    # 聲庫（角色）名稱；目前和藝人同名
+    display_name: 月洛櫻 日文聲庫  # 聲庫的完整名稱，用於 Release 標題和統計報告
+    language: ja                  # 語言代碼：ja = 日文，zh = 中文，en = 英文
+    framework: DiffSinger         # 歌聲合成框架
+    singer: 月洛櫻                # OpenUtau 裡顯示的歌手名稱，必須和聲庫包的 character.txt 一致
+    phonemizer: DIFFS JA          # OpenUtau 要選的音素器，例如 DIFFS JA（日文）
+    range: G3～D5                 # 建議音域，最低音～最高音，會顯示在安裝教學
+    vocoder: 內建，不需另外安裝   # 聲碼器是否已內建，會顯示在安裝教學
+    status_note: 開發中（v1 尚未完成試唱評估）  # 目前狀態，會公開顯示；正式發佈前改掉「開發中」
+    rights_holder: 月洛櫻             # 權利人：藝人本人或經紀單位名稱
+    license_period_region: 不限期（可依共通條款第 10 條終止） / 全世界   # 授權期間 / 地區
+    credit: "Vocal：月洛櫻 SVS 聲庫（月洛櫻 v1 / DiffSinger）"  # 來源標示格式，使用者發表作品時要照這樣寫
+    credit_note: 本作品為合成歌聲，非月洛櫻本人演唱   # 來源標示的補充；不需要時寫「無」
+    image_owner: 月洛櫻             # 官方圖片的著作權人（藝人、經紀單位或繪師）；委託繪師繪製時，先確認授權包含共通條款第 7 條的使用方式
+    hand_drawn_fanart: false      # 手繪臨摹：true = 允許，false = 不允許
+    revenue_share: 平台收益（廣告分潤、贊助）不需分潤；其他商業用途請個別洽談。         # 收益分潤，例如「無」或「商業發行收益的 10%」
+    # 本聲庫的額外限制；沒有時寫「無」。_en、_ja 是 Release 頁面用的翻譯，可以省略
+    extra_restrictions: 禁止將角色立繪作為素材用於 AI 訓練及二改創作。  # 個別規約第 5 條的中文內容
+    extra_restrictions_en: Using the character illustrations as material for AI training or for modified derivative works is prohibited.  # 英文翻譯，只用於 Release 頁面
+    extra_restrictions_ja: キャラクターの立ち絵を素材として、AI 学習や改変による創作に使用することは禁止です。  # 日文翻譯，只用於 Release 頁面
+    scope:                        # 使用範圍：先採用建議的預設值，請依合約確認；null = 未定
+      non_commercial: 允許，不需申請，需標示來源  # 非商業作品：個人投稿、同好分享
+      platform_revenue: 允許，需標示來源  # 影片或直播的平台收益：廣告分潤、贊助
+      commercial_release: 需事先書面同意  # 商業發行：串流上架、CD、下載販售
+      advertising: 需事先書面同意  # 廣告、代言、品牌合作
+      covers: 允許，詞曲權利由使用者自行取得  # 翻唱他人歌曲
+      live: 需事先書面同意        # 公開演出、活動現場播放
+      embedded: 需事先書面同意    # 遊戲、App 或其他產品內建合成的歌聲
+      corporate: 需事先書面同意   # 法人或團體的使用，包含法人經營的頻道
+      commission: 需事先書面同意  # 接受委託代為合成（代調教）
+      education: 允許（共通條款第 4 條第 4 項）  # 學校課堂教學
+      speech: 不允許              # 語音、對話、旁白等非歌唱用途
+      artist_name: 只能用於標示來源  # 使用藝人姓名宣傳作品
+      controversial: 不允許       # 政治、宗教和其他爭議性用途
+    release:                      # 發佈設定：出新版本時修改這一段
+      version: v1                 # 版本號，要和 CHANGELOG.md 的段落、版本資料夾同名
+      source: v1/release/luoying_v1.zip    # 交付原檔（相對於聲庫資料夾）
+      package_root: luoying_v1             # zip 內的最上層資料夾
+      asset: luoying_ja-normal_v1.zip      # 上傳到 GitHub Release 的檔名

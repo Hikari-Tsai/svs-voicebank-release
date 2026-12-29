@@ -22,8 +22,8 @@
 
 | 項目 | 內容 |
 |---|---|
-| 委託單位 / 合約編號 | <!--v:artist.commissioner-->〈未定〉<!--/v--> / <!--v:artist.contract_id-->SVS-2026-LUOYING-001<!--/v--> |
-| 授權期間 / 地區 | <!--v:bank.license_period_region-->〈未定〉<!--/v--> |
+| 委託單位 / 合約編號 | <!--v:artist.commissioner-->月洛櫻/蕾兒娛樂<!--/v--> / <!--v:artist.contract_id-->SVS-2026-LUOYING-001<!--/v--> |
+| 授權期間 / 地區 | <!--v:bank.license_period_region-->不限期（可依共通條款第 10 條終止） / 全世界<!--/v--> |
 
 ## 版本
 

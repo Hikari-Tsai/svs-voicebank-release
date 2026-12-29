@@ -25,7 +25,7 @@ svs-voicebank-release/
 ├── LICENSE                          # 授權聲明：各部分適用哪份授權（自訂授權，非開源）
 ├── TERMS_OF_USE.md                  # 聲庫使用規約（共通條款）
 ├── THIRD_PARTY_LICENSES.md          # 第三方元件（聲碼器、訓練工具）的授權與商用限制
-├── voicebanks.yaml                  # 所有未定參數與發佈設定（唯一的設定來源）
+├── voicebanks.yaml                  # 所有藝人共用的設定：規約參數、使用範圍的項目
 ├── release-state.yaml               # 發佈狀態（tag、下載網址、雜湊值；由腳本產生）
 ├── scripts/svsrel.py                # 檢查、同步文件、一鍵發佈
 ├── scripts/dataset_charts.py        # 由統計 CSV 產生分佈圖（音域、音素、五十音、中文音節）
@@ -34,8 +34,10 @@ svs-voicebank-release/
 │   ├── install-guide.md             # 聲庫安裝教學（OpenUtau）
 │   ├── maintainer-guide.md          # 維護指南（本文件）
 │   └── own-vocoder-plan.md          # 自製可商用聲碼器的計畫
+├── templates/voicebank/             # 新增藝人用的範本（不含任何藝人的資料）
 └── voicebanks/
     └── <artist-id>/                 # 藝人：小寫英數與連字號，例如 topa
+        ├── artist.yaml              # 這位藝人的專屬設定：藝人資料、各聲庫的授權與發佈設定
         ├── ARTIST.md                # 藝人資料、委託單位、合約編號
         └── <voicebank-id>/          # 聲庫：<語言>-<音色>，例如 ja-normal
             ├── VOICEBANK.md         # 框架、音域、版本一覽
@@ -64,7 +66,7 @@ svs-voicebank-release/
 
 兩者有衝突時，以個別規約為準；書面合約另有約定的，以合約為準。合約到期或終止時，該聲庫狀態改為「停用」，檔案依合約處理（保留歸檔或移除），並在 `CHANGELOG.md` 註記。
 
-README 的聲庫一覽由 `py scripts/svsrel.py sync` 依 [`voicebanks.yaml`](../voicebanks.yaml) 自動產生，請不要手動修改。
+README 的聲庫一覽由 `py scripts/svsrel.py sync` 依各藝人的 `artist.yaml` 自動產生，請不要手動修改。
 
 > [!IMPORTANT]
 > 聲庫包內建的聲碼器（PC-NSF-HiFiGAN）採 **CC BY-NC-SA 4.0**：
@@ -76,11 +78,17 @@ README 的聲庫一覽由 `py scripts/svsrel.py sync` 依 [`voicebanks.yaml`](..
 ## 新增聲庫流程
 
 1. 確認已取得藝人或經紀單位的**書面委託與授權**。
-2. 在 [`voicebanks.yaml`](../voicebanks.yaml) 新增藝人和聲庫：
-   - `artists` 底下加上藝人，`contract_id` 依 `SVS-<年>-<藝人>-<流水號>` 編號。
-   - `voicebanks` 底下加上聲庫，可以複製 `topa/ja-normal` 的設定再修改；`name` 填聲庫角色的名稱；還沒決定的值先填 `null`。
-3. 建立 `voicebanks/<artist-id>/<voicebank-id>/<version>/`，把交付的聲庫包放進 `release/`；實驗紀錄放進同一個聲庫的 `experiments/`。
-4. 複製 `voicebanks/topa/` 的 `ARTIST.md`、`VOICEBANK.md`、`TERMS.md`、`CHANGELOG.md` 作為範本，修改說明文字；`<!--v:…-->`、`<!--auto:…-->` 標記保留不動。
+2. **一律從範本建立**，不要複製其他藝人的檔案，避免把別人的授權內容帶過去：
+
+   ```powershell
+   py scripts/svsrel.py new <藝人>/<聲庫> --artist-name <藝人名稱> --bank-name <聲庫角色名稱>
+   ```
+
+   - 日文以外的聲庫加上 `--lang zh` 或 `--lang en`；`--bank-name` 省略時和藝人同名。
+   - 同一位藝人要增加聲庫時，用同一個藝人 ID 再執行一次，會加進原本的 `artist.yaml`，不影響既有設定。
+   - 範本在 [`templates/voicebank/`](../templates/voicebank/)，修改範本只影響之後新增的藝人。
+3. 填寫 `artist.yaml` 裡的 `null` 和各文件的〈請填寫〉。範本帶入的使用範圍和額外限制是建議值，請依這位藝人的合約確認。
+4. 把交付的聲庫包放進 `<version>/release/`，統計 CSV 放進 `experiments/<version>/data/`。
 5. 確認聲庫包內建的聲碼器，以及訓練時用到的模型權重授權，更新 [`THIRD_PARTY_LICENSES.md`](../THIRD_PARTY_LICENSES.md) 第 4 節的表格。
 6. 在 `CHANGELOG.md` 加上這個版本的段落（`## <版本>`），再依[發佈流程](#發佈流程)發佈。交付原檔的雜湊檔 `checksums.sha256` 會在發佈時自動產生；想先歸檔、暫不發佈時，自行產生：
 
@@ -93,7 +101,7 @@ README 的聲庫一覽由 `py scripts/svsrel.py sync` 依 [`voicebanks.yaml`](..
 
 聲庫包上傳到 **GitHub Releases**，不放進 git。第一次使用前，先安裝 PyYAML（`py -m pip install pyyaml`）和 [GitHub CLI](https://cli.github.com/)，並執行 `gh auth login`。
 
-**準備**：把交付的聲庫包放進 `<version>/release/`，填好 [`voicebanks.yaml`](../voicebanks.yaml)，並在 `CHANGELOG.md` 寫好這個版本的段落。
+**準備**：把交付的聲庫包放進 `<version>/release/`，填好該藝人的 `artist.yaml`，並在 `CHANGELOG.md` 寫好這個版本的段落。
 
 ```powershell
 py scripts/svsrel.py check topa/ja-normal      # 一次列出所有還沒準備好的項目，不修改檔案
@@ -120,7 +128,7 @@ py scripts/svsrel.py publish topa/ja-normal    # 一鍵發佈
 py scripts/svsrel.py release topa/ja-normal    # 只建立草稿；加上 --dry-run 則只打包、不上傳
 ```
 
-只修改了 `voicebanks.yaml`、還沒有要發佈時，執行 `py scripts/svsrel.py sync` 同步文件。
+只修改了設定檔、還沒有要發佈時，執行 `py scripts/svsrel.py sync` 同步文件。
 
 ## 統計資料與分佈圖
 

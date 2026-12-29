@@ -4,9 +4,10 @@
 |---|---|
 | 藝人 ID | `luoying` |
 | 顯示名稱 | 月洛櫻 / Luoying |
-| 委託單位 | <!--v:artist.commissioner-->〈未定〉<!--/v--> |
+| 委託單位 | <!--v:artist.commissioner-->月洛櫻/蕾兒娛樂<!--/v--> |
 | 合約編號 | <!--v:artist.contract_id-->SVS-2026-LUOYING-001<!--/v-->（內部參照編號） |
-| 授權與聯絡窗口 | 月洛櫻所屬的經紀團隊或所屬企業 |
+| 官方網頁 | <!--v:artist.website-->https://portaly.cc/yueluoying<!--/v--> |
+| 授權與聯絡窗口 | <!--v:artist.contact-->leorlive.project@gmail.com（經紀人）<!--/v--> |
 
 ## 聲庫
 

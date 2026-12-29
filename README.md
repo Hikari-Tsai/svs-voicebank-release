@@ -43,8 +43,8 @@
 <!--auto:catalog-->
 | 聲庫名稱 | 聲庫 ID | 藝人 | 委託單位 | 語言 | 合成框架 | 版本 | 規約 | 狀態 |
 |---|---|---|---|---|---|---|---|---|
+| [月洛櫻](voicebanks/luoying/ja-normal/VOICEBANK.md) | `luoying/ja-normal` | 月洛櫻（luoying） | 月洛櫻/蕾兒娛樂 | ja | DiffSinger | v1 | [個別規約](voicebanks/luoying/ja-normal/TERMS.md) | 開發中（v1 尚未完成試唱評估）；**尚未提供下載** |
 | [犬音多帕](voicebanks/topa/ja-normal/VOICEBANK.md) | `topa/ja-normal` | 多帕（topa） | 〈未定〉 | ja | DiffSinger | v2 | [個別規約](voicebanks/topa/ja-normal/TERMS.md) | 開發中（v2 尚未試唱評估）；**尚未提供下載** |
-| [月洛櫻](voicebanks/luoying/ja-normal/VOICEBANK.md) | `luoying/ja-normal` | 月洛櫻（luoying） | 〈未定〉 | ja | DiffSinger | v1 | [個別規約](voicebanks/luoying/ja-normal/TERMS.md) | 開發中（v1 尚未完成試唱評估）；**尚未提供下載** |
 <!--/auto:catalog-->
 
 點聲庫名稱可以看詳細介紹。
@@ -55,7 +55,7 @@
 2. 從聲庫一覽進入下載頁面。**按下下載，即表示你已閱讀並同意 [LICENSE](LICENSE)、聲庫使用規約和個別規約**；不同意請勿下載。
 3. 依照[安裝教學](docs/install-guide.md)安裝，就可以開始創作。
 
-**個人非商業使用免費，不需申請。** 商業用途，以及公司或團體的使用，請先洽藝人所屬的經紀團隊或所屬企業。
+**個人非商業使用免費，不需申請。** 影片或直播的平台收益（廣告分潤、贊助），個別規約允許時也不需申請。其他商業用途，以及公司或團體的使用，請先洽藝人所屬的經紀團隊或所屬企業。
 
 ## 使用規則
 
@@ -73,7 +73,7 @@
 - 製作政治、成人、仇恨、詐騙，或其他可能損害藝人名譽的內容。
 - 把聲庫、合成的歌聲或角色立繪用於 AI 訓練。
 
-**歡迎創作同人圖**：以聲庫角色為題材重新創作，非營利並免費公開的，不需申請。
+**歡迎創作同人圖**：以聲庫角色為題材重新創作，非營利並免費公開的，不需申請。部分聲庫另有限制，請看該聲庫的個別規約。
 
 本倉庫不是開源專案，保留所有權利，詳見 [LICENSE](LICENSE) 和[第三方元件授權](THIRD_PARTY_LICENSES.md)。
 
@@ -81,16 +81,29 @@
 
 商業授權、公司或團體使用、擅自散布或侵權通報，**一律請洽藝人所屬的經紀團隊或所屬企業**。
 
+<!--auto:contacts-->
+| 藝人 | 官方網頁 | 聯絡窗口 |
+|---|---|---|
+| 月洛櫻（luoying） | https://portaly.cc/yueluoying | leorlive.project@gmail.com（經紀人） |
+| 多帕（topa） | 〈未定〉 | 〈未定〉 |
+<!--/auto:contacts-->
+
 ## 維護指南
 
 給維護者看的發佈步驟。
+
+**新增藝人時，先從範本建立檔案**
+
+```powershell
+py scripts/svsrel.py new <藝人>/<聲庫> --artist-name <藝人名稱>
+```
 
 **1. 準備這些檔案**
 
 | 檔案 | 要做什麼 |
 |---|---|
 | `voicebanks/<藝人>/<聲庫>/<版本>/release/` | 放入聲庫 zip 檔 |
-| [`voicebanks.yaml`](voicebanks.yaml) | 填寫版本、檔名、狀態、權利人和使用範圍等設定 |
+| 該藝人的 `artist.yaml` | 填寫版本、檔名、狀態、權利人和使用範圍等設定 |
 | 該聲庫的 `CHANGELOG.md` | 新增 `## <版本>` 段落，寫下這版的差異 |
 | 該聲庫的 `VOICEBANK.md`、`TERMS.md` | 出新版本時，更新版本表和適用版本 |
 | 該聲庫的 `experiments/<版本>/data/` | 放入統計 CSV，發佈時會自動產生統計報告和分佈圖 |
