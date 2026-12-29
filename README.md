@@ -90,44 +90,196 @@
 
 ## 維護指南
 
-給維護者看的發佈步驟。
+給維護者看的部署流程。所有指令都在 PowerShell 執行，並且先進到倉庫資料夾。
 
-**新增藝人時，先從範本建立檔案**
+### 指令裡的變數
+
+`<` 和 `>` 包起來的文字是**變數**，執行前要換成實際的值，`<`、`>` 也要一起刪掉。
+
+| 變數 | 要填什麼 | 值的樣子 |
+|---|---|---|
+| `<藝人ID>` | 藝人的英文代號，也就是 `voicebanks/` 底下的資料夾名稱 | 小寫英文、數字和連字號 |
+| `<聲庫ID>` | 聲庫的代號，也就是藝人資料夾底下的資料夾名稱 | `語言-唱法`，例如 `ja-normal` 是日文、標準唱法 |
+| `<版本>` | 這次要發佈的版本號，要和 `artist.yaml` 的 `release.version` 相同 | `v1`、`v2` |
+| `<藝人名稱>` | 藝人對外顯示的名稱，只有建立新聲庫時會用到 | 中文、日文或英文都可以 |
+
+`<聲庫ID>` 裡的語言是聲庫唱的語言（`ja` 日文、`zh` 中文、`en` 英文），和規約是哪種語言無關。
+`<藝人ID>` 和 `<聲庫ID>` 會用在資料夾、下載檔名和 Release 網址，**公開後不要再改**。
+
+### 流程總覽
+
+| 步驟 | 做什麼 | 指令 | 對外的影響 |
+|---|---|---|---|
+| 1 | 準備檔案 | 新聲庫才需要 `new` | 無，只在自己的電腦 |
+| 2 | 填寫欄位 | `sync` | 無，只在自己的電腦 |
+| 3 | 檢查 | `check` | 無，不修改檔案 |
+| 4 | 推送文件和設定 | `git push` | 倉庫的文件會更新，聲庫還不能下載 |
+| 5 | 預覽草稿 | `release` | 上傳草稿，只有維護者看得到 |
+| 6 | 正式公開 | `publish` | **所有人都能下載，不能再覆寫** |
+
+依你的情況選擇要做的步驟：
+
+| 情況 | 要做的步驟 |
+|---|---|
+| 新藝人或新聲庫 | 步驟 1 到 6 全部做 |
+| 現有聲庫出新版本 | 步驟 1 到 6，步驟 1 不用執行 `new` |
+| 草稿有問題，要修改 | 修正後，從步驟 3 開始重做 |
+| 聲庫已公開，只改文件或設定 | 修改後執行 `sync`，再做步驟 3 和 4；下載的檔案不會改變 |
+
+### 第一次使用：安裝工具
+
+同一台電腦只要做一次。先安裝 [Git](https://git-scm.com/)、[Python](https://www.python.org/) 和 [GitHub CLI](https://cli.github.com/)，再執行：
 
 ```powershell
-py scripts/svsrel.py new <藝人>/<聲庫> --artist-name <藝人名稱>
+py -m pip install pyyaml
 ```
 
-**1. 準備這些檔案**
+```powershell
+gh auth login
+```
+
+### 步驟 1：準備檔案
+
+**新藝人或新聲庫**：先從範本建立檔案。日文以外的聲庫，在最後加上 `--lang zh` 或 `--lang en`。
+
+```powershell
+py scripts/svsrel.py new <藝人ID>/<聲庫ID> --artist-name <藝人名稱>
+```
+
+**現有聲庫出新版本**：不用執行 `new`，直接在聲庫資料夾裡建立新的版本資料夾 `<版本>/release/`。
+
+接著準備這些檔案，位置都在 `voicebanks/<藝人ID>/<聲庫ID>/` 底下：
 
 | 檔案 | 要做什麼 |
 |---|---|
-| `voicebanks/<藝人>/<聲庫>/<版本>/release/` | 放入聲庫 zip 檔 |
-| 該藝人的 `artist.yaml` | 填寫版本、檔名、狀態、權利人和使用範圍等設定 |
-| 該聲庫的 `CHANGELOG.md` | 新增 `## <版本>` 段落，寫下這版的差異 |
-| 該聲庫的 `VOICEBANK.md` | 出新版本時，更新版本表 |
-| 該聲庫的 `experiments/<版本>/data/` | 放入統計 CSV，發佈時會自動產生統計報告和分佈圖 |
-| [`TERMS_OF_USE.md`](TERMS_OF_USE.md) | 只有規約改變時才修改，並更新 `voicebanks.yaml` 裡的規約版本，以及[英文版](TERMS_OF_USE.en.md)和[日文版](TERMS_OF_USE.ja.md) |
+| `<版本>/release/` | 放入聲庫 zip 檔 |
+| `experiments/<版本>/data/` | 放入統計 CSV，用來產生統計報告和分佈圖 |
+| `experiments/<版本>/EXPERIMENT.md` | 寫下訓練紀錄和試唱結果 |
+| `CHANGELOG.md` | 新增 `## <版本>` 段落，寫下這版的差異 |
+| `VOICEBANK.md` | 更新版本表 |
 
-聲庫一覽、下載連結和發佈日期會自動更新，中英日三種語言的個別規約也會由 `artist.yaml` 自動產生，不用手動修改。
-
-**2. 檢查是否準備好**
+有統計 CSV 時，先產生分佈圖，草稿頁面才看得到圖：
 
 ```powershell
-py scripts/svsrel.py check topa/ja-normal
+py scripts/dataset_charts.py charts voicebanks/<藝人ID>/<聲庫ID>/experiments/<版本>
 ```
 
-會一次列出所有還沒完成的項目，不會修改檔案。
+聲庫一覽、下載連結、發佈日期和中英日三種語言的個別規約都會自動產生，**不要手動修改**。
 
-**3. 觸發 Release**
+### 步驟 2：填寫欄位
+
+打開該藝人的 `voicebanks/<藝人ID>/artist.yaml`。每個欄位後面都有說明，`null` 代表還沒填；確定沒有的寫「無」，不要留 `null`。
+
+| 分類 | 欄位 | 填寫重點 |
+|---|---|---|
+| 藝人 | `commissioner`、`website`、`contact` | 網頁和聯絡窗口會公開，請先取得同意 |
+| 聲庫 | `name`、`singer`、`phonemizer`、`range` | `singer` 要和聲庫包裡 `character.txt` 的名稱相同 |
+| 狀態 | `status_note` | 會公開顯示，發佈前改掉「開發中」 |
+| 權利 | `rights_holder`、`license_period_region` | 依委託合約填寫 |
+| 圖片 | `image_owner`、`image_icon`、`image_portrait` | 檔名要和聲庫包裡的相同 |
+| 規約 | `credit`、`credit_note`、`revenue_share`、`extra_restrictions` | 後三項要一起填 `_en`、`_ja` 譯文；寫「無」時不用 |
+| 使用範圍 | `scope` 底下的各項 | 範本帶入的是建議值，請依合約確認 |
+| 發佈 | `release` 底下的 `version`、`source`、`package_root`、`asset` | 出新版本時四項都要改，`credit` 裡的版本也要一起改 |
+
+共用的 [`voicebanks.yaml`](voicebanks.yaml) 平常不用改，只有這些情況例外：
+
+- 法務審閱完成後，把 `legal_reviewed` 改成 `true`。
+- 修改[聲庫使用規約](TERMS_OF_USE.md)後，更新規約版本，以及[英文版](TERMS_OF_USE.en.md)和[日文版](TERMS_OF_USE.ja.md)。
+
+填好後存檔，再同步到各文件：
 
 ```powershell
-py scripts/svsrel.py publish topa/ja-normal
+py scripts/svsrel.py sync
 ```
 
-確認摘要後輸入 `y`，就會自動打包、上傳、更新文件、推送並公開。想先看草稿，把 `publish` 換成 `release`。
+**成功會看到**：`已更新：` 和被更新的檔案清單。
 
-第一次使用前的安裝、新增聲庫和其他細節，見[完整維護指南](docs/maintainer-guide.md)。
+### 步驟 3：檢查
+
+```powershell
+py scripts/svsrel.py check <藝人ID>/<聲庫ID>
+```
+
+**成功會看到**：`<藝人ID>/<聲庫ID> <版本> 可以發佈`。後面會附上 `publish` 指令，但先不要執行，請接著做步驟 4 和 5。
+
+沒通過時，會一次列出所有要處理的項目：
+
+| 顯示的內容 | 意思 | 怎麼做 |
+|---|---|---|
+| `提醒` | 不會擋下發佈，但公開後看得到 | 確認是不是刻意的 |
+| `尚未填寫` | 欄位是 `null`、文件還有〈請填寫〉，或缺少譯文 | 依訊息指出的檔案和欄位補上 |
+| `找不到交付原檔` | zip 不在 `source` 寫的位置 | 確認檔名和資料夾 |
+| `CHANGELOG.md 沒有…的段落` | 缺少這個版本的更新紀錄 | 新增 `## <版本>` |
+| `有和發佈無關的未 commit 變更` | 程式、範本或其他聲庫的檔案還沒 commit | 先做步驟 4，再檢查一次 |
+| `本地落後遠端` | GitHub 上有較新的內容 | 執行 `git pull --ff-only` |
+
+程式只能檢查有沒有填，**無法判斷內容對不對**。權利人、分潤、使用範圍和圖片檔名，請自己再核對一次。
+
+### 步驟 4：推送文件和設定
+
+草稿頁面的規約連結和分佈圖都讀取 GitHub 上的檔案，所以要先推送，再建立草稿。
+
+```powershell
+git add -A
+```
+
+```powershell
+git status -s
+```
+
+確認清單裡沒有合約、個人資料等不該公開的檔案，再繼續：
+
+```powershell
+git commit -m "Prepare <藝人ID>/<聲庫ID> <版本>"
+```
+
+```powershell
+git push origin main
+```
+
+**成功會看到**：最後一行是 `main -> main`。聲庫 zip 不會被推送，下一步才會上傳。
+
+### 步驟 5：預覽草稿
+
+```powershell
+py scripts/svsrel.py release <藝人ID>/<聲庫ID>
+```
+
+這個指令會打包聲庫並上傳成草稿，檔案較大時需要等一段時間。
+
+**成功會看到**：`草稿已建立，只有你看得到`。
+
+打開 [Releases 頁面](https://github.com/Hikari-Tsai/svs-voicebank-release/releases)，點進標示 **Draft** 的項目，逐項確認：
+
+- [ ] 標題、版本和中英日說明正確。
+- [ ] 規約連結都能打開，三種語言的內容正確。
+- [ ] 分佈圖有顯示出來。
+- [ ] 來源標示、聯絡窗口和官方網頁正確。
+- [ ] 下載 zip，拖進 OpenUtau 後可以安裝，歌手名稱和圖片正確，而且能正常唱歌。
+
+- **發現問題**：修正後從步驟 3 重做，新的草稿會覆蓋舊的，不用先刪除。
+- **全部正確**：直接做步驟 6。這時本機有些文件會顯示「發佈準備中」，這是正常的，不用自己 commit。
+
+> 只想在自己的電腦測試打包、不上傳，可以在指令最後加上 `--dry-run`。
+
+### 步驟 6：正式公開
+
+> [!WARNING]
+> **公開後任何人都能下載，而且這個版本不能再覆寫。** 要修改聲庫內容，只能用新的版本號重新發佈。
+
+```powershell
+py scripts/svsrel.py publish <藝人ID>/<聲庫ID>
+```
+
+1. 程式會再檢查一次，並列出會一起 commit 和推送的內容。
+2. 看到 `確定執行？[y/N]` 時，輸入 `y` 開始；輸入其他內容就會取消，不會修改任何東西。
+3. 接著自動打包、重新上傳、更新並推送文件，最後公開 Release，畫面會顯示 `[1/4]` 到 `[4/4]`。
+
+**成功會看到**：`發佈完成：` 和下載頁網址。用沒有登入 GitHub 的瀏覽器打開網址，確認看得到頁面，也能下載。
+
+**中途失敗**：不要刪除檔案，修正問題後重新執行同一個指令即可。
+
+授權文件、統計圖和其他細節，見[完整維護指南](docs/maintainer-guide.md)。
 
 ---
 

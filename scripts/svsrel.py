@@ -890,18 +890,16 @@ def release_notes(cfg: dict, bank_id: str, bank: dict, version: str, asset: str,
         f"# {bank['display_name']} {version}",
         "",
         "> [!IMPORTANT]",
-        "> **按下下載，即表示你已閱讀並同意 LICENSE、聲庫使用規約和個別規約；不同意請勿下載。**",
+        # 規約連結直接放在各語言的句子裡，讀者只會看到自己語言的版本
+        f"> **按下下載，即表示你已閱讀並同意 [LICENSE]({license_})、[聲庫使用規約]({terms})和[個別規約]({specific['zh']})；"
+        "不同意請勿下載。**",
         ">",
-        "> **By downloading, you confirm that you have read and agree to the LICENSE, the Terms of Use and the "
-        "voicebank-specific terms. If you do not agree, do not download.**",
+        f"> **By downloading, you confirm that you have read and agree to the [LICENSE]({license_}), the "
+        f"[Terms of Use]({blob_url(cfg, TERMS_TRANSLATIONS['en'])}) and the [voicebank-specific terms]({specific['en']}). "
+        "If you do not agree, do not download.**",
         ">",
-        "> **ダウンロードした時点で、LICENSE、利用規約、個別規約を読み、同意したものとみなします。"
-        "同意しない場合はダウンロードしないでください。**",
-        ">",
-        f"> [LICENSE]({license_})｜[聲庫使用規約]({terms})｜"
-        f"[Terms of Use (English)]({blob_url(cfg, TERMS_TRANSLATIONS['en'])})｜"
-        f"[利用規約（日本語）]({blob_url(cfg, TERMS_TRANSLATIONS['ja'])})｜"
-        f"[個別規約]({specific['zh']})｜[Voicebank terms (English)]({specific['en']})｜[個別規約（日本語）]({specific['ja']})",
+        f"> **ダウンロードした時点で、[LICENSE]({license_})、[利用規約]({blob_url(cfg, TERMS_TRANSLATIONS['ja'])})、"
+        f"[個別規約]({specific['ja']})を読み、同意したものとみなします。同意しない場合はダウンロードしないでください。**",
         "",
         "## 中文",
         "",
@@ -976,12 +974,10 @@ def release_notes(cfg: dict, bank_id: str, bank: dict, version: str, asset: str,
         f"| `{asset}` | 聲庫 / Voicebank / 歌声ライブラリ |",
         "| `INSTALL.md` | 安裝教學 / Installation guide / インストール方法 |",
         *(["| `STATS.md` | 統計報告 / Statistics report / 統計レポート |"] if stats else []),
-        "| `TERMS_OF_USE.md` | 聲庫使用規約（中文）/ Terms of Use (Chinese) / 利用規約（中国語） |",
-        "| `TERMS_OF_USE.en.md` | 聲庫使用規約（英文）/ Terms of Use (English) / 利用規約（英語） |",
-        "| `TERMS_OF_USE.ja.md` | 聲庫使用規約（日文）/ Terms of Use (Japanese) / 利用規約（日本語） |",
-        f"| `{terms_asset}` | 個別規約（中文）/ Voicebank-specific terms (Chinese) / 個別規約（中国語） |",
-        f"| `{terms_asset[:-3]}.en.md` | 個別規約（英文）/ Voicebank-specific terms (English) / 個別規約（英語） |",
-        f"| `{terms_asset[:-3]}.ja.md` | 個別規約（日文）/ Voicebank-specific terms (Japanese) / 個別規約（日本語） |",
+        "| `TERMS_OF_USE.md`<br>`TERMS_OF_USE.en.md`<br>`TERMS_OF_USE.ja.md` | 聲庫使用規約 / Terms of Use / 利用規約<br>"
+        "（中文 / English / 日本語） |",
+        f"| `{terms_asset}`<br>`{terms_asset[:-3]}.en.md`<br>`{terms_asset[:-3]}.ja.md` | "
+        "個別規約 / Voicebank-specific terms / 個別規約<br>（中文 / English / 日本語） |",
         "| `SHA256SUMS` | 雜湊值 / Checksums / ハッシュ値 |",
         "",
         *links,

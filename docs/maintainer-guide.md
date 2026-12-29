@@ -64,7 +64,7 @@ svs-voicebank-release/
 
 - **[共通條款](../TERMS_OF_USE.md)**：所有聲庫都適用。有[英文](../TERMS_OF_USE.en.md)和[日文](../TERMS_OF_USE.ja.md)參考譯文，以中文版為準。
   修改共通條款時，要一起更新兩份譯文，再把譯文開頭的 `<!--translated-from:版本-->` 改成新的規約版本；版本不一致時，發佈前檢查會擋下。
-- **個別規約 `voicebanks/<藝人>/<聲庫>/TERMS.md`**：各聲庫允許的用途、來源標示格式和分潤。
+- **個別規約 `voicebanks/<藝人ID>/<聲庫ID>/TERMS.md`**：各聲庫允許的用途、來源標示格式和分潤。
   中文、英文（`TERMS.en.md`）和日文（`TERMS.ja.md`）三個版本都由 `sync`、`new` 和發佈指令自動產生，**請不要直接修改**：
   - 個別聲庫的內容改 `artist.yaml`。自由填寫的欄位要一起填 `_en`、`_ja` 翻譯，例如 `revenue_share_en`。
   - 使用範圍的固定用語，翻譯在 `voicebanks.yaml` 的 `translations`。
@@ -88,7 +88,7 @@ README 的聲庫一覽由 `py scripts/svsrel.py sync` 依各藝人的 `artist.ya
 2. **一律從範本建立**，不要複製其他藝人的檔案，避免把別人的授權內容帶過去：
 
    ```powershell
-   py scripts/svsrel.py new <藝人>/<聲庫> --artist-name <藝人名稱> --bank-name <聲庫角色名稱>
+   py scripts/svsrel.py new <藝人ID>/<聲庫ID> --artist-name <藝人名稱> --bank-name <聲庫角色名稱>
    ```
 
    - 日文以外的聲庫加上 `--lang zh` 或 `--lang en`；`--bank-name` 省略時和藝人同名。
@@ -106,19 +106,21 @@ README 的聲庫一覽由 `py scripts/svsrel.py sync` 依各藝人的 `artist.ya
 
 ## 發佈流程
 
+欄位怎麼填、檢查訊息的意思，以及草稿要確認哪些項目，見 [README 的維護指南](../README.md#維護指南)；這裡說明指令背後做的事。
+
 聲庫包上傳到 **GitHub Releases**，不放進 git。第一次使用前，先安裝 PyYAML（`py -m pip install pyyaml`）和 [GitHub CLI](https://cli.github.com/)，並執行 `gh auth login`。
 
 **準備**：把交付的聲庫包放進 `<version>/release/`，填好該藝人的 `artist.yaml`，並在 `CHANGELOG.md` 寫好這個版本的段落。
 
 ```powershell
-py scripts/svsrel.py check topa/ja-normal      # 一次列出所有還沒準備好的項目，不修改檔案
-py scripts/svsrel.py publish topa/ja-normal    # 一鍵發佈
+py scripts/svsrel.py check <藝人ID>/<聲庫ID>      # 一次列出所有還沒準備好的項目，不修改檔案
+py scripts/svsrel.py publish <藝人ID>/<聲庫ID>    # 一鍵發佈
 ```
 
 `publish` 會先做和 `check` 相同的檢查，有任何一項不通過就停止，不修改任何東西。通過後顯示摘要，輸入 `y` 才開始，接著自動完成：
 
-1. **打包**：產生發行包 `dist/<聲庫>_<版本>.zip`。交付原檔的內容不變，另外加入 `LICENSE.txt`、`TERMS_OF_USE.md`、`TERMS.md`（已填入參數，連結改成 GitHub 網址）、`INSTALL.md`（安裝教學）、`STATS.md`（統計報告）和 `readme.txt`。
-2. **上傳草稿**：建立 GitHub Release 草稿（tag 格式 `<藝人>-<聲庫>-<版本>`，例如 `topa-ja-normal-v2`），上傳發行包、兩份規約、安裝教學、統計報告和 `SHA256SUMS`。
+1. **打包**：產生發行包 `dist/<聲庫>_<版本>.zip`。交付原檔的內容不變，另外加入 `LICENSE.txt`、中英日三種語言的 `TERMS_OF_USE` 和 `TERMS`（已填入參數，連結改成 GitHub 網址）、`INSTALL.md`（安裝教學）、`STATS.md`（統計報告）和 `readme.txt`。
+2. **上傳草稿**：建立 GitHub Release 草稿（tag 格式 `<藝人ID>-<聲庫ID>-<版本>`，例如 `artist-ja-normal-v1`），上傳發行包、中英日三種語言的共通條款和個別規約、安裝教學、統計報告和 `SHA256SUMS`。
 3. **更新文件並推送**：把所有文件換成「可下載」和下載連結，commit 並推送。尚未 commit 的設定、文件和這個聲庫資料夾的變更會一併 commit。
 4. **公開 Release**：tag 指向剛推送的 commit。
 
@@ -127,12 +129,12 @@ py scripts/svsrel.py publish topa/ja-normal    # 一鍵發佈
 - Release 頁面的說明會自動產生中文、英文和日文版本，並直接顯示分佈圖。
 - 中途失敗時，修正問題後重新執行同一個指令即可。
 - 已公開的版本不會被覆寫；要修改內容，請改用新的版本號。
-- 只有一個聲庫時，可以省略 `topa/ja-normal`。
+- 只有一個聲庫時，可以省略 `<藝人ID>/<聲庫ID>`。
 
 想在公開前先看過草稿時，改用 `release`，確認後再執行 `publish`：
 
 ```powershell
-py scripts/svsrel.py release topa/ja-normal    # 只建立草稿；加上 --dry-run 則只打包、不上傳
+py scripts/svsrel.py release <藝人ID>/<聲庫ID>    # 只建立草稿；加上 --dry-run 則只打包、不上傳
 ```
 
 只修改了設定檔、還沒有要發佈時，執行 `py scripts/svsrel.py sync` 同步文件。
@@ -142,8 +144,8 @@ py scripts/svsrel.py release topa/ja-normal    # 只建立草稿；加上 --dry-
 CSV 放在 `experiments/<版本>/data/`，圖片（SVG）產生在 `experiments/<版本>/`。[`scripts/dataset_charts.py`](../scripts/dataset_charts.py) 不需要安裝套件，也可以單獨執行：
 
 ```powershell
-py scripts/dataset_charts.py stats <transcriptions.csv> --lang ja --out voicebanks/<藝人>/<聲庫>/experiments/<版本>/data
-py scripts/dataset_charts.py charts voicebanks/<藝人>/<聲庫>/experiments/<版本>
+py scripts/dataset_charts.py stats <transcriptions.csv> --lang ja --out voicebanks/<藝人ID>/<聲庫ID>/experiments/<版本>/data
+py scripts/dataset_charts.py charts voicebanks/<藝人ID>/<聲庫ID>/experiments/<版本>
 ```
 
 第一行由訓練用的 `transcriptions.csv` 產生所有統計 CSV（中文聲庫用 `--lang zh`，音素採 opencpop-extension 字典）；第二行由 CSV 產生圖片。
