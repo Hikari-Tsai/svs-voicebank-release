@@ -75,7 +75,7 @@ voicebanks:
     credit: "Vocal：犬音多帕 SVS 聲庫（Topa_ja_v2 / DiffSinger）"
     credit_note: null             # 來源標示的補充，例如「本作品非多帕本人演唱」；不需要時寫「無」
     image_owner: null             # 官方圖片的著作權人（藝人、經紀單位或繪師）
-    hand_drawn_fanart: null       # 手繪臨摹：true = 允許，false = 不允許
+    hand_drawn_fanart: false      # 手繪臨摹：true = 允許，false = 不允許
     revenue_share: null           # 收益分潤，例如「無」或「商業發行收益的 10%」
     extra_restrictions: null      # 本聲庫的額外限制；沒有時寫「無」
     scope:                        # 使用範圍：null = 未定
