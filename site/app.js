@@ -16,7 +16,7 @@ zh: {uses:{non_commercial:['非商業作品','個人投稿、同好分享'], pla
   license:'LICENSE', common:'聲庫使用規約', guide:'安裝教學', third:'第三方元件授權（中文）', releases:'所有版本'},
 en: {uses:{non_commercial:['Non-commercial works','personal posts, sharing with fellow fans'], platform_revenue:['Platform revenue','ad revenue, viewer support'], commercial_release:['Commercial release','streaming, CDs, paid downloads']}, usesH:'What you can do', may:{yes:'Allowed', ask:'Permission required', no:'Not allowed', null:'Undecided'},
   step:(n,m)=>`Step ${n} of ${m}`, loA:'Lowest note', hiA:'Highest note', semis:n=>`${n} semitone${n === 1 ? '' : 's'}`, fitOk:'Fits in the original key', fitShift:n=>`Fits if moved ${n > 0 ? 'up' : 'down'} ${Math.abs(n)} semitone${Math.abs(n) === 1 ? '' : 's'}`, fitWide:n=>`${n} semitone${n === 1 ? '' : 's'} wider than the recommended range; consider adjusting the melody`, apply:'Transpose', fitSoon:'In production', copy:'Copy the credit', copied:'Copied', creditFor:'Choose a voicebank', usesA:'Choose a use', ans:{ok:'Yes', ask:'Ask for consent first', no:'No', bank:'Check the specific terms'}, basis:'Based on: ', readTerms:'Read the Common Terms', toContact:'See the contacts', toBanks:'Choose a voicebank to see its terms',
-  lyricL:'Type a lyric', rollReset:'Reset', rollTip:'Drag notes to change the melody, click an empty cell to add one, double-click to remove.', stepL:'Drag to see it take shape',
+  stepL:'Drag to see it take shape',
   fitH:'Who can sing your song?', fitP:'Drag the two dots to set the lowest and highest notes of your song, and see whether each voicebank can reach them or needs a different key.', fitSong:'Your song', fitNote:'Estimated from each voicebank\'s recommended range. Notes slightly outside it can usually be sung, but the tone may be less stable.',
   creditL:'Example credit to paste into your description', useH:'Can I use it for this?', useP:'Choose a situation to see what the terms say.',
   pause:'Pause animations', resume:'Play animations', title:'Virtual Singer Voicebank Project | SVS Voicebank Release', menu:'Site menu', livePlay:'Play the songwriting stream clip', star:'Star', stars:n=>`Star on GitHub, current stars: ${n}`, pick:'Choose software to compare with OpenUtau', item:'Item', cmpNote:d=>`As of ${d}. See each official website for current prices and features. Product names and logos belong to their respective owners.`, singer:'Singer name', phonemizer:'Phonemizer', lang:'Sings in', range:'Recommended range', version:'Version',
@@ -26,7 +26,7 @@ en: {uses:{non_commercial:['Non-commercial works','personal posts, sharing with 
   skip:'Skip to main content', navWhat:'What it is', navBanks:'Voicebanks', navHow:'How to use', navRules:'Rules', navContact:'Contact',
   h1:'Virtual Singer Voicebank Project', lead1:'Some want to leave an everlasting singing voice in the online world. Some want to create together with everyone. Some have damaged vocal cords and hope to ease the strain of their work. Some want to keep their bond with everyone after they graduate. And some want to promote farm produce.',
   lead2:'Whatever the reason, this voicebank project permanently preserves a part of each voice, and looks forward to writing new songs with more creators.',
-  lead3:'Free for non-commercial use, and creators are warmly invited to use them. You may publish your work and earn ad revenue and viewer support. Commercial use follows each voicebank\'s specific terms.',
+  lead3:'Free for non-commercial use, and creators are warmly invited to use them.',
   ctaBanks:'See the voicebanks', getOu:'Download OpenUtau', licenseCta:'License notice', commonCta:'Common Terms',
   offH:'Every voice comes from a real person', off1:'A virtual artist gives a person a second form of existence. A voicebank gives that form a singing voice that can be composed. It carries the tone and breath of a real person and becomes the virtual persona\'s extension into music. Even when the artist is away from the studio, the voice can still step into the next melody.',
   off2:'For the composer, singing is no longer only the result of a single recording. It is abstracted into pitch, expression and time, to be weighed, rewritten and rearranged like words on a page. A real person leaves the essence of the voice, the creator gives it a new context, and the work is born between the two.',
@@ -56,7 +56,7 @@ en: {uses:{non_commercial:['Non-commercial works','personal posts, sharing with 
   foot1:'All voicebanks are formally commissioned by the artists or their management and are not fan works. Please respect intellectual property rights and follow the terms of use.', foot2:'This page is a summary. If it differs from the terms, the Traditional Chinese version of the terms prevails.', foot3:'This is a free project. Voicebanks can be downloaded free of charge, but their use is subject to the terms, and the original commissioning teams reserve all rights.'},
 ja: {uses:{non_commercial:['非商用作品','個人投稿、同好間での共有'], platform_revenue:['プラットフォーム収益','広告収入、投げ銭など'], commercial_release:['商業リリース','ストリーミング配信、CD、ダウンロード販売']}, usesH:'できること', may:{yes:'可', ask:'事前の許諾が必要', no:'不可', null:'未定'},
   step:(n,m)=>`${n} / ${m} ステップ`, loA:'最低音', hiA:'最高音', semis:n=>`${n} 半音`, fitOk:'原曲キーで歌えます', fitShift:n=>`${Math.abs(n)} 半音${n > 0 ? '上げる' : '下げる'}と歌えます`, fitWide:n=>`推奨音域より ${n} 半音広いため、メロディーの調整をおすすめします`, apply:'移調する', fitSoon:'制作中', copy:'クレジットをコピー', copied:'コピーしました', creditFor:'ライブラリを選ぶ', usesA:'使い方を選ぶ', ans:{ok:'できます', ask:'事前に同意が必要です', no:'できません', bank:'個別規約を確認'}, basis:'根拠：', readTerms:'共通規約を読む', toContact:'連絡窓口を見る', toBanks:'ライブラリを選んで個別規約を見る',
-  lyricL:'歌詞を入力', rollReset:'元に戻す', rollTip:'音符をドラッグして旋律を変え、空きマスを押して追加、ダブルクリックで削除できます。', stepL:'動かして生成の過程を見る',
+  stepL:'動かして生成の過程を見る',
   fitH:'あなたの曲は誰が歌える？', fitP:'2つの丸を動かして曲の最低音と最高音を決めると、各ライブラリで歌えるか、移調が必要かがわかります。', fitSong:'あなたの曲', fitNote:'各ライブラリの推奨音域をもとにした目安です。少し外れた音も歌えることが多いですが、声が不安定になる場合があります。',
   creditL:'クレジットの例。作品の説明欄に貼り付けられます', useH:'この使い方はできる？', useP:'使い方を選ぶと、規約での扱いを確認できます。',
   pause:'アニメーションを停止', resume:'アニメーションを再生', title:'バーチャルシンガー歌声ライブラリ計画｜SVS Voicebank Release', menu:'サイトメニュー', livePlay:'作曲配信のクリップを再生', star:'スター', stars:n=>`GitHub でスターを付ける、現在のスター数 ${n}`, pick:'OpenUtau と比較するソフトを選ぶ', item:'項目', cmpNote:d=>`${d}時点の情報です。最新の価格と機能は各公式サイトをご確認ください。製品名とロゴは各権利者に帰属します。`, singer:'シンガー名', phonemizer:'音素器', lang:'歌唱言語', range:'推奨音域', version:'バージョン',
@@ -66,7 +66,7 @@ ja: {uses:{non_commercial:['非商用作品','個人投稿、同好間での共�
   skip:'本文へ移動', navWhat:'ライブラリとは', navBanks:'ライブラリ一覧', navHow:'使い方', navRules:'利用ルール', navContact:'連絡窓口',
   h1:'バーチャルシンガー歌声ライブラリ計画', lead1:'ネットの世界に永遠の歌声を残したい人。みんなと一緒に創作したい人。声帯を痛め、仕事の負担を少しでも軽くしたい人。卒業したあとも、みんなとのつながりを残したい人。そして、農産物を売り込みたい人もいます。',
   lead2:'理由が何であっても、この歌声ライブラリ計画は声の一部を永久に保存し、より多くのクリエイターと新しい楽曲を紡いでいけることを楽しみにしています。',
-  lead3:'非商用利用は無料です。クリエイターの皆さん、ぜひたくさん使ってください（作品の公開、広告収入や視聴者からの支援の受け取りも可能です。商用利用は各ライブラリの個別規約に従います）。',
+  lead3:'非商用利用は無料です。クリエイターの皆さん、ぜひたくさん使ってください。',
   ctaBanks:'ライブラリを見る', getOu:'OpenUtau をダウンロード', licenseCta:'ライセンス告知', commonCta:'共通規約',
   offH:'すべての声は、実在の人から生まれる', off1:'バーチャルアーティストは、一人の人間に第二の存在のかたちを与えます。歌声ライブラリは、そのかたちに、作曲できる歌声を与えます。実在の人の音色と息づかいを受け継ぎ、バーチャルな姿を音楽の中へと広げていく。アーティストがスタジオにいないときも、声は次の旋律へ歩み出せます。',
   off2:'作曲者にとって、歌声はもはや一度の録音の結果だけではありません。音の高さ、表情、時間へと抽象化され、言葉のように練り、書き換え、組み直すことができます。人が声の本質を残し、作り手が新しい文脈を与える。作品は、その二つの間に生まれます。',
@@ -102,11 +102,10 @@ const docs = () => ({license: FILE + (lang === 'zh' ? 'LICENSE' : `LICENSE${ext[
 
 const NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'], noteName = m => NAMES[m % 12] + (Math.floor(m / 12) - 1);
 
-/* ---- 首頁的鋼琴捲簾：可以輸入歌詞、拖曳音符；只有畫面，沒有聲音 ---- */
-const ROWS = 8, COLS = 16, LYRIC = 'うたをきかせて', START = [[0,6,2],[2,4,2],[4,2,3],[7,3,1],[8,1,3],[11,3,2],[13,4,2]], CONTOUR = [5,4,2,3,1,3,4,2,1,2,4,3,5,4,2,3];
-const svg = $('#roll'), lyric = $('#lyric'), copyOf = a => a.map(n => [...n]);
-const split = s => s.match(/[a-z0-9'’]+|[^\s、。，．！？,.!?][ぁぃぅぇぉゃゅょァィゥェォャュョー]*/gi) || [];
-let notes = copyOf(START), words = split(LYRIC), head = 0, last = 0, lit = null, drag = null, tapped = null;
+/* ---- 首頁的鋼琴捲簾：可以拖曳音符；只有畫面，沒有聲音 ---- */
+const ROWS = 8, COLS = 16, LYRIC = 'うたをきかせて', START = [[0,6,2],[2,4,2],[4,2,3],[7,3,1],[8,1,3],[11,3,2],[13,4,2]];
+const svg = $('#roll');
+let notes = START, words = [...LYRIC], head = 0, last = 0, lit = null, drag = null, tapped = null;
 let still = store.get('still') ? store.get('still') === '1' : matchMedia('(prefers-reduced-motion:reduce)').matches;
 function drawRoll() {
   const w = svg.clientWidth || 900, h = svg.clientHeight || 280, cw = w / COLS, rh = h / ROWS;
@@ -165,13 +164,6 @@ svg.addEventListener('pointerup', e => {
   changed();
 });
 svg.addEventListener('pointercancel', () => { drag = null; drawRoll(); });
-lyric.addEventListener('input', () => {
-  words = split(lyric.value).slice(0, COLS);
-  if (words.length) { const n = Math.floor(COLS / words.length), extra = COLS % words.length; let c = 0; notes = words.map((_, i) => { const len = Math.min(3, n + (i < extra ? 1 : 0)), note = [c, CONTOUR[i], len]; c += len; return note; }); }
-  else { words = split(LYRIC); notes = copyOf(START); }
-  changed();
-});
-$('#rollReset').onclick = () => { lyric.value = ''; words = split(LYRIC); notes = copyOf(START); changed(); };
 
 /* ---- 從雜訊到歌聲：把捲簾上的旋律畫成頻譜，再依步數混入雜訊 ---- */
 const diff = $('#diff'), step = $('#step'), DW = diff.width, DH = diff.height, noise = Float32Array.from({length: DW * DH}, () => Math.random());
@@ -337,7 +329,6 @@ function setLang(l) {
   $('#license').href = d.license; $('#common').href = d.common; $('#termsLinks').innerHTML = row('common', 'license'); $('#installLinks').innerHTML = row('guide'); $('#footLinks').innerHTML = row('license', 'common', 'guide', 'third', 'releases');
   $('#motion').textContent = still ? t.resume : t.pause;
   $('#play')?.setAttribute('aria-label', t.livePlay); const live = $('#screen iframe'); if (live) live.title = t.livePlay;
-  lyric.placeholder = LYRIC;
   drawBanks(); drawCompare(); drawStars(); drawDiff(); drawFit(); drawCredit(); drawUses();
 }
 for (const b of $$('[data-lang]')) b.onclick = () => { store.set('lang', b.dataset.lang); setLang(b.dataset.lang); };

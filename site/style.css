@@ -59,10 +59,6 @@ button{font:inherit;cursor:pointer}
 #roll{width:100%;height:clamp(190px,30vh,330px);background:var(--panel);cursor:cell;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 #roll .nt{cursor:grab;touch-action:none}#roll .nt:hover{stroke:#fff;stroke-width:2}#roll .held{cursor:grabbing;stroke:#fff;stroke-width:3}
 #roll .words{pointer-events:none;fill:var(--ink);font-weight:700;stroke-width:6;stroke-linejoin:round;paint-order:stroke}
-.tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px max(5vw,18px)}
-.tools label{font-weight:700}.tools p{font-size:15px;color:#ddd6f5}
-.tools input{width:min(100%,300px);min-height:44px;padding:6px 14px;border:2px solid var(--line);border-radius:10px;background:var(--panel);color:#fff;font:inherit}
-.tools input::placeholder{color:#c3b9ea;opacity:1}
 .hero-icon{position:absolute;right:max(7vw,24px);top:clamp(28px,6vh,60px);width:max(200px,min(33vw,400px,58svh - 90px));z-index:3;border-radius:22%;outline:3px solid var(--line)}
 .hero-icon .n{animation:lit 3.2s linear infinite}
 .hero-icon .n+.n{animation-delay:.8s}.hero-icon .n+.n+.n{animation-delay:1.6s}.hero-icon .n+.n+.n+.n{animation-delay:2.4s}
@@ -251,7 +247,6 @@ footer>*{width:100%}
   .hero{grid-template-rows:auto auto auto;min-height:0}
   .hero-icon{position:static;justify-self:center;width:min(62vw,250px);margin:28px 0 34px}
   #roll{height:210px}
-  .tools input{flex:1;width:auto}.tools label{width:100%}.tools p{width:100%}
   .lane{grid-template-columns:1fr auto}.lane .track{grid-column:1/-1;grid-row:2}.lane p{grid-column:1/-1}.keys>span{display:none}.keys small{left:1px;font-size:11px}.keys i:nth-last-child(1) small{display:none}
   .chips button{padding:6px 13px;font-size:15px}
 }
