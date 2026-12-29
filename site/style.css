@@ -30,6 +30,7 @@ button{font:inherit;cursor:pointer}
 .btn.small{min-height:44px;padding:6px 20px}
 .ghost{min-height:44px;padding:6px 16px;background:var(--line);color:#fff}
 .ghost:hover{background:#5a4d9b}
+.get{gap:9px;min-height:48px;padding:8px 20px}.get svg{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .star{gap:7px;padding:4px 12px;font-size:14px;white-space:nowrap}.star svg{fill:var(--star);transition:transform .3s}.star:hover svg{transform:rotate(72deg) scale(1.15)}
 .stars{padding-left:9px;border-left:2px solid #ffffff40;font-variant-numeric:tabular-nums}
 
@@ -47,7 +48,8 @@ button{font:inherit;cursor:pointer}
 .hero-text{padding:clamp(24px,6vh,64px) max(5vw,18px) 24px;width:min(64%,860px);position:relative;z-index:2}
 .hero h1{font-size:clamp(36px,5.6vw,72px);line-height:1.1}
 .hero-text p{margin-top:18px;font-size:clamp(17px,1.5vw,20px);max-width:32em}
-.hero-text .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:26px}
+.hero-text .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:26px;max-width:none}
+.pair{display:flex;flex-wrap:wrap;gap:0 26px}
 .plain{font-weight:700;padding:10px 0}
 #roll{align-self:end;width:100%;height:clamp(190px,30vh,330px);background:var(--panel)}
 .hero-icon{position:absolute;right:max(7vw,24px);top:clamp(28px,6vh,60px);width:max(200px,min(33vw,400px,58svh - 90px));z-index:3;border-radius:22%;outline:3px solid var(--line)}
@@ -135,6 +137,14 @@ button{font:inherit;cursor:pointer}
 .terms{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px;margin-top:44px}
 .terms dt{font-weight:900;font-size:20px}.terms dd{margin:6px 0 0}
 
+.train{background:var(--sky)}
+.train :focus-visible{outline-color:var(--berry)}.train .commission :focus-visible{outline-color:var(--star)}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:36px 56px;margin-top:40px}
+.train h3{font-size:clamp(24px,2.6vw,32px)}.train p{margin-top:12px}
+.commission{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px;margin-top:52px;padding:clamp(24px,3.6vw,48px);border-radius:28px;background:var(--night);color:#fff}
+.commission>div:last-child>p:first-child{margin-top:0}.train .limit{color:var(--star);font-weight:700}
+.train .commission .go{margin-top:24px}.commission .go .btn{background:var(--star);color:var(--ink)}
+
 .about{background:var(--pink)}
 
 .rules{background:var(--night);color:#fff}
@@ -156,7 +166,7 @@ footer>*{width:100%}
 
 @media(max-width:1279px){.top{flex-wrap:wrap}.top nav{order:3;width:100%;overflow-x:auto;scrollbar-width:none}html{scroll-padding-top:120px}}
 @media(max-width:860px){
-  .story,.cols,.rule-grid,.live,.terms{grid-template-columns:1fr}
+  .story,.cols,.rule-grid,.live,.terms,.ways,.commission{grid-template-columns:1fr}
   .live{margin-top:52px}
   .pick{display:flex}.cmp .away{display:none}.cmp{font-size:14px}.cmp thead th:first-child{width:27%}.cmp :is(th,td){padding-inline:9px}
   .story{max-width:560px}

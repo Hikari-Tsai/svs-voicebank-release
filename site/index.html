@@ -43,8 +43,8 @@
     <p data-t="lead">個人非商業使用免費，不需申請</p>
     <p class="cta">
       <a class="btn" href="#banks" data-t="ctaBanks">看看有哪些聲庫</a>
-      <a class="plain" id="license" href="#" data-t="licenseCta">授權聲明</a>
-      <a class="plain" id="common" href="#" data-t="commonCta">共用規約</a>
+      <a class="ghost get" href="https://www.openutau.com/#download"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 4v11m-5-5l5 5 5-5M5 20h14"/></svg><span data-t="getOu">下載 OpenUtau</span></a>
+      <span class="pair"><a class="plain" id="license" href="#" data-t="licenseCta">授權聲明</a><a class="plain" id="common" href="#" data-t="commonCta">共用規約</a></span>
     </p>
   </div>
   <svg class="hero-icon" viewBox="0 0 256 256" aria-hidden="true">
@@ -115,6 +115,26 @@
     <div><dt data-t="g1h">取樣拼接 + DSP</dt><dd data-t="g1p">把預先錄好的音節片段接起來，再用訊號處理調整音高和長度。好處是穩定，缺點是聽起來比較機械。</dd></div>
     <div><dt data-t="g2h">神經網路</dt><dd data-t="g2p">模型直接從大量歌聲中學會怎麼唱，轉音和氣息比較自然。這裡的 DiffSinger 聲庫就是這一類，表現好壞有很大一部分取決於藝人提供的歌聲素材。</dd></div>
   </dl>
+</section>
+
+<section class="train" id="train">
+  <h2 data-t="trainH">要怎麼訓練歌聲？</h2>
+  <div class="ways">
+    <div><h3 data-t="t1h">自己研究 DiffSinger</h3>
+      <p data-t="t1p">到 DiffSinger 開源版的 Repo 自行研究，並使用自己的顯示卡進行訓練。想做成 OpenUtau 聲庫，可以參考社群 OpenVPI 維護的版本。</p>
+      <p class="links"><a href="https://github.com/MoonInTheRiver/DiffSinger" data-t="t1a">DiffSinger 原始版</a><a href="https://github.com/openvpi/DiffSinger" data-t="t1b">OpenVPI 版</a></p></div>
+    <div><h3 data-t="t2h">使用 Hikari 的自動化程式</h3>
+      <p data-t="t2p">DiffSinger AutoPipe 是 Hikari 二次包裝的端到端程式，從清洗錄音、訓練模型，到輸出聲庫與分析報告都能自動完成。同樣需要自己的 NVIDIA 顯示卡。</p>
+      <p class="links"><a href="https://github.com/Hikari-Tsai/diffsinger-autopipe" data-t="t2a">前往 diffsinger-autopipe</a></p></div>
+  </div>
+  <div class="commission">
+    <div><h3 data-t="t3h">委託 Hikari 訓練</h3>
+      <p data-t="t3p">目前仍有部分算力，約等同於 19 張 5090 顯示卡，可以接受訓練委託。不收費用，但名額有限。</p>
+      <p class="limit" data-t="t3n">限量受理，隨時可能關閉。</p></div>
+    <div><p data-t="t3c">送出表單前，請逐一核對所有相關條款，確認自己願意接受，並衡量有能力完成這次合作。</p>
+      <p data-t="t3r">基本條件包括年滿 18 歲、提供 2 小時以上的乾聲，以及同意將完成的聲庫免費公開。</p>
+      <p class="go"><a class="btn" href="https://hikari-tsai.github.io/open-voicebank-feedback/" data-t="t3a">查看條款與報名表</a><a class="plain" href="https://github.com/Hikari-Tsai/open-voicebank-feedback">GitHub</a></p></div>
+  </div>
 </section>
 
 <section class="rules" id="rules">
