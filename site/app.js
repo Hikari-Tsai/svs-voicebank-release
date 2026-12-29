@@ -8,11 +8,11 @@ const link = (url, text) => `<a href="${esc(url)}">${esc(text)}</a>`;
 
 /* ---- 文字：中文寫在 index.html，這裡放英文、日文，以及由程式組出的句子 ---- */
 const T = {
-zh: {pause:'暫停動畫', resume:'播放動畫', title:'虛擬歌手聲庫計畫｜SVS Voicebank Release', menu:'網站選單', livePlay:'播放作曲直播片段', pick:'選擇要和 OpenUtau 比較的軟體', item:'項目', cmpNote:d=>`資料整理於 ${d}，價格與功能以各家官方網站為準。各產品名稱與標誌屬於各自的權利人。`, singer:'歌手名稱', phonemizer:'音素器', lang:'演唱語言', range:'建議音域', version:'版本',
+zh: {pause:'暫停動畫', resume:'播放動畫', title:'虛擬歌手聲庫計畫｜SVS Voicebank Release', menu:'網站選單', livePlay:'播放作曲直播片段', stars:n=>`在 GitHub 給我星星，目前 ${n} 顆`, pick:'選擇要和 OpenUtau 比較的軟體', item:'項目', cmpNote:d=>`資料整理於 ${d}，價格與功能以各家官方網站為準。各產品名稱與標誌屬於各自的權利人。`, singer:'歌手名稱', phonemizer:'音素器', lang:'演唱語言', range:'建議音域', version:'版本',
   by:a=>`聲音提供：${a}`, go:'前往下載頁', soon:'製作中，尚未提供下載', agree:'下載前，請先在 Release 頁面閱讀並同意規約。', limit:'本聲庫另外規定：', terms:'個別規約', more:'詳細介紹',
   chart:'錄音資料的音高分佈', tip:(n,s)=>`${n}：${s} 秒`, tipNone:'點長條可以看錄音秒數', art:(b,o)=>`「${b}」立繪的著作權屬於${o}。© ${o}`, none:'尚未公布', site:'官方網頁', none2:'目前還沒有聲庫。',
   license:'LICENSE', common:'聲庫使用規約', guide:'安裝教學', third:'第三方元件授權（中文）', releases:'所有版本'},
-en: {pause:'Pause animations', resume:'Play animations', title:'Virtual Singer Voicebank Project | SVS Voicebank Release', menu:'Site menu', livePlay:'Play the songwriting stream clip', pick:'Choose software to compare with OpenUtau', item:'Item', cmpNote:d=>`As of ${d}. See each official website for current prices and features. Product names and logos belong to their respective owners.`, singer:'Singer name', phonemizer:'Phonemizer', lang:'Sings in', range:'Recommended range', version:'Version',
+en: {pause:'Pause animations', resume:'Play animations', title:'Virtual Singer Voicebank Project | SVS Voicebank Release', menu:'Site menu', livePlay:'Play the songwriting stream clip', star:'Star on GitHub', stars:n=>`Star on GitHub, current stars: ${n}`, pick:'Choose software to compare with OpenUtau', item:'Item', cmpNote:d=>`As of ${d}. See each official website for current prices and features. Product names and logos belong to their respective owners.`, singer:'Singer name', phonemizer:'Phonemizer', lang:'Sings in', range:'Recommended range', version:'Version',
   by:a=>`Voice provided by ${a}`, go:'Go to the download page', soon:'In production, not available yet', agree:'Please read and agree to the terms on the Release page before downloading.', limit:'Additional rule for this voicebank: ', terms:'Voicebank-specific terms', more:'Details (in Chinese)',
   chart:'Recorded data by pitch', tip:(n,s)=>`${n}: ${s} s`, tipNone:'Select a bar to see the recorded time', art:(b,o)=>`Copyright in the illustration of "${b}" belongs to ${o}. © ${o}`, none:'To be announced', site:'Official website', none2:'There are no voicebanks yet.',
   license:'LICENSE', common:'Terms of Use', guide:'Installation guide', third:'Third-party licenses (in Chinese)', releases:'All releases',
@@ -41,7 +41,7 @@ en: {pause:'Pause animations', resume:'Play animations', title:'Virtual Singer V
   fan:'Fan art is welcome. Newly created, non-profit works based on a voicebank character that are published for free need no application. Some voicebanks have additional limits, so check the voicebank-specific terms.',
   contactH:'For licensing and reports, contact the artist\'s team', contactP:'For commercial licensing, use by companies or organizations, and reports of unauthorized distribution or infringement, contact the artist\'s management team or company.',
   foot:'All voicebanks are formally commissioned by the artists or their management and are not fan works. This page is a summary. If it differs from the terms, the Traditional Chinese version of the terms prevails. This is not an open source project. All rights reserved.'},
-ja: {pause:'アニメーションを停止', resume:'アニメーションを再生', title:'バーチャルシンガー歌声ライブラリ計画｜SVS Voicebank Release', menu:'サイトメニュー', livePlay:'作曲配信のクリップを再生', pick:'OpenUtau と比較するソフトを選ぶ', item:'項目', cmpNote:d=>`${d}時点の情報です。最新の価格と機能は各公式サイトをご確認ください。製品名とロゴは各権利者に帰属します。`, singer:'シンガー名', phonemizer:'音素器', lang:'歌唱言語', range:'推奨音域', version:'バージョン',
+ja: {pause:'アニメーションを停止', resume:'アニメーションを再生', title:'バーチャルシンガー歌声ライブラリ計画｜SVS Voicebank Release', menu:'サイトメニュー', livePlay:'作曲配信のクリップを再生', star:'GitHub でスターを付ける', stars:n=>`GitHub でスターを付ける、現在のスター数 ${n}`, pick:'OpenUtau と比較するソフトを選ぶ', item:'項目', cmpNote:d=>`${d}時点の情報です。最新の価格と機能は各公式サイトをご確認ください。製品名とロゴは各権利者に帰属します。`, singer:'シンガー名', phonemizer:'音素器', lang:'歌唱言語', range:'推奨音域', version:'バージョン',
   by:a=>`音声提供：${a}`, go:'ダウンロードページへ', soon:'制作中（未公開）', agree:'ダウンロードの前に、Release ページで規約を読み、同意してください。', limit:'このライブラリの追加規定：', terms:'個別規約', more:'詳しい紹介（中国語）',
   chart:'収録データの音高分布', tip:(n,s)=>`${n}：${s} 秒`, tipNone:'バーを押すと収録秒数を表示します', art:(b,o)=>`「${b}」の立ち絵の著作権は${o}に帰属します。© ${o}`, none:'未公表', site:'公式サイト', none2:'ライブラリはまだありません。',
   license:'LICENSE', common:'利用規約', guide:'インストール方法', third:'第三者コンポーネントのライセンス（中国語）', releases:'すべてのバージョン',
@@ -135,6 +135,26 @@ $('#bankList').addEventListener('click', e => { const b = e.target.closest('.bar
 $('#bankList').addEventListener('pointerover', e => { const b = e.target.closest('.bars button'); if (b) show(b); });
 function show(b) { const r = b.closest('.range'); r.querySelector('.hit')?.classList.remove('hit'); b.classList.add('hit'); r.querySelector('output').textContent = t.tip(noteName(+b.dataset.m), Math.round(b.dataset.s)); }
 
+/* ---- GitHub 星星數：開啟網頁時向 GitHub API 取得；從 GitHub 回來時再更新一次 ---- */
+let stars = null, starred = false;
+function drawStars() {
+  if (stars === null) return;            // 還沒取得數字時，只顯示按鈕
+  const n = stars.toLocaleString('en-US');
+  for (const a of $$('.star')) { const b = a.querySelector('.stars'); b.textContent = n; b.hidden = false; a.setAttribute('aria-label', t.stars(n)); }
+}
+async function loadStars() {
+  try {
+    const r = await fetch('https://api.github.com/repos/' + REPO.split('/').slice(-2).join('/'), {cache: 'no-cache', headers: {Accept: 'application/vnd.github+json'}});
+    const n = r.ok ? (await r.json()).stargazers_count : null;
+    if (Number.isInteger(n)) { stars = n; store.set('stars', n); }
+  } catch {}                              // 連不上或超過每小時次數時，沿用上次的數字
+  if (stars === null && /^\d+$/.test(store.get('stars') ?? '')) stars = +store.get('stars');
+  drawStars();
+}
+for (const a of $$('.star')) a.addEventListener('click', () => { starred = true; });
+const back = () => { if (starred && !document.hidden) { starred = false; loadStars(); } };
+document.addEventListener('visibilitychange', back); addEventListener('pageshow', back);
+
 /* ---- 直播片段：按下播放才載入 YouTube ---- */
 $('#play').onclick = () => {
   const f = document.createElement('iframe');
@@ -171,10 +191,10 @@ function setLang(l) {
   $('#license').href = d.license; $('#common').href = d.common; $('#termsLinks').innerHTML = row('common', 'license'); $('#installLinks').innerHTML = row('guide'); $('#footLinks').innerHTML = row('license', 'common', 'guide', 'third', 'releases');
   $('#motion').textContent = still ? t.resume : t.pause;
   $('#play')?.setAttribute('aria-label', t.livePlay); const live = $('#screen iframe'); if (live) live.title = t.livePlay;
-  drawBanks(); drawCompare();
+  drawBanks(); drawCompare(); drawStars();
 }
 for (const b of $$('[data-lang]')) b.onclick = () => { store.set('lang', b.dataset.lang); setLang(b.dataset.lang); };
-setLang(lang); drawGifs(); drawRoll();
+setLang(lang); drawGifs(); drawRoll(); loadStars();
 new ResizeObserver(drawRoll).observe(svg); requestAnimationFrame(n => { last = n; tick(n); });
 const spy = new IntersectionObserver(es => { for (const e of es) $(`.top nav a[href="#${e.target.id}"]`)?.classList.toggle('on', e.isIntersecting); }, {rootMargin: '-45% 0px -50%'});
 for (const s of $$('section[id]')) spy.observe(s);

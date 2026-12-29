@@ -30,6 +30,8 @@ button{font:inherit;cursor:pointer}
 .btn.small{min-height:44px;padding:6px 20px}
 .ghost{min-height:44px;padding:6px 16px;background:var(--line);color:#fff}
 .ghost:hover{background:#5a4d9b}
+.star{gap:9px;min-height:48px;font-size:16px}.star svg{fill:var(--star);transition:transform .3s}.star:hover svg{transform:rotate(72deg) scale(1.15)}
+.stars{padding-left:11px;border-left:2px solid #ffffff40;font-variant-numeric:tabular-nums}
 
 .top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:10px 26px;padding:9px max(5vw,18px);background:var(--night);color:#fff}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;white-space:nowrap;margin-right:auto}
