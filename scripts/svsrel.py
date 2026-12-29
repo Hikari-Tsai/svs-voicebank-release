@@ -3,16 +3,20 @@
 
 所有未定參數集中在 voicebanks.yaml；發佈狀態由本工具寫在 release-state.yaml。
 
-用法：
-    py scripts/svsrel.py sync                         把 YAML 的值同步到各 Markdown
-    py scripts/svsrel.py check   <藝人>/<聲庫>        列出還沒填的參數
-    py scripts/svsrel.py release <藝人>/<聲庫>        打包並建立 GitHub Release（固定為草稿）
+用法（只有一個聲庫時，<藝人>/<聲庫> 可以省略）：
+    py scripts/svsrel.py check   [<藝人>/<聲庫>]      檢查能不能發佈，一次列出所有問題
+    py scripts/svsrel.py publish [<藝人>/<聲庫>]      一鍵發佈：檢查、打包、上傳、更新文件、commit、推送、公開
+        --yes                不詢問，直接發佈
+    py scripts/svsrel.py sync                         只把 YAML 的值同步到各 Markdown
+    py scripts/svsrel.py release [<藝人>/<聲庫>]      只打包並建立 GitHub Release 草稿，不公開
         --allow-incomplete   還有未定參數時仍繼續（只警告）
         --dry-run            只打包，不上傳、不改發佈狀態
 
+publish 中途失敗時，修正問題後重新執行同一個指令即可。
+
 Markdown 中由本工具管理的區塊：
     <!--v:路徑-->值<!--/v-->                 單一值，例如 <!--v:terms.device_limit-->1<!--/v-->
-    <!--auto:名稱--> ... <!--/auto:名稱-->     整段產生的表格（catalog、install-table、artist-banks、scope）
+    <!--auto:名稱--> ... <!--/auto:名稱-->     整段產生的表格（見 BLOCKS）
 """
 from __future__ import annotations
 
@@ -26,7 +30,10 @@ import sys
 import zipfile
 from pathlib import Path, PurePosixPath
 
-import yaml
+try:
+    import yaml
+except ModuleNotFoundError:
+    sys.exit("缺少 PyYAML，請先執行：py -m pip install pyyaml")
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "voicebanks.yaml"
@@ -57,6 +64,18 @@ def save_state(state: dict) -> None:
 def die(msg: str) -> None:
     print(f"錯誤：{msg}", file=sys.stderr)
     sys.exit(1)
+
+
+def run(*cmd: str, check: bool = True, capture: bool = True) -> subprocess.CompletedProcess:
+    """執行外部指令（git、gh）。check=True 時，失敗就停止並顯示原因。"""
+    try:
+        r = subprocess.run(cmd, cwd=ROOT, capture_output=capture, text=True, encoding="utf-8", errors="replace")
+    except FileNotFoundError:
+        die(f"找不到指令 {cmd[0]}，請先安裝")
+    if check and r.returncode != 0:
+        detail = (r.stderr or r.stdout or "").strip()
+        die(f"{' '.join(cmd[:3])} 失敗" + (f"：{detail}" if detail else ""))
+    return r
 
 
 # ---------------------------------------------------------------- 工具函式
@@ -112,6 +131,16 @@ def get_bank(cfg: dict, bank_id: str) -> dict:
     return bank
 
 
+def pick_bank(cfg: dict, bank_id: str | None) -> str:
+    if bank_id:
+        get_bank(cfg, bank_id)
+        return bank_id
+    banks = list(cfg.get("voicebanks", {}))
+    if len(banks) != 1:
+        die("請指定聲庫：" + "、".join(banks))
+    return banks[0]
+
+
 # ---------------------------------------------------------------- 計算欄位
 
 def bank_view(cfg: dict, state: dict, bank_id: str) -> dict:
@@ -121,13 +150,15 @@ def bank_view(cfg: dict, state: dict, bank_id: str) -> dict:
     status = st.get("status", "unreleased")
     if status == "public":
         bank["download"] = f"[{st['asset']}]({st['url']})"
-        bank["availability"] = "可下載"
+        bank["availability"] = bank["availability_text"] = "可下載"
     elif status == "draft":
         bank["download"] = "尚未提供下載（發佈準備中）"
         bank["availability"] = "**尚未提供下載**（發佈準備中）"
+        bank["availability_text"] = "尚未提供下載"
     else:
         bank["download"] = "尚未提供下載"
         bank["availability"] = "**尚未提供下載**"
+        bank["availability_text"] = "尚未提供下載"
     bank["version"] = st.get("version", rel_cfg.get("version"))
     # 所有日期一律採用 release 日期：執行 release 建立 GitHub Release 的那一天
     released = st.get("released_at") or st.get("built_at") or st.get("updated_at")
@@ -237,7 +268,44 @@ def block_scope(md: Path, cfg: dict, state: dict, ctx: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+def any_public(cfg: dict, state: dict) -> bool:
+    return any(state.get(b, {}).get("status") == "public" for b in cfg.get("voicebanks", {}))
+
+
+def block_readme_notice(md: Path, cfg: dict, state: dict, ctx: dict) -> str:
+    if any_public(cfg, state):
+        return ("> [!NOTE]\n"
+                "> **已開放下載的聲庫，請見下方〈聲庫一覽〉。**\n"
+                f"> 聲庫包放在 [GitHub Releases](https://github.com/{gh_repo(cfg)}/releases)，不在倉庫內。\n"
+                "> 拿到聲庫檔案不代表取得使用權，使用申請請洽藝人所屬的經紀團隊或所屬企業。\n"
+                "> 安裝方式見 [聲庫安裝教學](docs/install-guide.md)。\n")
+    return ("> [!NOTE]\n"
+            "> **聲庫包目前尚未提供下載。**\n"
+            "> 本倉庫目前只公開文件、使用規約、實驗紀錄和統計資料；聲庫包（zip、模型權重）不在倉庫內，也沒有其他下載管道。\n"
+            "> 開放下載的時間與方式另行公告。使用申請請洽藝人所屬的經紀團隊或所屬企業。\n"
+            "> 安裝方式已先整理在 [聲庫安裝教學](docs/install-guide.md)。\n")
+
+
+def block_install_notice(md: Path, cfg: dict, state: dict, ctx: dict) -> str:
+    if any_public(cfg, state):
+        return "> [!NOTE]\n> 各聲庫的下載連結見下方表格。\n"
+    return "> [!NOTE]\n> **聲庫包目前尚未提供下載。** 本教學供日後開放下載時使用。\n"
+
+
+def block_terms_notice(md: Path, cfg: dict, state: dict, ctx: dict) -> str:
+    """個別規約的「尚未定案」提醒：參數都填好後自動消失。"""
+    if not missing_params(cfg, ctx["_bank_id"]):
+        return ""
+    config, script = rel(md, "voicebanks.yaml"), "py scripts/svsrel.py sync"
+    return ("> [!WARNING]\n"
+            "> 尚未定案。下表的「預設」欄是建議的保守設定；「本聲庫」欄請依委託合約填寫在 "
+            f"[`voicebanks.yaml`]({config})，再執行 `{script}`。\n")
+
+
 BLOCKS = {
+    "readme-notice": block_readme_notice,
+    "install-notice": block_install_notice,
+    "terms-notice": block_terms_notice,
     "catalog": block_catalog,
     "install-table": block_install_table,
     "artist-banks": block_artist_banks,
@@ -282,8 +350,8 @@ def refresh_state(cfg: dict, state: dict) -> bool:
     for bank_id, st in state.items():
         if st.get("status") != "draft":
             continue
-        r = subprocess.run(["gh", "release", "view", st["tag"], "-R", gh_repo(cfg), "--json", "isDraft,publishedAt",
-                            "--jq", '"\\(.isDraft) \\(.publishedAt)"'], capture_output=True, text=True)
+        r = run("gh", "release", "view", st["tag"], "-R", gh_repo(cfg), "--json", "isDraft,publishedAt",
+                "--jq", '"\\(.isDraft) \\(.publishedAt)"', check=False)
         if r.returncode == 0 and r.stdout.strip().startswith("false"):
             published = r.stdout.split()[1]
             st["status"] = "public"
@@ -312,25 +380,24 @@ def cmd_sync(args=None, refresh: bool = True) -> None:
 
 # ---------------------------------------------------------------- check
 
-def find_missing(cfg: dict, bank_id: str) -> list[str]:
+def missing_params(cfg: dict, bank_id: str) -> list[str]:
+    """這個聲庫和所屬藝人還沒填的參數。"""
     missing = []
-    for k, v in cfg["terms"].items():
-        if v is None:
-            missing.append(f"terms.{k}")
-    if not cfg["terms"].get("legal_reviewed"):
-        missing.append("terms.legal_reviewed（規約尚未經法務審閱）")
     bank = get_bank(cfg, bank_id)
-    artist = cfg["artists"].get(bank["artist"], {})
-    for k, v in artist.items():
+    for k, v in cfg["artists"].get(bank["artist"], {}).items():
         if v is None:
             missing.append(f"artists.{bank['artist']}.{k}")
-    for k, v in bank.items():
-        if k == "scope":
-            for sk, sv in (v or {}).items():
-                if sv is None:
-                    missing.append(f"voicebanks.{bank_id}.scope.{sk}")
-        elif v is None:
-            missing.append(f"voicebanks.{bank_id}.{k}")
+    scope = bank.get("scope") or {}
+    missing += [f"voicebanks.{bank_id}.scope.{i['key']}" for i in cfg["scope_template"] if scope.get(i["key"]) is None]
+    missing += [f"voicebanks.{bank_id}.{k}" for k, v in bank.items() if k != "scope" and v is None]
+    return missing
+
+
+def find_missing(cfg: dict, bank_id: str) -> list[str]:
+    missing = [f"terms.{k}" for k, v in cfg["terms"].items() if v is None]
+    if not cfg["terms"].get("legal_reviewed"):
+        missing.append("terms.legal_reviewed（規約尚未經法務審閱）")
+    missing += missing_params(cfg, bank_id)
     for path in (ROOT / "TERMS_OF_USE.md", bank_dir(bank_id) / "TERMS.md"):
         text = path.read_text(encoding="utf-8")
         for n, line in enumerate(text.splitlines(), 1):
@@ -339,15 +406,100 @@ def find_missing(cfg: dict, bank_id: str) -> list[str]:
     return missing
 
 
+def release_status(cfg: dict, tag: str) -> str | None:
+    """GitHub 上 Release 的狀態：None（不存在）、draft、public。"""
+    r = run("gh", "release", "view", tag, "-R", gh_repo(cfg), "--json", "isDraft", "--jq", ".isDraft", check=False)
+    if r.returncode == 0:
+        return "public" if r.stdout.strip() == "false" else "draft"
+    if "not found" in r.stderr.lower():
+        return None
+    die(f"無法查詢 GitHub Release：{r.stderr.strip()}")
+
+
+def changed_files() -> list[str]:
+    out = run("git", "status", "--porcelain", "--no-renames", "-uall", "-z").stdout
+    return [entry[3:] for entry in out.split("\0") if entry]
+
+
+def is_managed(path: str, bank_id: str) -> bool:
+    """publish 可以一併 commit 的檔案：設定、狀態、文件，以及這個聲庫的資料夾。"""
+    return (path in ("voicebanks.yaml", "release-state.yaml", "LICENSE") or path.endswith(".md")
+            or path.startswith(f"voicebanks/{bank_id}/"))
+
+
+def check_git(cfg: dict, bank_id: str) -> list[str]:
+    errors = []
+    branch = cfg["repo"]["branch"]
+    current = run("git", "branch", "--show-current").stdout.strip()
+    if current != branch:
+        errors.append(f"目前在分支 {current or '（無）'}，請切換到 {branch}")
+    run("git", "fetch", "origin", branch)
+    behind = run("git", "rev-list", "--count", f"HEAD..origin/{branch}").stdout.strip()
+    if behind != "0":
+        errors.append(f"本地落後遠端 {behind} 個 commit，請先執行 git pull --ff-only")
+    other = [f for f in changed_files() if not is_managed(f, bank_id)]
+    if other:
+        errors.append("有和發佈無關的未 commit 變更，請先處理：" + "、".join(other))
+    return errors
+
+
+def check_files(cfg: dict, bank_id: str) -> list[str]:
+    errors = []
+    bank = get_bank(cfg, bank_id)
+    version = bank["release"]["version"]
+    bdir = bank_dir(bank_id)
+    source = bdir / bank["release"]["source"]
+    if not source.exists():
+        errors.append(f"找不到交付原檔 {source.relative_to(ROOT).as_posix()}")
+    elif source.stat().st_size >= 2 * 1024 ** 3:
+        errors.append("交付原檔超過 GitHub Release 單檔上限 2 GiB")
+    elif (bdir / version / "checksums.sha256").exists():
+        errors += checksum_errors(bdir / version)
+    changelog = bdir / "CHANGELOG.md"
+    text = changelog.read_text(encoding="utf-8") if changelog.exists() else ""
+    if not re.search(rf"^## {re.escape(version)}(?![\w.])", text, re.M):
+        errors.append(f"CHANGELOG.md 沒有 {version} 的段落（## {version}）")
+    return errors
+
+
+def find_warnings(cfg: dict, bank_id: str) -> list[str]:
+    warnings = []
+    note = str(get_bank(cfg, bank_id).get("status_note") or "")
+    if "開發中" in note or "尚未" in note:
+        warnings.append(f"status_note 仍是「{note}」，公開後文件會照樣顯示")
+    if "本文件是**範本**" in (ROOT / "TERMS_OF_USE.md").read_text(encoding="utf-8"):
+        warnings.append("TERMS_OF_USE.md 開頭仍標示「本文件是範本」，會一起打包")
+    return warnings
+
+
+def show(title: str, items: list[str]) -> None:
+    if items:
+        print(f"{title}（{len(items)}）：")
+        for item in items:
+            print(f"  - {item}")
+
+
+def preflight(cfg: dict, bank_id: str) -> bool:
+    """檢查所有發佈條件，不修改任何檔案。"""
+    print("檢查中……")
+    show("提醒", find_warnings(cfg, bank_id))
+    errors = [f"尚未填寫：{m}" for m in find_missing(cfg, bank_id)]
+    errors += check_files(cfg, bank_id) + check_git(cfg, bank_id)
+    show("發佈前必須處理", errors)
+    return not errors
+
+
 def cmd_check(args) -> None:
     cfg, _ = load()
-    missing = find_missing(cfg, args.bank)
-    if missing:
-        print(f"{args.bank} 還有 {len(missing)} 個未定項目：")
-        for m in missing:
-            print(f"  - {m}")
+    bank_id = pick_bank(cfg, args.bank)
+    version = get_bank(cfg, bank_id)["release"]["version"]
+    ok = preflight(cfg, bank_id)
+    if release_status(cfg, tag_for(bank_id, version)) == "public":
+        print(f"{bank_id} {version} 已經公開；要發佈新版本，請先修改 release.version。")
+    elif ok:
+        print(f"{bank_id} {version} 可以發佈：py scripts/svsrel.py publish {bank_id}")
+    if not ok:
         sys.exit(1)
-    print(f"{args.bank}：所有參數都已填寫。")
 
 
 # ---------------------------------------------------------------- release
@@ -448,25 +600,32 @@ def release_notes(cfg: dict, bank_id: str, bank: dict, version: str, asset: str,
     ])
 
 
-def verify_checksums(version_dir: Path) -> None:
-    sums = version_dir / "checksums.sha256"
-    if not sums.exists():
-        die(f"找不到 {sums.relative_to(ROOT)}")
-    for line in sums.read_text(encoding="utf-8").splitlines():
+def checksum_errors(version_dir: Path) -> list[str]:
+    errors = []
+    for line in (version_dir / "checksums.sha256").read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
         digest, name = line.split(maxsplit=1)
         path = version_dir / name.lstrip("*")
+        where = path.relative_to(ROOT).as_posix()
         if not path.exists():
-            die(f"找不到 {path.relative_to(ROOT)}")
-        if sha256(path) != digest:
-            die(f"{path.relative_to(ROOT)} 的雜湊值和 checksums.sha256 不符")
-    print("原檔雜湊值驗證通過")
+            errors.append(f"找不到 {where}")
+        elif sha256(path) != digest:
+            errors.append(f"{where} 的雜湊值和 checksums.sha256 不符")
+    return errors
 
 
-def cmd_release(args) -> None:
-    bank_id = args.bank
-    cfg, state = load()
+def ensure_checksums(version_dir: Path, source: Path) -> None:
+    """新版本第一次發佈時，自動產生交付原檔的雜湊檔。"""
+    sums = version_dir / "checksums.sha256"
+    if not sums.exists():
+        name = os.path.relpath(source, version_dir).replace("\\", "/")
+        sums.write_text(f"{sha256(source)} *./{name}\n", encoding="utf-8", newline="\n")
+        print(f"已產生 {sums.relative_to(ROOT).as_posix()}")
+
+
+def build_package(cfg: dict, state: dict, bank_id: str) -> dict:
+    """產生發行包、規約和 Release 說明，不修改狀態檔。"""
     bank = get_bank(cfg, bank_id)
     rcfg = bank["release"]
     version, asset, root_dir = rcfg["version"], rcfg["asset"], rcfg["package_root"]
@@ -474,41 +633,20 @@ def cmd_release(args) -> None:
     version_dir = bdir / version
     source = bdir / rcfg["source"]
     tag = tag_for(bank_id, version)
+    ensure_checksums(version_dir, source)
 
-    if not source.exists():
-        die(f"找不到交付原檔 {source.relative_to(ROOT)}")
-    verify_checksums(version_dir)
-
-    missing = find_missing(cfg, bank_id)
-    if missing:
-        print(f"還有 {len(missing)} 個未定項目：")
-        for m in missing:
-            print(f"  - {m}")
-        if not args.allow_incomplete:
-            die("請先填寫 voicebanks.yaml，或加上 --allow-incomplete（文件會顯示〈未定〉）")
-        print("已加上 --allow-incomplete，繼續發佈。")
-
-    if not args.dry_run:
-        r = subprocess.run(["gh", "release", "view", tag, "-R", gh_repo(cfg), "--json", "isDraft", "--jq", ".isDraft"],
-                           capture_output=True, text=True)
-        if r.returncode == 0 and r.stdout.strip() == "false":
-            die(f"Release {tag} 已經公開，不會修改已公開的版本。請改版本號後再發佈。")
-        exists = r.returncode == 0
-    cmd_sync(refresh=False)
-
-    # 所有日期一律採用 release 日期（今天）。先用記憶體中的狀態產生規約，上傳成功後才寫入狀態檔。
+    # 所有日期一律採用 release 日期（今天）。
     release_date = dt.date.today().isoformat()
-    new_state = {**state, bank_id: {"version": version, "tag": tag, "asset": asset, "status": "draft",
-                                    "url": download_url(cfg, tag, asset), "released_at": release_date}}
+    entry = {"version": version, "tag": tag, "asset": asset, "status": "draft",
+             "url": download_url(cfg, tag, asset), "released_at": release_date}
 
     # 打包的規約裡，生效日直接寫成具體日期
     cfg_pkg = {**cfg, "terms": {**cfg["terms"], "effective_date": package_effective(cfg, release_date)}}
 
     def packaged(path: Path) -> str:
-        text = render(path, path.read_text(encoding="utf-8"), cfg_pkg, new_state)
+        text = render(path, path.read_text(encoding="utf-8"), cfg_pkg, {**state, bank_id: entry})
         return stamp_terms(strip_markers(absolutize_links(text, path, cfg)), cfg, bank, version, release_date)
 
-    # 產生發行包
     dist = version_dir / "dist"
     dist.mkdir(parents=True, exist_ok=True)
     terms_common = packaged(ROOT / "TERMS_OF_USE.md")
@@ -520,70 +658,176 @@ def cmd_release(args) -> None:
         f"{root_dir}/readme.txt": readme_txt(cfg, bank_id, bank, version, release_date),
     }
     out = dist / asset
-    with zipfile.ZipFile(source) as zin, zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as zout:
-        names = set(zin.namelist())
-        clash = names.intersection(extras)
+    with zipfile.ZipFile(source) as zin:
+        clash = set(zin.namelist()).intersection(extras)
         if clash:
             die(f"交付原檔已經有這些檔案：{', '.join(sorted(clash))}")
-        for info in zin.infolist():
-            zout.writestr(info, zin.read(info.filename), compress_type=info.compress_type)
-        for name, content in extras.items():
-            zout.writestr(name, content.replace("\n", "\r\n") if name.endswith(".txt") else content)
+        with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as zout:
+            for info in zin.infolist():
+                zout.writestr(info, zin.read(info.filename), compress_type=info.compress_type)
+            for name, content in extras.items():
+                zout.writestr(name, content.replace("\n", "\r\n") if name.endswith(".txt") else content)
     digest = sha256(out)
+    entry["sha256"] = digest
     terms_asset = f"TERMS_{bank_id.replace('/', '_')}.md"
-    (dist / "TERMS_OF_USE.md").write_text(terms_common, encoding="utf-8", newline="\n")
-    (dist / terms_asset).write_text(terms_bank, encoding="utf-8", newline="\n")
-    (dist / "SHA256SUMS").write_text(f"{digest} *{asset}\n", encoding="utf-8", newline="\n")
     notes = dist / "RELEASE_NOTES.md"
-    notes.write_text(release_notes(cfg, bank_id, bank, version, asset, terms_asset, digest, release_date),
-                     encoding="utf-8", newline="\n")
-    print(f"發行包：{out.relative_to(ROOT)}（{out.stat().st_size / 1e6:.1f} MB）")
+    for path, content in (
+        (dist / "TERMS_OF_USE.md", terms_common),
+        (dist / terms_asset, terms_bank),
+        (dist / "SHA256SUMS", f"{digest} *{asset}\n"),
+        (notes, release_notes(cfg, bank_id, bank, version, asset, terms_asset, digest, release_date)),
+    ):
+        path.write_text(content, encoding="utf-8", newline="\n")
+    print(f"發行包：{out.relative_to(ROOT).as_posix()}（{out.stat().st_size / 1e6:.1f} MB）")
     print(f"SHA-256：{digest}")
+    return {"entry": entry, "tag": tag, "title": f"{bank['display_name']} {version}", "notes": notes,
+            "files": [out, dist / "TERMS_OF_USE.md", dist / terms_asset, dist / "SHA256SUMS"]}
 
+
+def upload_draft(cfg: dict, pkg: dict, exists: bool) -> None:
+    tag, repo = pkg["tag"], ("-R", gh_repo(cfg))
+    files = [str(f) for f in pkg["files"]]
+    text = ("--title", pkg["title"], "--notes-file", str(pkg["notes"]))
+    print(f"{'更新' if exists else '建立'} Release 草稿 {tag}，上傳中……")
+    if exists:
+        run("gh", "release", "upload", tag, *files, "--clobber", *repo, capture=False)
+        run("gh", "release", "edit", tag, *text, "--draft", *repo)
+    else:
+        run("gh", "release", "create", tag, *files, "--draft", *text,
+            "--target", cfg["repo"]["branch"], *repo, capture=False)
+
+
+def record_state(state: dict, bank_id: str, entry: dict) -> None:
+    """寫入發佈狀態和發行包雜湊值，並同步所有文件。"""
+    save_state({**state, bank_id: entry})
+    (bank_dir(bank_id) / entry["version"] / "dist.sha256").write_text(
+        f"{entry['sha256']} *./dist/{entry['asset']}\n", encoding="utf-8", newline="\n")
+    cmd_sync(refresh=False)
+
+
+def cmd_release(args) -> None:
+    cfg, state = load()
+    bank_id = pick_bank(cfg, args.bank)
+    errors = check_files(cfg, bank_id)
+    missing = find_missing(cfg, bank_id)
+    show("提醒", find_warnings(cfg, bank_id))
+    show("尚未填寫", missing)
+    show("必須處理", errors)
+    if errors:
+        sys.exit(1)
+    if missing and not args.allow_incomplete:
+        die("請先填寫 voicebanks.yaml，或加上 --allow-incomplete（文件會顯示〈未定〉）")
     if args.dry_run:
+        build_package(cfg, state, bank_id)
         print("--dry-run：沒有上傳，也沒有修改發佈狀態。")
         return
+    tag = tag_for(bank_id, get_bank(cfg, bank_id)["release"]["version"])
+    status = release_status(cfg, tag)
+    if status == "public":
+        die(f"Release {tag} 已經公開，不會修改已公開的版本。請改版本號後再發佈。")
+    pkg = build_package(cfg, state, bank_id)
+    upload_draft(cfg, pkg, exists=status == "draft")
+    record_state(state, bank_id, pkg["entry"])
+    print(f"\n草稿已建立，只有你看得到：https://github.com/{gh_repo(cfg)}/releases")
+    print(f"確認後執行 py scripts/svsrel.py publish {bank_id} 公開。")
 
-    files = [str(out), str(dist / "TERMS_OF_USE.md"), str(dist / terms_asset), str(dist / "SHA256SUMS")]
-    title = f"{bank['display_name']} {version}"
-    if exists:
-        print(f"Release 草稿 {tag} 已存在，更新檔案與說明……")
-        subprocess.run(["gh", "release", "upload", tag, *files, "--clobber", "-R", gh_repo(cfg)], check=True)
-        subprocess.run(["gh", "release", "edit", tag, "--title", title, "--notes-file", str(notes),
-                        "--draft", "-R", gh_repo(cfg)], check=True)
-    else:
-        print(f"建立 Release 草稿 {tag}，上傳中……")
-        subprocess.run(["gh", "release", "create", tag, *files, "--draft", "--title", title,
-                        "--notes-file", str(notes), "--target", cfg["repo"]["branch"], "-R", gh_repo(cfg)],
-                       check=True)
 
-    new_state[bank_id]["sha256"] = digest
-    save_state(new_state)
-    (version_dir / "dist.sha256").write_text(f"{digest} *./dist/{asset}\n", encoding="utf-8", newline="\n")
-    cmd_sync(refresh=False)
-    print()
-    print("完成。Release 目前是草稿，只有你看得到：")
-    print(f"  https://github.com/{gh_repo(cfg)}/releases")
-    print("下一步：")
-    print("  1. commit 並推送這次的文件變更")
-    print("  2. 確認無誤後，在 GitHub 上按「Publish release」")
-    print("  3. 公開後執行 py scripts/svsrel.py sync，文件會自動換成下載連結")
+# ---------------------------------------------------------------- publish
+
+def commit_and_push(cfg: dict, bank_id: str, message: str) -> str:
+    """commit 並推送發佈相關的檔案，回傳 commit SHA。"""
+    files = [f for f in changed_files() if is_managed(f, bank_id)]
+    if files:
+        run("git", "add", "-A", "--", *files)
+        run("git", "commit", "-m", message)
+    run("git", "push", "origin", f"HEAD:{cfg['repo']['branch']}")
+    return run("git", "rev-parse", "HEAD").stdout.strip()
+
+
+def confirm(cfg: dict, bank_id: str, headline: str, assume_yes: bool) -> None:
+    print(f"\n{headline}")
+    branch = cfg["repo"]["branch"]
+    show("會一併 commit 的現有變更", changed_files())
+    show("會一併推送的現有 commit",
+         run("git", "log", "--format=%h %s", f"origin/{branch}..HEAD").stdout.splitlines())
+    if assume_yes:
+        return
+    try:
+        answer = input("確定執行？[y/N] ")
+    except EOFError:
+        answer = ""
+    if answer.strip().lower() not in ("y", "yes"):
+        print("已取消，沒有修改任何東西。")
+        sys.exit(1)
+
+
+def cmd_publish(args) -> None:
+    cfg, state = load()
+    bank_id = pick_bank(cfg, args.bank)
+    bank = get_bank(cfg, bank_id)
+    version = bank["release"]["version"]
+    tag = tag_for(bank_id, version)
+    url = f"https://github.com/{gh_repo(cfg)}/releases/tag/{tag}"
+    status = release_status(cfg, tag)
+
+    if status == "public":
+        entry = state.get(bank_id, {})
+        if entry.get("tag") != tag:
+            die(f"Release {tag} 已經公開，但 release-state.yaml 沒有紀錄。請改版本號後再發佈。")
+        errors = check_git(cfg, bank_id)
+        show("必須處理", errors)
+        if errors:
+            sys.exit(1)
+        confirm(cfg, bank_id, f"{tag} 已經公開，不會再改發行包；只會更新文件並推送。", args.yes)
+        refresh_state(cfg, state)
+        cmd_sync(refresh=False)
+        commit_and_push(cfg, bank_id, f"Sync docs for {bank_id} {version}")
+        print(f"文件已是最新：{url}")
+        return
+
+    if not preflight(cfg, bank_id):
+        print("\n尚未開始發佈，沒有修改任何東西。處理後再執行一次即可。")
+        sys.exit(1)
+    if run("git", "ls-remote", "--tags", "origin", f"refs/tags/{tag}").stdout.strip():
+        die(f"遠端已經有 tag {tag}，公開時會指向舊的 commit。請先確認這個 tag 的來源。")
+    confirm(cfg, bank_id, f"即將公開發佈「{bank['display_name']}」{version} 到 {gh_repo(cfg)}（tag：{tag}）。"
+            "公開後任何人都能下載。", args.yes)
+
+    print("\n[1/4] 打包")
+    pkg = build_package(cfg, state, bank_id)
+    print("\n[2/4] 上傳草稿")
+    upload_draft(cfg, pkg, exists=status == "draft")
+    print("\n[3/4] 更新文件並推送")
+    record_state(state, bank_id, {**pkg["entry"], "status": "public",
+                                  "published_at": pkg["entry"]["released_at"]})
+    sha = commit_and_push(cfg, bank_id, f"Release {bank_id} {version}")
+    print("\n[4/4] 公開 Release")
+    # tag 指向剛推送的 commit，tag 裡的文件就是發佈當時的版本
+    r = run("gh", "release", "edit", tag, "--draft=false", "--target", sha, "-R", gh_repo(cfg), check=False)
+    if r.returncode != 0 or release_status(cfg, tag) != "public":
+        die(f"Release 還沒公開，但文件已經推送。請立刻重新執行 publish。{r.stderr.strip()}")
+    print(f"\n發佈完成：{url}")
 
 
 # ---------------------------------------------------------------- main
 
 def main() -> None:
     if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(encoding="utf-8")
+        sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
         sys.stderr.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(description="聲庫發佈工具")
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("sync", help="把 voicebanks.yaml 的值同步到 Markdown").set_defaults(func=cmd_sync)
-    c = sub.add_parser("check", help="列出還沒填的參數")
-    c.add_argument("bank", help="<藝人>/<聲庫>，例如 topa/ja-normal")
+    bank_help = "<藝人>/<聲庫>，例如 topa/ja-normal；只有一個聲庫時可以省略"
+    c = sub.add_parser("check", help="檢查能不能發佈，列出所有問題")
+    c.add_argument("bank", nargs="?", help=bank_help)
     c.set_defaults(func=cmd_check)
-    r = sub.add_parser("release", help="打包並建立 GitHub Release 草稿")
-    r.add_argument("bank", help="<藝人>/<聲庫>，例如 topa/ja-normal")
+    u = sub.add_parser("publish", help="一鍵發佈並公開")
+    u.add_argument("bank", nargs="?", help=bank_help)
+    u.add_argument("--yes", action="store_true", help="不詢問，直接發佈")
+    u.set_defaults(func=cmd_publish)
+    r = sub.add_parser("release", help="只打包並建立 GitHub Release 草稿")
+    r.add_argument("bank", nargs="?", help=bank_help)
     r.add_argument("--allow-incomplete", action="store_true", help="還有未定參數時仍繼續")
     r.add_argument("--dry-run", action="store_true", help="只打包，不上傳")
     r.set_defaults(func=cmd_release)

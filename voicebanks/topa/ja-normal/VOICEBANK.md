@@ -31,7 +31,7 @@
 | 版本 | acoustic | variance | 發佈日期 | 狀態 | 紀錄 |
 |---|---|---|---|---|---|
 | v1 | `topa_acoustic_ja_v1` 160k | `topa_variance_ja` 160k | — | **不釋出**（內部版本，作為 v2 finetune 的起點） | 無 |
-| v2 | v2 60k | v2b 60k | <!--v:bank.release_date-->未發佈<!--/v--> | **尚未試唱評估** | [experiments/v2/EXPERIMENT.md](experiments/v2/EXPERIMENT.md)；聲庫包 `topa_v2.zip` 尚未提供下載（不在本倉庫內，雜湊值見 [`v2/checksums.sha256`](v2/checksums.sha256)） |
+| v2 | v2 60k | v2b 60k | <!--v:bank.release_date-->未發佈<!--/v--> | <!--v:bank.status_note-->開發中（v2 尚未試唱評估）<!--/v--> | [experiments/v2/EXPERIMENT.md](experiments/v2/EXPERIMENT.md)；聲庫包 `topa_v2.zip` <!--v:bank.availability_text-->尚未提供下載<!--/v-->（不在本倉庫內，雜湊值見 [`v2/checksums.sha256`](v2/checksums.sha256)） |
 
 各版本差異見 [CHANGELOG.md](CHANGELOG.md)。
 

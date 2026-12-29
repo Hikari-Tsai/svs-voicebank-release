@@ -1,7 +1,9 @@
 # 聲庫安裝教學（OpenUtau）
 
+<!--auto:install-notice-->
 > [!NOTE]
 > **聲庫包目前尚未提供下載。** 本教學供日後開放下載時使用。
+<!--/auto:install-notice-->
 
 使用前請先閱讀 [聲庫使用規約](../TERMS_OF_USE.md)。
 

@@ -14,11 +14,13 @@
 > 為了區分藝人本人與聲庫，每個聲庫都有自己的**聲庫角色**名稱，例如藝人「多帕」的聲庫是「犬音多帕」。
 > 在 VTuber 圈，聲庫角色通常是藝人形象的**差分**或**色違**版本，讓觀眾一眼就能分辨是本人還是聲庫。
 
+<!--auto:readme-notice-->
 > [!NOTE]
 > **聲庫包目前尚未提供下載。**
 > 本倉庫目前只公開文件、使用規約、實驗紀錄和統計資料；聲庫包（zip、模型權重）不在倉庫內，也沒有其他下載管道。
 > 開放下載的時間與方式另行公告。使用申請請洽藝人所屬的經紀團隊或所屬企業。
 > 安裝方式已先整理在 [聲庫安裝教學](docs/install-guide.md)。
+<!--/auto:readme-notice-->
 
 ---
 
@@ -78,7 +80,7 @@ svs-voicebank-release/
 ├── THIRD_PARTY_LICENSES.md          # 第三方元件（聲碼器、訓練工具）的授權與商用限制
 ├── voicebanks.yaml                  # 所有未定參數與發佈設定（唯一的設定來源）
 ├── release-state.yaml               # 發佈狀態（tag、下載網址、雜湊值；由腳本產生）
-├── scripts/svsrel.py                # 同步文件、檢查參數、建立 Release 草稿
+├── scripts/svsrel.py                # 檢查、同步文件、一鍵發佈
 ├── docs/
 │   ├── license-evidence/            # 上游授權說明的網頁快照（附日期與 SHA256SUMS）
 │   ├── install-guide.md             # 聲庫安裝教學（OpenUtau）
@@ -146,39 +148,42 @@ svs-voicebank-release/
 3. 建立 `voicebanks/<artist-id>/<voicebank-id>/<version>/`，把交付的聲庫包放進 `release/`；實驗紀錄放進同一個聲庫的 `experiments/`。
 4. 複製 `voicebanks/topa/` 的 `ARTIST.md`、`VOICEBANK.md`、`TERMS.md`、`CHANGELOG.md` 作為範本，修改說明文字；`<!--v:…-->`、`<!--auto:…-->` 標記保留不動。
 5. 確認聲庫包內建的聲碼器，以及訓練時用到的模型權重授權，更新 [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md) 第 4 節的表格。
-6. 產生雜湊檔：
+6. 在 `CHANGELOG.md` 加上這個版本的段落（`## <版本>`），再依[發佈流程](#發佈流程)發佈。交付原檔的雜湊檔 `checksums.sha256` 會在發佈時自動產生；想先歸檔、暫不發佈時，自行產生：
 
    ```bash
    cd voicebanks/<artist-id>/<voicebank-id>/<version>
    find . -type f ! -name checksums.sha256 ! -path './dist/*' -exec sha256sum {} + > checksums.sha256
    ```
 
-7. 執行 `py scripts/svsrel.py sync`，把設定同步到所有文件；更新 `CHANGELOG.md` 後 commit。
-
 ## 發佈流程
 
-聲庫包上傳到 **GitHub Releases**，不放進 git。發佈一律先建立**草稿**，確認後再手動公開。
+聲庫包上傳到 **GitHub Releases**，不放進 git。第一次使用前，先安裝 PyYAML（`py -m pip install pyyaml`）和 [GitHub CLI](https://cli.github.com/)，並執行 `gh auth login`。
+
+**準備**：把交付的聲庫包放進 `<version>/release/`，填好 [`voicebanks.yaml`](voicebanks.yaml)，並在 `CHANGELOG.md` 寫好這個版本的段落。
 
 ```powershell
-py scripts/svsrel.py check topa/ja-normal      # 1. 列出還沒填的參數
-py scripts/svsrel.py release topa/ja-normal    # 2. 打包並建立 Release 草稿
+py scripts/svsrel.py check topa/ja-normal      # 一次列出所有還沒準備好的項目，不修改檔案
+py scripts/svsrel.py publish topa/ja-normal    # 一鍵發佈
 ```
 
-`release` 會依序：
+`publish` 會先做和 `check` 相同的檢查，有任何一項不通過就停止，不修改任何東西。通過後顯示摘要，輸入 `y` 才開始，接著自動完成：
 
-1. 驗證交付原檔的雜湊值。
-2. 檢查未定參數；還有未定項目時會停止。加上 `--allow-incomplete` 可以照樣建立草稿，文件會顯示〈未定〉。
-3. 產生發行包 `dist/<聲庫>_<版本>.zip`：交付原檔的內容不變，另外加入 `LICENSE.txt`、`TERMS_OF_USE.md`、`TERMS.md`（已填入參數，連結改成 GitHub 網址）和 `readme.txt`。
-4. 建立 GitHub Release **草稿**（tag 格式 `<藝人>-<聲庫>-<版本>`，例如 `topa-ja-normal-v2`），上傳發行包、兩份規約和 `SHA256SUMS`。
-5. 把發佈狀態寫進 `release-state.yaml`，並同步所有文件。
+1. **打包**：產生發行包 `dist/<聲庫>_<版本>.zip`。交付原檔的內容不變，另外加入 `LICENSE.txt`、`TERMS_OF_USE.md`、`TERMS.md`（已填入參數，連結改成 GitHub 網址）和 `readme.txt`。
+2. **上傳草稿**：建立 GitHub Release 草稿（tag 格式 `<藝人>-<聲庫>-<版本>`，例如 `topa-ja-normal-v2`），上傳發行包、兩份規約和 `SHA256SUMS`。
+3. **更新文件並推送**：把所有文件換成「可下載」和下載連結，commit 並推送。尚未 commit 的設定、文件和這個聲庫資料夾的變更會一併 commit。
+4. **公開 Release**：tag 指向剛推送的 commit。
 
-發佈後：
+- 中途失敗時，修正問題後重新執行同一個指令即可。
+- 已公開的版本不會被覆寫；要修改內容，請改用新的版本號。
+- 只有一個聲庫時，可以省略 `topa/ja-normal`。
 
-1. commit 並推送文件變更。
-2. 在 GitHub 的 Releases 頁面確認草稿內容，按 **Publish release** 公開。
-3. 執行 `py scripts/svsrel.py sync`：偵測到 Release 已公開後，文件裡的「尚未提供下載」會自動換成下載連結；再 commit 並推送一次。
+想在公開前先看過草稿時，改用 `release`，確認後再執行 `publish`：
 
-只想先產生發行包、不上傳時，加上 `--dry-run`。
+```powershell
+py scripts/svsrel.py release topa/ja-normal    # 只建立草稿；加上 --dry-run 則只打包、不上傳
+```
+
+只修改了 `voicebanks.yaml`、還沒有要發佈時，執行 `py scripts/svsrel.py sync` 同步文件。
 
 ## 版本與保存原則
 
