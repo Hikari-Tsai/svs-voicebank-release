@@ -7,6 +7,9 @@
     py scripts/svsrel.py check   [<藝人>/<聲庫>]      檢查能不能發佈，一次列出所有問題
     py scripts/svsrel.py publish [<藝人>/<聲庫>]      一鍵發佈：檢查、打包、上傳、更新文件、commit、推送、公開
         --yes                不詢問，直接發佈
+    py scripts/svsrel.py update-terms [<藝人>/<聲庫>] 規約改版後，更新已公開 Release 的規約附件和說明；不動聲庫 zip
+        --yes                不詢問，直接更新
+        --dry-run            只列出會更新的檔案，不上傳
     py scripts/svsrel.py new <藝人>/<聲庫> --artist-name <藝人名稱>   從 templates/voicebank 新增藝人或聲庫
     py scripts/svsrel.py sync                         把 YAML 的值同步到各 Markdown 和網頁，並產生三種語言的個別規約
     py scripts/svsrel.py release [<藝人>/<聲庫>]      只打包並建立 GitHub Release 草稿，不公開
@@ -31,6 +34,7 @@ import re
 import struct
 import subprocess
 import sys
+import tempfile
 import zipfile
 from pathlib import Path, PurePosixPath
 from urllib.parse import quote
@@ -724,6 +728,15 @@ def is_managed(path: str, bank_id: str) -> bool:
             or path == SITE_DATA or path.startswith((f"{SITE_IMAGES}/", f"voicebanks/{bank_id}/")))
 
 
+def terms_errors(cfg: dict) -> list[str]:
+    """共通條款的譯文是不是目前的規約版本。"""
+    version = cfg["terms"]["version"]
+    return [f"{name} 不是規約 {version} 的譯文，請更新譯文和開頭的 translated-from 版本"
+            for name in TERMS_TRANSLATIONS.values()
+            if not (ROOT / name).exists()
+            or f"<!--translated-from:{version}-->" not in (ROOT / name).read_text(encoding="utf-8")]
+
+
 def check_git(cfg: dict, bank_id: str) -> list[str]:
     errors = []
     branch = cfg["repo"]["branch"]
@@ -756,11 +769,7 @@ def check_files(cfg: dict, bank_id: str) -> list[str]:
     text = changelog.read_text(encoding="utf-8") if changelog.exists() else ""
     if not re.search(rf"^## {re.escape(version)}(?![\w.])", text, re.M):
         errors.append(f"CHANGELOG.md 沒有 {version} 的段落（## {version}）")
-    version = cfg["terms"]["version"]
-    for name in TERMS_TRANSLATIONS.values():
-        path = ROOT / name
-        if not path.exists() or f"<!--translated-from:{version}-->" not in path.read_text(encoding="utf-8"):
-            errors.append(f"{name} 不是規約 {version} 的譯文，請更新譯文和開頭的 translated-from 版本")
+    errors += terms_errors(cfg)
     license_version = re.search(r"^版本：(\S+)", (ROOT / "LICENSE").read_text(encoding="utf-8"), re.M)
     for lang, prefix in (("en", "Translated from: LICENSE, version "), ("ja", "翻訳元：LICENSE、バージョン ")):
         path = ROOT / LICENSE_FILES[lang]
@@ -967,11 +976,18 @@ def stats_report(cfg: dict, bank_id: str, version: str) -> str:
     return re.sub(r"\n{3,}", "\n\n", "\n".join(lines))
 
 
-def stamp_terms(text: str, cfg: dict, bank: dict, version: str, release_date: str, lang: str = "zh") -> str:
-    """在打包的規約標題下方押上版本與日期（一律採用 release 日期）。"""
+def stamp_terms(text: str, cfg: dict, bank: dict, version: str, release_date: str, lang: str = "zh",
+                updated: bool = False) -> str:
+    """在規約標題下方押上版本與日期。updated=True 表示聲庫公開後才更新的規約。"""
     title, _, rest = text.partition("\n")
     terms, effective = cfg["terms"]["version"], package_effective(cfg, release_date)
     stamp = {
+        "zh": f"本規約適用於「{bank['name']}」{version}，取代聲庫包內附的舊版規約。規約版本：{terms}；生效日：{effective}。",
+        "en": f"These terms apply to \"{bank['name']}\" {version} and replace the earlier terms included in the voicebank "
+              f"package. Terms version: {terms}; effective date: {effective}.",
+        "ja": f"本規約は「{bank['name']}」{version} に適用され、ライブラリに同梱の旧版の規約に代わるものです。"
+              f"規約バージョン：{terms}、発効日：{effective}。",
+    }[lang] if updated else {
         "zh": f"本規約隨「{bank['name']}」{version} 發佈。規約版本：{terms}；發佈日期：{release_date}；生效日：{effective}。",
         "en": f"Released with \"{bank['name']}\" {version}. Terms version: {terms}; release date: {release_date}; "
               f"effective date: {effective}.",
@@ -980,6 +996,28 @@ def stamp_terms(text: str, cfg: dict, bank: dict, version: str, release_date: st
     }[lang]
     stamp = f"\n> {stamp}\n"
     return title + "\n" + stamp + rest
+
+
+def terms_files(cfg: dict, state: dict, bank_id: str, entry: dict, effective: str,
+                updated: bool = False) -> tuple[dict, dict]:
+    """產生對外提供的共通條款和個別規約（中英日），生效日直接寫成具體日期。回傳兩組 {檔名: 內容}。"""
+    bank, state = get_bank(cfg, bank_id), {**state, bank_id: entry}
+    cfg = {**cfg, "terms": {**cfg["terms"], "effective_date": effective}}
+
+    def packaged(path: Path, lang: str, text: str | None = None) -> str:
+        text = text or render(path, path.read_text(encoding="utf-8"), cfg, state)
+        return stamp_terms(strip_markers(absolutize_links(text, path, cfg)), cfg, bank, entry["version"],
+                           entry["released_at"], lang, updated)
+
+    common = {name: packaged(ROOT / name, lang) for lang, name in {"zh": "TERMS_OF_USE.md", **TERMS_TRANSLATIONS}.items()}
+    specific = {name: packaged(bank_dir(bank_id) / name, lang, bank_terms(cfg, state, bank_id, lang)[0])
+                for lang, name in BANK_TERMS.items()}
+    return common, specific
+
+
+def bank_terms_asset(bank_id: str, name: str) -> str:
+    """個別規約在 Release 的檔名，例如 TERMS_topa_ja-normal.en.md。"""
+    return name.replace("TERMS", f"TERMS_{bank_id.replace('/', '_')}", 1)
 
 
 def readme_txt(cfg: dict, bank_id: str, bank: dict, version: str, release_date: str) -> str:
@@ -1226,27 +1264,16 @@ def build_package(cfg: dict, state: dict, bank_id: str) -> dict:
     entry = {"version": version, "tag": tag, "asset": asset, "status": "draft",
              "url": download_url(cfg, tag, asset), "released_at": release_date}
 
-    # 打包的規約裡，生效日直接寫成具體日期
-    cfg_pkg = {**cfg, "terms": {**cfg["terms"], "effective_date": package_effective(cfg, release_date)}}
-
-    def packaged(path: Path, lang: str = "zh", text: str | None = None) -> str:
-        text = text or render(path, path.read_text(encoding="utf-8"), cfg_pkg, {**state, bank_id: entry})
-        return stamp_terms(strip_markers(absolutize_links(text, path, cfg)), cfg, bank, version, release_date, lang)
-
     dist = version_dir / "dist"
     dist.mkdir(parents=True, exist_ok=True)
-    terms_common = packaged(ROOT / "TERMS_OF_USE.md")
-    translations = {name: packaged(ROOT / name, lang) for lang, name in TERMS_TRANSLATIONS.items()}
-    terms_bank = {name: packaged(bdir / name, lang, bank_terms(cfg_pkg, {**state, bank_id: entry}, bank_id, lang)[0])
-                  for lang, name in BANK_TERMS.items()}
+    terms_common, terms_bank = terms_files(cfg, state, bank_id, entry, package_effective(cfg, release_date))
     guides = {name: install_guide(cfg, state, bank_id, entry, lang) for lang, name in INSTALL_ASSETS.items()}
     ensure_charts(bank_id, version)
     stats = stats_report(cfg, bank_id, version) if has_stats(bank_id, version) else None
     extras = {
         **{f"{root_dir}/{'LICENSE.txt' if name == 'LICENSE' else name}": (ROOT / name).read_text(encoding="utf-8")
            for name in LICENSE_FILES.values()},
-        f"{root_dir}/TERMS_OF_USE.md": terms_common,
-        **{f"{root_dir}/{name}": content for name, content in translations.items()},
+        **{f"{root_dir}/{name}": content for name, content in terms_common.items()},
         **{f"{root_dir}/{name}": content for name, content in terms_bank.items()},
         **{f"{root_dir}/{name}": content for name, content in guides.items()},
         f"{root_dir}/readme.txt": readme_txt(cfg, bank_id, bank, version, release_date),
@@ -1265,12 +1292,11 @@ def build_package(cfg: dict, state: dict, bank_id: str) -> dict:
                 zout.writestr(name, content.replace("\n", "\r\n") if name.endswith(".txt") else content)
     digest = sha256(out)
     entry["sha256"] = digest
-    terms_asset = f"TERMS_{bank_id.replace('/', '_')}.md"
-    bank_assets = {name.replace("TERMS", f"TERMS_{bank_id.replace('/', '_')}", 1): content for name, content in terms_bank.items()}
+    terms_asset = bank_terms_asset(bank_id, "TERMS.md")
+    bank_assets = {bank_terms_asset(bank_id, name): content for name, content in terms_bank.items()}
     notes = dist / "RELEASE_NOTES.md"
     for path, content in (
-        (dist / "TERMS_OF_USE.md", terms_common),
-        *((dist / name, content) for name, content in translations.items()),
+        *((dist / name, content) for name, content in terms_common.items()),
         *((dist / name, content) for name, content in bank_assets.items()),
         *((dist / name, content) for name, content in guides.items()),
         *([(dist / "STATS.md", stats)] if stats else []),
@@ -1282,7 +1308,7 @@ def build_package(cfg: dict, state: dict, bank_id: str) -> dict:
     print(f"發行包：{out.relative_to(ROOT).as_posix()}（{out.stat().st_size / 1e6:.1f} MB）")
     print(f"SHA-256：{digest}")
     return {"entry": entry, "tag": tag, "title": f"{bank['display_name']} {version}", "notes": notes,
-            "files": [out, dist / "TERMS_OF_USE.md", *(dist / name for name in translations),
+            "files": [out, *(dist / name for name in terms_common),
                       *(dist / name for name in bank_assets), *(dist / name for name in guides),
                       *([dist / "STATS.md"] if stats else []), dist / "SHA256SUMS"]}
 
@@ -1412,6 +1438,116 @@ def cmd_publish(args) -> None:
     print(f"\n發佈完成：{url}")
 
 
+# ---------------------------------------------------------------- update-terms
+
+TERMS_LINE_RE = re.compile(r"^- 規約版本 / Terms version / 規約バージョン：.*$", re.M)
+TERMS_NOTICE_RE = re.compile(r"<!--terms-update-->.*?<!--/terms-update-->\n+", re.S)
+
+
+def updated_notes(body: str, version: str, effective: str) -> str:
+    """在現有的 Release 說明換上新的規約版本，並加上規約更新的提示；其他內容不變。"""
+    body = body.replace("\r\n", "\n")
+    line = f"- 規約版本 / Terms version / 規約バージョン：{version}（{effective}）"
+    body, count = TERMS_LINE_RE.subn(lambda _: line, body)
+    if count != 1:
+        die("Release 說明裡找不到「規約版本」這一行，請先在 GitHub 頁面確認內容")
+    notice = "\n".join([
+        "<!--terms-update-->",
+        "> [!NOTE]",
+        f"> **規約已更新為 {version}（{effective} 起適用）。** 聲庫 zip 裡附的是舊版規約，請以本頁附件和倉庫的最新版本為準。",
+        ">",
+        f"> **The terms have been updated to {version} (effective {effective}).** The voicebank zip contains the earlier terms. "
+        "The files on this page and the latest version in the repository apply.",
+        ">",
+        f"> **規約を {version} に更新しました（{effective} から適用）。** ライブラリの zip には旧版の規約が入っています。"
+        "本ページの添付ファイルとリポジトリの最新版が適用されます。",
+        "<!--/terms-update-->",
+        "", ""])
+    body = TERMS_NOTICE_RE.sub("", body)
+    head, mark, rest = body.partition("\n## 中文\n")
+    if not mark:
+        die("Release 說明裡找不到「## 中文」段落，請先在 GitHub 頁面確認內容")
+    return head.rstrip("\n") + "\n\n" + notice + mark.lstrip("\n") + rest
+
+
+def cmd_update_terms(args) -> None:
+    """規約改版後，更新已公開 Release 的規約附件和說明。聲庫 zip 和雜湊值不變。"""
+    cfg, state = load()
+    if args.bank:
+        get_bank(cfg, args.bank)
+    banks = [args.bank] if args.bank else [b for b in cfg["voicebanks"] if state.get(b, {}).get("status") == "public"]
+    errors = terms_errors(cfg)
+    for bank_id in banks:
+        if state.get(bank_id, {}).get("status") != "public":
+            errors.append(f"{bank_id} 還沒有公開的 Release；發佈時會直接使用新版規約")
+        errors += [f"尚未填寫：{m}" for m in find_missing(cfg, bank_id)]
+    # 頁面上的規約連結指向 GitHub，所以倉庫必須先更新
+    branch = cfg["repo"]["branch"]
+    run("git", "fetch", "origin", branch)
+    if changed_files():
+        errors.append("有未 commit 的變更，請先 commit 並推送")
+    elif run("git", "rev-parse", "HEAD").stdout != run("git", "rev-parse", f"origin/{branch}").stdout:
+        errors.append(f"本地和遠端的 {branch} 不同，請先推送或 git pull --ff-only")
+    if not banks:
+        errors.append("沒有已公開的聲庫")
+    show("必須處理", list(dict.fromkeys(errors)))
+    if errors:
+        sys.exit(1)
+
+    version, plans = cfg["terms"]["version"], []
+    for bank_id in banks:
+        entry = state[bank_id]
+        r = run("gh", "release", "view", entry["tag"], "-R", gh_repo(cfg), "--json", "isDraft,body,assets")
+        live = json.loads(r.stdout)
+        if live["isDraft"]:
+            die(f"Release {entry['tag']} 是草稿，請改用 publish")
+        fixed = cfg["terms"].get("effective_date")
+        effective = str(fixed) if fixed and fixed != "auto" else max(str(entry["released_at"]), fmt(cfg["terms"].get("updated") or ""))
+        digests = {a["name"]: a.get("digest") for a in live["assets"]}
+        body = live["body"].replace("\r\n", "\n")
+
+        def outdated(effective: str, updated: bool) -> dict:
+            """和 Release 附件內容不同的規約檔案。"""
+            common, specific = terms_files(cfg, state, bank_id, entry, effective, updated)
+            files = {**common, **{bank_terms_asset(bank_id, name): text for name, text in specific.items()}}
+            return {name: text for name, text in files.items()
+                    if digests.get(name) != "sha256:" + hashlib.sha256(text.encode("utf-8")).hexdigest()}
+
+        # 發佈之後規約沒有再改過：zip 裡的就是最新版，不用加提示
+        if not TERMS_NOTICE_RE.search(body) and not outdated(package_effective(cfg, str(entry["released_at"])), False):
+            print(f"{bank_id}：Release 的規約已經是最新的 {version}")
+            continue
+        files = outdated(effective, True)
+        notes = updated_notes(body, version, effective)
+        if files or notes.strip() != body.strip():
+            plans.append((bank_id, entry["tag"], files, notes))
+        else:
+            print(f"{bank_id}：Release 的規約已經是最新的 {version}")
+    for bank_id, tag, files, _ in plans:
+        show(f"{tag}：更新說明，並換掉附件", list(files))
+    if not plans:
+        return
+    if args.dry_run:
+        print("--dry-run：沒有修改任何東西。")
+        return
+    if not args.yes:
+        try:
+            answer = input(f"這些頁面已經公開。確定把規約更新為 {version}？聲庫 zip 不會改變。[y/N] ")
+        except EOFError:
+            answer = ""
+        if answer.strip().lower() not in ("y", "yes"):
+            print("已取消，沒有修改任何東西。")
+            sys.exit(1)
+    for bank_id, tag, files, notes in plans:
+        with tempfile.TemporaryDirectory() as tmp:
+            for name, text in {**files, "NOTES.md": notes}.items():
+                (Path(tmp) / name).write_text(text, encoding="utf-8", newline="\n")
+            if files:
+                run("gh", "release", "upload", tag, *(str(Path(tmp) / name) for name in files), "--clobber", "-R", gh_repo(cfg))
+            run("gh", "release", "edit", tag, "--notes-file", str(Path(tmp) / "NOTES.md"), "-R", gh_repo(cfg))
+        print(f"已更新：{release_url(cfg, tag)}")
+
+
 # ---------------------------------------------------------------- main
 
 def cmd_new(args) -> None:
@@ -1499,6 +1635,11 @@ def main() -> None:
     r.add_argument("--allow-incomplete", action="store_true", help="還有未定參數時仍繼續")
     r.add_argument("--dry-run", action="store_true", help="只打包，不上傳")
     r.set_defaults(func=cmd_release)
+    t = sub.add_parser("update-terms", help="更新已公開 Release 的規約，不動聲庫 zip")
+    t.add_argument("bank", nargs="?", help="<藝人>/<聲庫>；省略時更新所有已公開的聲庫")
+    t.add_argument("--yes", action="store_true", help="不詢問，直接更新")
+    t.add_argument("--dry-run", action="store_true", help="只列出會更新的檔案，不上傳")
+    t.set_defaults(func=cmd_update_terms)
     args = p.parse_args()
     args.func(args)
 
