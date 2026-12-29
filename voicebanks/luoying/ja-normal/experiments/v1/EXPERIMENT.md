@@ -6,7 +6,7 @@
 | 程式版本 | DiffSinger `17d8140`、MakeDiffSinger `1edcd66`、GAME `69ba01d`、HubertFA `0d77172`（v0.0.6） |
 | 起點模型 | 無，從頭訓練 |
 | 成品 | `luoying_v1.zip`（acoustic 100k + variance 50k，529 MB） |
-| 狀態 | 訓練、匯出和打包都完成了，**尚未完成試唱評估** |
+| 狀態 | 測試完成 |
 
 ## 1. 資料
 

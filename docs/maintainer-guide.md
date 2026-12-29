@@ -117,7 +117,7 @@ py scripts/svsrel.py publish topa/ja-normal    # 一鍵發佈
 
 - 統計報告由 `experiments/<版本>/data/` 的 `segments.csv`、`pitch_distribution.csv` 和 `phoneme_distribution.csv` 自動產生；缺少時會提醒，並略過這份報告。
 - 分佈圖也會在發佈時由 CSV 自動產生，見[統計資料與分佈圖](#統計資料與分佈圖)。
-- Release 頁面的說明會自動產生中文、英文和日文版本。
+- Release 頁面的說明會自動產生中文、英文和日文版本，並直接顯示分佈圖。
 - 中途失敗時，修正問題後重新執行同一個指令即可。
 - 已公開的版本不會被覆寫；要修改內容，請改用新的版本號。
 - 只有一個聲庫時，可以省略 `topa/ja-normal`。

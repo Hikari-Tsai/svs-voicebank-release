@@ -29,7 +29,7 @@ voicebanks:
     phonemizer: DIFFS JA          # OpenUtau 要選的音素器，例如 DIFFS JA（日文）
     range: G3～D5                 # 建議音域，最低音～最高音，會顯示在安裝教學
     vocoder: 內建，不需另外安裝   # 聲碼器是否已內建，會顯示在安裝教學
-    status_note: 開發中（v1 尚未完成試唱評估）  # 目前狀態，會公開顯示；正式發佈前改掉「開發中」
+    status_note: 正式版  # 目前狀態，會公開顯示；正式發佈前改掉「開發中」
     rights_holder: 月洛櫻             # 權利人：藝人本人或經紀單位名稱
     license_period_region: 不限期（可依共通條款第 10 條終止） / 全世界   # 授權期間 / 地區
     credit: "Vocal：月洛櫻 SVS 聲庫（月洛櫻 v1 / DiffSinger）"  # 來源標示格式，使用者發表作品時要照這樣寫

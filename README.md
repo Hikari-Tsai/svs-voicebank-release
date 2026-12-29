@@ -43,7 +43,7 @@
 <!--auto:catalog-->
 | 聲庫名稱 | 聲庫 ID | 藝人 | 委託單位 | 語言 | 合成框架 | 版本 | 規約 | 狀態 |
 |---|---|---|---|---|---|---|---|---|
-| [月洛櫻](voicebanks/luoying/ja-normal/VOICEBANK.md) | `luoying/ja-normal` | 月洛櫻（luoying） | 月洛櫻/蕾兒娛樂 | ja | DiffSinger | v1 | [個別規約](voicebanks/luoying/ja-normal/TERMS.md) | 開發中（v1 尚未完成試唱評估）；**尚未提供下載** |
+| [月洛櫻](voicebanks/luoying/ja-normal/VOICEBANK.md) | `luoying/ja-normal` | 月洛櫻（luoying） | 月洛櫻/蕾兒娛樂 | ja | DiffSinger | v1 | [個別規約](voicebanks/luoying/ja-normal/TERMS.md) | 正式版；**尚未提供下載** |
 | [犬音多帕](voicebanks/topa/ja-normal/VOICEBANK.md) | `topa/ja-normal` | 多帕（topa） | 〈未定〉 | ja | DiffSinger | v2 | [個別規約](voicebanks/topa/ja-normal/TERMS.md) | 開發中（v2 尚未試唱評估）；**尚未提供下載** |
 <!--/auto:catalog-->
 
@@ -73,7 +73,7 @@
 - 製作政治、成人、仇恨、詐騙，或其他可能損害藝人名譽的內容。
 - 把聲庫、合成的歌聲或角色立繪用於 AI 訓練。
 
-**歡迎創作同人圖**：以聲庫角色為題材重新創作，非營利並免費公開的，不需申請。部分聲庫另有限制，請看該聲庫的個別規約。
+**歡迎創作同人圖**：以聲庫角色為題材重新創作，非營利並免費公開的，不需申請；個別規約允許平台收益的影片或直播，也可以使用。部分聲庫另有限制，請看該聲庫的個別規約。
 
 本倉庫不是開源專案，保留所有權利，詳見 [LICENSE](LICENSE) 和[第三方元件授權](THIRD_PARTY_LICENSES.md)。
 

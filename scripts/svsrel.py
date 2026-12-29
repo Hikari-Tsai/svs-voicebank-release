@@ -593,6 +593,15 @@ def has_stats(bank_id: str, version: str) -> bool:
     return all((stats_dir(bank_id, version) / "data" / name).exists() for name in STATS_CSV)
 
 
+def chart_links(cfg: dict, bank_id: str, version: str) -> list[str]:
+    """這個版本的分佈圖，以 Markdown 圖片表示。"""
+    exp = stats_dir(bank_id, version)
+    charts = [(title, exp / f"{key}_{version}.png") for key, title in STATS_CHARTS.items()]
+    charts += [(title, exp / name) for name, title in dataset_charts.CHART_FILES.items()]
+    return [f"![{title}]({blob_url(cfg, path.relative_to(ROOT).as_posix())}?raw=true)"
+            for title, path in charts if path.exists()]
+
+
 def stats_report(cfg: dict, bank_id: str, version: str) -> str:
     """用 experiments/<版本>/data 的 CSV 產生給使用者看的統計報告（STATS.md）。"""
     exp = stats_dir(bank_id, version)
@@ -607,6 +616,12 @@ def stats_report(cfg: dict, bank_id: str, version: str) -> str:
     segments, pitches, phonemes = (rows(name) for name in STATS_CSV)
     pitches = sorted(((int(r["midi"]), r["note"], int(r["total_notes"]), float(r["total_seconds"]))
                       for r in pitches if int(r["total_notes"])), key=lambda r: r[0])
+    # 有 pitch_hist.csv 時，秒數改用母音中音高穩定的時間，和音域分佈圖相同
+    voiced = (exp / "data" / "pitch_hist.csv").exists()
+    if voiced:
+        notes = {r[0]: r[2] for r in pitches}
+        pitches = sorted(((int(r["midi"]), r["note"], notes.get(int(r["midi"]), 0), float(r["seconds"]))
+                          for r in rows("pitch_hist.csv") if float(r["seconds"]) >= .1), key=lambda r: r[0])
     sung = sum(r[3] for r in pitches)
 
     def percentile(q: float) -> str:
@@ -621,6 +636,15 @@ def stats_report(cfg: dict, bank_id: str, version: str) -> str:
     counts = {r["phoneme"]: int(r["total_count"]) for r in phonemes}
     rare = [f"`{p}`" for p, n in counts.items() if n < 5]
     bank = get_bank(cfg, bank_id)
+    # 主要音域採用設定檔的建議音域，並算出涵蓋的比例；沒有設定時取 99% 的範圍
+    midi = {note: m for m, note, _, _ in pitches}
+    low, _, high_note = str(bank.get("range") or "").partition("～")
+    if low in midi and high_note in midi:
+        covered = sum(r[3] for r in pitches if midi[low] <= r[0] <= midi[high_note]) / sung
+        main_range = f"{low}～{high_note}（涵蓋 {covered:.0%} 的演唱時間）"
+    else:
+        main_range = f"{percentile(0.005)}～{percentile(0.995)}（涵蓋 99% 的演唱時間）"
+    silence = [p for p in counts if p in ("SP", "AP")]
     lines = [
         f"# 統計報告：{bank['display_name']} {version}", "",
         "這份報告說明聲庫使用了多少錄音、涵蓋哪些音高和發音，可以用來判斷哪些音域比較穩定。", "",
@@ -629,9 +653,11 @@ def stats_report(cfg: dict, bank_id: str, version: str) -> str:
         f"| 總時長 | {sum(lengths) / 3600:.2f} 小時 |",
         f"| 平均每句 | {sum(lengths) / len(lengths):.1f} 秒 |",
         f"| 音符數 | {sum(r[2] for r in pitches):,} 個 |",
-        f"| 主要音域 | {percentile(0.005)}～{percentile(0.995)}（涵蓋 99% 的演唱時間） |",
-        f"| 音素種類 | {len(counts)} 種（含靜音和換氣） |", "",
-        "## 音高分佈", "", "| 音域 | 音符數 | 演唱時間 | 佔比 |", "|---|---|---|---|",
+        f"| 主要音域 | {main_range} |",
+        f"| 錄音中出現的音素 | {len(counts) - len(silence)} 種（不含靜音和換氣） |", "",
+        "## 音高分佈", "",
+        *(["演唱時間只計入母音中音高穩定的部分，所以比實際演唱時間短，適合比較各音高的多寡；算法和下方的音域分佈圖相同。", ""] if voiced else []),
+        "| 音域 | 音符數 | 演唱時間 | 佔比 |", "|---|---|---|---|",
     ]
     for octave in sorted({r[0] // 12 for r in pitches}):
         part = [r for r in pitches if r[0] // 12 == octave]
@@ -649,15 +675,14 @@ def stats_report(cfg: dict, bank_id: str, version: str) -> str:
         if (exp / "data" / name).exists():
             none = [r[key] for r in rows(name) if r["group"] != "表外" and not int(r["count"])]
             lines += ["", f"錄音中沒有出現的{label}：{'、'.join(none)}。" if none else f"所有常用{label}都有出現。"]
-    charts = [(title, exp / f"{key}_{version}.png") for key, title in STATS_CHARTS.items()]
-    charts += [(title, exp / name) for name, title in dataset_charts.CHART_FILES.items()]
-    charts = [(title, path) for title, path in charts if path.exists()]
-    if charts:
+    if charts := chart_links(cfg, bank_id, version):
         lines += ["", "## 圖表", ""]
-        for title, path in charts:
-            lines += [f"![{title}]({url(path)}?raw=true)", ""]
+        if (exp / "data" / "phoneme_stats.csv").exists():
+            lines += ["音素分佈圖列出字典裡的所有音素，包括錄音中沒有出現的。", ""]
+        for chart in charts:
+            lines += [chart, ""]
     lines += ["", "## 原始資料", ""]
-    lines += [f"- [{name}]({url(exp / 'data' / name)})" for name in STATS_CSV]
+    lines += [f"- [{name}]({url(exp / 'data' / name)})" for name in (*STATS_CSV, *(["pitch_hist.csv"] if voiced else []))]
     if (exp / "EXPERIMENT.md").exists():
         lines.append(f"- [完整實驗紀錄]({url(exp / 'EXPERIMENT.md')})")
     lines += ["", "音高是由程式從錄音推算的，可能有少量誤判。", ""]
@@ -736,6 +761,14 @@ def release_notes(cfg: dict, bank_id: str, bank: dict, version: str, asset: str,
         extra = {"zh": [f"- **本聲庫另外規定**：{limits}"],
                  "en": ["- **Additional rule for this voicebank**: " + bank.get("extra_restrictions_en", "see the voicebank-specific terms.")],
                  "ja": ["- **このライブラリの追加規定**：" + bank.get("extra_restrictions_ja", "個別規約をご確認ください。")]}
+    charts = []
+    if stats:
+        charts = ["## 數據分佈 / Data distribution / データ分布", "",
+                  "錄音資料越多的音高和發音，通常唱得越穩定。<br>",
+                  "Pitches and sounds with more recorded data are usually more stable.<br>",
+                  "収録データが多い音高や発音ほど、安定して歌える傾向があります。", ""]
+        for chart in chart_links(cfg, bank_id, version):
+            charts += [chart, ""]
     artist = cfg["artists"][bank["artist"]]
     contact = fmt(artist.get("contact")).split("（")[0]  # 括號裡的身分只用於中文文件
     links = [f"- 聯絡窗口 / Contact / お問い合わせ：{contact}"]
@@ -760,7 +793,7 @@ def release_notes(cfg: dict, bank_id: str, bank: dict, version: str, asset: str,
         "## 中文",
         "",
         f"「{name}」是由真實藝人授權製作的{zh}歌聲合成聲庫。輸入旋律和歌詞，它就會唱出來。"
-        "**個人非商業使用免費，不需申請。**" + free["zh"],
+        "**個人非商業使用免費，不需申請**。" + free["zh"],
         "",
         "### 安裝",
         "",
@@ -802,7 +835,7 @@ def release_notes(cfg: dict, bank_id: str, bank: dict, version: str, asset: str,
         "## 日本語",
         "",
         f"「{name}」は、実在のアーティストの許諾を得て制作された{ja}の歌声合成ライブラリです。"
-        "メロディーと歌詞を入力すると歌います。**個人の非商用利用は無料で、申請は不要です。**" + free["ja"],
+        "メロディーと歌詞を入力すると歌います。**個人の非商用利用は無料で、申請は不要です**。" + free["ja"],
         "",
         "### インストール",
         "",
@@ -818,6 +851,7 @@ def release_notes(cfg: dict, bank_id: str, bank: dict, version: str, asset: str,
         f"- {other['ja']}、および法人・団体による利用は、規約に従って事前に許可を得てください。",
         *extra["ja"],
         "",
+        *charts,
         "---",
         "",
         "**來源標示 / Credit / クレジット表記**",

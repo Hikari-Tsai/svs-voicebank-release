@@ -29,7 +29,7 @@
 
 | 版本 | acoustic | variance | 發佈日期 | 狀態 | 紀錄 |
 |---|---|---|---|---|---|
-| v1 | 100k | 50k | <!--v:bank.release_date-->未發佈<!--/v--> | <!--v:bank.status_note-->開發中（v1 尚未完成試唱評估）<!--/v--> | [experiments/v1/EXPERIMENT.md](experiments/v1/EXPERIMENT.md)；聲庫包 `luoying_v1.zip` <!--v:bank.availability_text-->尚未提供下載<!--/v-->（不在本倉庫內，雜湊值見 [`v1/checksums.sha256`](v1/checksums.sha256)） |
+| v1 | 100k | 50k | <!--v:bank.release_date-->未發佈<!--/v--> | <!--v:bank.status_note-->正式版<!--/v--> | [experiments/v1/EXPERIMENT.md](experiments/v1/EXPERIMENT.md)；聲庫包 `luoying_v1.zip` <!--v:bank.availability_text-->尚未提供下載<!--/v-->（不在本倉庫內，雜湊值見 [`v1/checksums.sha256`](v1/checksums.sha256)） |
 
 各版本差異見 [CHANGELOG.md](CHANGELOG.md)。
 

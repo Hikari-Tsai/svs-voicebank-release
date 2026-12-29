@@ -22,13 +22,13 @@ repo:                             # 倉庫資訊
 
 # 共通條款（TERMS_OF_USE.md）
 terms:                            # 共通條款的參數
-  version: v1.3                   # 規約版本；修改共通條款時一併更新
+  version: v1.4                   # 規約版本；修改共通條款時一併更新
   effective_date: auto            # auto = 以各聲庫在 GitHub 公開發佈的日期為生效日；也可以填固定日期 YYYY-MM-DD
   takedown_days: 7                # 第 9 條：收到下架通知後的處理期限（日）
-  post_termination: 可以保留，但不得再修改或用於新的商業用途   # 第 10 條第 3 項
+  post_termination: 可以保留，個別規約允許的平台收益也可以繼續取得，但不得再修改或用於新的商業用途   # 第 10 條第 3 項
   governing_law: 中華民國         # 準據法
   court: 臺灣臺北地方法院         # 第一審管轄法院
-  legal_reviewed: false           # 法務審閱完成後改成 true
+  legal_reviewed: true           # 法務審閱完成後改成 true
 
 # 個別規約「使用範圍」表的項目與預設值（所有聲庫共用）
 scope_template:
