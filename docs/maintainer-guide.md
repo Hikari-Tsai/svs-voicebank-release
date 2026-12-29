@@ -168,7 +168,7 @@ diffsinger-autopipe 的 `dataset_stats.py` 產生的 `pitch_hist.csv`、`phoneme
 
 ## 介紹網頁
 
-網頁放在 [`site/`](../site/)，是純靜態的 HTML、CSS 和 JavaScript，內容有中、英、日三種語言。推送到 `main` 後，GitHub Actions 會自動更新線上的網頁。
+線上網址：<https://hikari-tsai.github.io/svs-voicebank-release/>。網頁放在 [`site/`](../site/)，是純靜態的 HTML、CSS 和 JavaScript，內容有中、英、日三種語言，切換語言完全在瀏覽器裡進行，不會重新載入頁面。推送到 `main` 後，GitHub Actions 會自動更新線上的網頁。
 
 **發佈新聲庫時不用另外處理網頁**，`publish` 會自動更新並推送：
 

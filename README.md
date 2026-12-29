@@ -10,6 +10,8 @@
 
 這裡收錄**真實藝人授權製作的歌聲合成聲庫**：認識每個聲庫、查看使用規約，並取得安裝說明。
 
+🌐 **[前往介紹網頁](https://hikari-tsai.github.io/svs-voicebank-release/)**（[English](https://hikari-tsai.github.io/svs-voicebank-release/?lang=en)｜[日本語](https://hikari-tsai.github.io/svs-voicebank-release/?lang=ja)）
+
 > [!IMPORTANT]
 > 本倉庫收錄的所有聲庫，皆為**藝人本人或其經紀單位正式委託**製作，
 > 具有書面授權，**並非同人創作或二次創作**。

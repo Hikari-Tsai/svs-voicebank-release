@@ -8,11 +8,11 @@ const link = (url, text) => `<a href="${esc(url)}">${esc(text)}</a>`;
 
 /* ---- 文字：中文寫在 index.html，這裡放英文、日文，以及由程式組出的句子 ---- */
 const T = {
-zh: {play:'播放', stop:'停止', pause:'暫停動畫', resume:'播放動畫', menu:'網站選單', rollName:'可以點選的鋼琴捲簾', singer:'歌手名稱', phonemizer:'音素器', lang:'演唱語言', range:'建議音域', version:'版本',
+zh: {play:'播放', stop:'停止', pause:'暫停動畫', resume:'播放動畫', title:'SVS Voicebank Release｜免費歌聲合成聲庫', menu:'網站選單', rollName:'可以點選的鋼琴捲簾', singer:'歌手名稱', phonemizer:'音素器', lang:'演唱語言', range:'建議音域', version:'版本',
   by:a=>`聲音提供：${a}`, go:'前往下載頁', soon:'製作中，尚未提供下載', agree:'下載前，請先在 Release 頁面閱讀並同意規約。', limit:'本聲庫另外規定：', terms:'個別規約', more:'詳細介紹',
   chart:'錄音資料的音高分佈', tip:(n,s)=>`${n}：${s} 秒`, tipNone:'點長條可以聽音高', art:(b,o)=>`「${b}」立繪的著作權屬於${o}。© ${o}`, none:'尚未公布', site:'官方網頁', none2:'目前還沒有聲庫。',
   license:'LICENSE', common:'聲庫使用規約', guide:'安裝教學', third:'第三方元件授權（中文）', releases:'所有版本'},
-en: {play:'Play', stop:'Stop', pause:'Pause animations', resume:'Play animations', menu:'Site menu', rollName:'Piano roll you can edit', singer:'Singer name', phonemizer:'Phonemizer', lang:'Sings in', range:'Recommended range', version:'Version',
+en: {play:'Play', stop:'Stop', pause:'Pause animations', resume:'Play animations', title:'SVS Voicebank Release | Free singing voicebanks', menu:'Site menu', rollName:'Piano roll you can edit', singer:'Singer name', phonemizer:'Phonemizer', lang:'Sings in', range:'Recommended range', version:'Version',
   by:a=>`Voice provided by ${a}`, go:'Go to the download page', soon:'In production, not available yet', agree:'Please read and agree to the terms on the Release page before downloading.', limit:'Additional rule for this voicebank: ', terms:'Voicebank-specific terms', more:'Details (in Chinese)',
   chart:'Recorded data by pitch', tip:(n,s)=>`${n}: ${s} s`, tipNone:'Select a bar to hear the pitch', art:(b,o)=>`Copyright in the illustration of "${b}" belongs to ${o}. © ${o}`, none:'To be announced', site:'Official website', none2:'There are no voicebanks yet.',
   license:'LICENSE', common:'Terms of Use', guide:'Installation guide', third:'Third-party licenses (in Chinese)', releases:'All releases',
@@ -33,7 +33,7 @@ en: {play:'Play', stop:'Stop', pause:'Pause animations', resume:'Play animations
   fan:'Fan art is welcome. Newly created, non-profit works based on a voicebank character that are published for free need no application. Some voicebanks have additional limits, so check the voicebank-specific terms.',
   contactH:'For licensing and reports, contact the artist\'s team', contactP:'For commercial licensing, use by companies or organizations, and reports of unauthorized distribution or infringement, contact the artist\'s management team or company.',
   foot:'This page is a summary. If it differs from the terms, the Traditional Chinese version of the terms prevails. This is not an open source project. All rights reserved.'},
-ja: {play:'再生', stop:'停止', pause:'アニメーションを停止', resume:'アニメーションを再生', menu:'サイトメニュー', rollName:'編集できるピアノロール', singer:'シンガー名', phonemizer:'音素器', lang:'歌唱言語', range:'推奨音域', version:'バージョン',
+ja: {play:'再生', stop:'停止', pause:'アニメーションを停止', resume:'アニメーションを再生', title:'SVS Voicebank Release｜無料の歌声合成ライブラリ', menu:'サイトメニュー', rollName:'編集できるピアノロール', singer:'シンガー名', phonemizer:'音素器', lang:'歌唱言語', range:'推奨音域', version:'バージョン',
   by:a=>`音声提供：${a}`, go:'ダウンロードページへ', soon:'制作中（未公開）', agree:'ダウンロードの前に、Release ページで規約を読み、同意してください。', limit:'このライブラリの追加規定：', terms:'個別規約', more:'詳しい紹介（中国語）',
   chart:'収録データの音高分布', tip:(n,s)=>`${n}：${s} 秒`, tipNone:'バーを押すと音高を確認できます', art:(b,o)=>`「${b}」の立ち絵の著作権は${o}に帰属します。© ${o}`, none:'未公表', site:'公式サイト', none2:'ライブラリはまだありません。',
   license:'LICENSE', common:'利用規約', guide:'インストール方法', third:'第三者コンポーネントのライセンス（中国語）', releases:'すべてのバージョン',
@@ -158,7 +158,7 @@ function setLang(l) {
   lang = l; t = T[l]; document.documentElement.lang = {zh: 'zh-Hant', en: 'en', ja: 'ja'}[l];
   for (const e of L) e.textContent = t[e.dataset.t] ?? T.zh[e.dataset.t];
   for (const b of $$('[data-lang]')) b.setAttribute('aria-pressed', b.dataset.lang === l);
-  $('.top nav').setAttribute('aria-label', t.menu); svg.setAttribute('aria-label', t.rollName);
+  document.title = t.title; $('.top nav').setAttribute('aria-label', t.menu); svg.setAttribute('aria-label', t.rollName);
   const d = docs(), row = (...k) => k.map(x => link(d[x], t[x])).join('');
   $('#license').href = d.license; $('#termsLinks').innerHTML = row('common', 'license'); $('#installLinks').innerHTML = row('guide'); $('#footLinks').innerHTML = row('license', 'common', 'guide', 'third', 'releases');
   $('#play').textContent = playing ? t.stop : t.play; $('#motion').textContent = still ? t.resume : t.pause;
