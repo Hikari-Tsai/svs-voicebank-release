@@ -25,6 +25,11 @@
 | 委託單位 / 合約編號 | <!--v:artist.commissioner-->〈未定〉<!--/v--> / <!--v:artist.contract_id-->〈未定〉<!--/v--> |
 | 授權期間 / 地區 | <!--v:bank.license_period_region-->〈未定〉<!--/v--> |
 
+## 技術規格
+
+<!--auto:specs-->
+<!--/auto:specs-->
+
 ## 版本
 
 | 版本 | acoustic | variance | 發佈日期 | 狀態 | 紀錄 |

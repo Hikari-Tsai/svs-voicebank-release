@@ -363,7 +363,86 @@ def block_install_notice(md: Path, cfg: dict, state: dict, ctx: dict) -> str:
     return INSTALL_TEXT[guide_lang(md)]["open" if any_public(cfg, state) else "closed"]
 
 
+# 技術規格（artist.yaml 的 specs）：聲庫說明頁和網站共用。順序就是顯示順序。
+SPEC_LABELS = {
+    "encoder": ("編碼器（層數 × 寬度）", "Encoder (layers × width)", "エンコーダー（層数 × 幅）"),
+    "acoustic_backbone": ("Acoustic 主幹（層數 × 寬度）", "Acoustic backbone (layers × width)", "Acoustic バックボーン（層数 × 幅）"),
+    "pitch_backbone": ("Pitch 主幹（層數 × 寬度）", "Pitch backbone (layers × width)", "Pitch バックボーン（層数 × 幅）"),
+    "duration_predictor": ("音長預測", "Duration predictor", "音素長の予測"),
+    "phonemes": ("音素數", "Phonemes", "音素数"),
+    "merged_phoneme_groups": ("合併的音素", "Merged phonemes", "統合した音素"),
+    "vocoder": ("聲碼器", "Vocoder", "ボコーダー"),
+    "pitch_shift_range": ("訓練移調範圍", "Pitch shift range in training", "学習時の移調範囲"),
+    "acoustic_params": ("Acoustic 參數量", "Acoustic parameters", "Acoustic パラメーター数"),
+    "variance_params": ("Variance 參數量", "Variance parameters", "Variance パラメーター数"),
+    "training_steps": ("訓練步數（Acoustic / Variance）", "Training steps (acoustic / variance)", "学習ステップ数（Acoustic / Variance）"),
+    "audio": ("取樣率 / 梅爾頻帶數", "Sample rate / mel bands", "サンプリング周波数 / メルバンド数"),
+}
+DURATION_TYPES = {"attn": ("注意力式", "attention", "アテンション"), "fs2": ("卷積式", "convolutional", "畳み込み")}
+
+
+def spec_rows(bank: dict, lang: str) -> list[list[str]]:
+    """技術規格的 [項目, 內容]；沒有填的項目不列出。"""
+    i, specs, rows = ("zh", "en", "ja").index(lang), bank.get("specs") or {}, []
+    for key, labels in SPEC_LABELS.items():
+        value = specs.get(key)
+        if value is None:
+            continue
+        text = str(value)
+        if key == "duration_predictor" and text in DURATION_TYPES:
+            text = (f"{DURATION_TYPES[text][i]} ({text})" if lang == "en" else f"{DURATION_TYPES[text][i]}（{text}）")
+        elif key == "merged_phoneme_groups":
+            text = ("無", "None", "なし")[i] if value == 0 else (f"{value} 組", f"{value} group{'s' if value != 1 else ''}", f"{value} 組")[i]
+        elif key == "pitch_shift_range":
+            text += (" 半音", " semitones", " 半音")[i]
+        rows.append([labels[i], text])
+    return rows
+
+
+def block_specs(md: Path, cfg: dict, state: dict, ctx: dict) -> str:
+    rows = spec_rows(ctx["bank"], "zh")
+    if not rows:
+        return "尚未提供。\n"
+    return "\n".join([f"| 項目 | {fmt(ctx['bank']['version'])} |", "|---|---|", *(f"| {k} | {v} |" for k, v in rows)]) + "\n"
+
+
+def package_specs(source: Path) -> dict:
+    """從聲庫包的 dsconfig.yaml 和音素表讀出能確認的規格；讀不到的項目不列出。"""
+    with zipfile.ZipFile(source) as z:
+        configs = [n for n in z.namelist() if PurePosixPath(n).name == "dsconfig.yaml"]
+        if not configs:
+            return {}
+        path = min(configs, key=lambda n: len(PurePosixPath(n).parts))
+        conf, found = yaml.safe_load(z.read(path).decode("utf-8")) or {}, {}
+        table = str(PurePosixPath(path).parent / str(conf.get("phonemes")))
+        if table.endswith(".json") and table in z.namelist():
+            ids = list(json.loads(z.read(table)).values())
+            found = {"phonemes": len(ids), "merged_phoneme_groups": sum(ids.count(i) > 1 for i in set(ids))}
+    if conf.get("hidden_size"):
+        found["encoder"] = conf["hidden_size"]
+    if m := re.fullmatch(r"(.+?)_[\d.]+k_.*_([\d.]+)", str(conf.get("vocoder"))):
+        found["vocoder"] = f"{m[1]} {m[2]}"
+    if shift := ((conf.get("augmentation_args") or {}).get("random_pitch_shifting") or {}).get("range"):
+        found["pitch_shift_range"] = f"{shift[0]:+g} ~ {shift[1]:+g}"
+    if conf.get("sample_rate") and conf.get("num_mel_bins"):
+        found["audio"] = f"{conf['sample_rate'] / 1000:g} kHz / {conf['num_mel_bins']}"
+    return found
+
+
+def spec_errors(bank_id: str, bank: dict, source: Path) -> list[str]:
+    """填寫的技術規格和聲庫包的實際內容不一致的項目。"""
+    specs, errors = bank.get("specs") or {}, []
+    for key, actual in package_specs(source).items():
+        written = specs.get(key)
+        same = str(written).split("×")[-1].strip() == str(actual) if key == "encoder" else str(written) == str(actual)
+        if written is not None and not same:
+            what = f"寬度 {actual}" if key == "encoder" else f"「{actual}」"
+            errors.append(f"{artist_config(bank_id)}：{bank_id.split('/', 1)[1]}.specs.{key} 寫「{written}」，但聲庫包是{what}")
+    return errors
+
+
 BLOCKS = {
+    "specs": block_specs,
     "readme-notice": block_readme_notice,
     "install-notice": block_install_notice,
     "catalog": block_catalog,
@@ -582,6 +661,7 @@ def sync_site(cfg: dict, state: dict) -> list[str]:
             "terms": {lang: blob_url(cfg, f"voicebanks/{bank_id}/{name}") for lang, name in BANK_TERMS.items()},
             "restrictions": None if limits in (None, "無") else {
                 "zh": limits, "en": bank.get("extra_restrictions_en") or limits, "ja": bank.get("extra_restrictions_ja") or limits},
+            "specs": {lang: spec_rows(bank, lang) for lang in ("zh", "en", "ja")} if spec_rows(bank, "zh") else None,
             "usage": {key: usage_status((bank.get("scope") or {}).get(key)) for key in SITE_USAGES},
             "credit": {"text": bank.get("credit"), "note": None if bank.get("credit_note") in (None, "無") else {
                 lang: bank.get("credit_note" + ext) or bank["credit_note"] for lang, ext in (("zh", ""), ("en", "_en"), ("ja", "_ja"))}},
@@ -765,6 +845,8 @@ def check_files(cfg: dict, bank_id: str) -> list[str]:
         errors.append("交付原檔超過 GitHub Release 單檔上限 2 GiB")
     elif (bdir / version / "checksums.sha256").exists():
         errors += checksum_errors(bdir / version)
+    if source.exists():
+        errors += spec_errors(bank_id, bank, source)
     changelog = bdir / "CHANGELOG.md"
     text = changelog.read_text(encoding="utf-8") if changelog.exists() else ""
     if not re.search(rf"^## {re.escape(version)}(?![\w.])", text, re.M):
@@ -787,6 +869,9 @@ def find_warnings(cfg: dict, bank_id: str) -> list[str]:
     portrait, source = get_bank(cfg, bank_id).get("image_portrait"), bank_dir(bank_id) / get_bank(cfg, bank_id)["release"]["source"]
     if portrait and source.exists() and not portrait_member(source, portrait):
         warnings.append(f"聲庫包裡找不到立繪 {portrait}，網頁不會顯示立繪；請確認 image_portrait")
+    specs = get_bank(cfg, bank_id).get("specs") or {}
+    if empty := [key for key in SPEC_LABELS if specs.get(key) is None]:
+        warnings.append(f"技術規格 specs 還沒填：{'、'.join(empty)}，說明頁和網站不會顯示這些項目")
     note = str(get_bank(cfg, bank_id).get("status_note") or "")
     if "開發中" in note or "尚未" in note:
         warnings.append(f"status_note 仍是「{note}」，公開後文件會照樣顯示")

@@ -62,6 +62,19 @@ voicebanks:
       speech: 不允許              # 語音、對話、旁白等非歌唱用途
       artist_name: 只能用於標示來源  # 使用藝人姓名宣傳作品
       controversial: 不允許       # 政治、宗教和其他爭議性用途
+    specs:                        # 技術規格：顯示在聲庫說明頁和網站；null 不會顯示。check 會和聲庫包核對
+      encoder: 4 × 384                          # 編碼器：層數 × 寬度（enc_layers × hidden_size）
+      acoustic_backbone: lynxnet2, 6 × 1024     # Acoustic 主幹：類型, 層數 × 寬度
+      pitch_backbone: lynxnet2, 6 × 512         # Pitch 主幹：類型, 層數 × 寬度
+      duration_predictor: attn                  # 音長預測：attn = 注意力式，fs2 = 卷積式
+      phonemes: 64                              # 音素表的音素數，不含空白填充
+      merged_phoneme_groups: 0                  # 合併的音素組數；沒有合併時寫 0
+      vocoder: pc_nsf_hifigan 2025.02           # 聲庫包附的聲碼器：名稱 版本
+      pitch_shift_range: -5 ~ +5                # 訓練時的移調範圍（半音）
+      acoustic_params: 69.1M                    # Acoustic 模型的參數量
+      variance_params: 26.9M                    # Variance 模型的參數量
+      training_steps: 100k / 80k                # 聲庫包採用的訓練步數：acoustic / variance
+      audio: 44.1 kHz / 128                     # 取樣率 / 梅爾頻帶數
     release:                      # 發佈設定：出新版本時修改這一段
       version: v2           # 版本號，要和 CHANGELOG.md 的段落、版本資料夾同名
       source: v2/release/colamoon_v2.zip  # 交付原檔（相對於聲庫資料夾）

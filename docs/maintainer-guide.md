@@ -185,6 +185,10 @@ diffsinger-autopipe 的 `dataset_stats.py` 產生的 `pitch_hist.csv`、`phoneme
 
 - 下載按鈕一律連到 Release 頁面，不直接連到 zip，讓使用者先看到規約。
 - **立繪在聲庫正式公開後才會放上網頁**；尚未公開的聲庫只顯示名稱和基本資料。
+- **技術規格**寫在 `artist.yaml` 的 `specs`，`sync` 會產生聲庫說明頁的表格和網站上收合的「技術規格」（中、英、日）。寫 `null` 的項目不會顯示。
+  - 主幹、音長預測、參數量和訓練步數，請查訓練資料夾 `checkpoints/<模型>/config.yaml` 和模型檔。
+  - 編碼器寬度、音素數、合併的音素、聲碼器、移調範圍、取樣率和頻帶數，`check` 會和聲庫包核對，不一致就不能發佈。
+  - 出新版本時記得一起更新。
 - **每個聲庫的用途標示**（非商業作品、平台收益、商業發行）由發佈程式從 `artist.yaml` 的 `scope` 判斷：「允許…」顯示「可以」，「需…同意」或「需…授權」顯示「需取得授權」，「不允許」顯示「不可以」。看不出來的寫法，`check` 會提醒，也不能發佈。
 - 規約內容有變時，記得檢查網頁上的〈使用規則〉和 `site/uses.js` 是否也要修改。
 - 字體從 Google Fonts 載入，都採用 SIL Open Font License：中文是昭源環方（Chiron GoRound TC），日文是 Zen Maru Gothic，英文是 Fredoka 和 Nunito。只會載入目前語言需要的中文或日文字體，設定在 `site/index.html` 開頭。

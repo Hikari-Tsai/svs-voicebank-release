@@ -115,6 +115,11 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--star);curso
 .usage strong{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:700}
 .usage svg{flex:none;fill:none;stroke:currentColor;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
 .usage .yes strong{color:#14663f}.usage .ask strong{color:#8a4b00}.usage .no strong{color:var(--berry)}
+.specs{margin-top:20px;border-block:2px solid #1d173822}
+.specs summary{padding:10px 0;font-weight:700;cursor:pointer}
+.specs dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 24px;margin:4px 0 18px;font-size:15px}
+.specs dt{font-size:14px;line-height:1.45;color:#33466b}.specs dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.bank:has(.specs[open]){align-items:start}
 .range{margin-top:28px}
 .range p{font-size:15px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px}
 .range output{font-weight:700;color:var(--berry)}

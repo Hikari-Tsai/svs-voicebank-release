@@ -24,6 +24,158 @@ window.VOICEBANKS = [
       "ja": "https://github.com/Hikari-Tsai/svs-voicebank-release/blob/main/voicebanks/colamoon/zh-normal/TERMS.ja.md"
     },
     "restrictions": null,
+    "specs": {
+      "zh": [
+        [
+          "編碼器（層數 × 寬度）",
+          "4 × 384"
+        ],
+        [
+          "Acoustic 主幹（層數 × 寬度）",
+          "lynxnet2, 6 × 1024"
+        ],
+        [
+          "Pitch 主幹（層數 × 寬度）",
+          "lynxnet2, 6 × 512"
+        ],
+        [
+          "音長預測",
+          "注意力式（attn）"
+        ],
+        [
+          "音素數",
+          "64"
+        ],
+        [
+          "合併的音素",
+          "無"
+        ],
+        [
+          "聲碼器",
+          "pc_nsf_hifigan 2025.02"
+        ],
+        [
+          "訓練移調範圍",
+          "-5 ~ +5 半音"
+        ],
+        [
+          "Acoustic 參數量",
+          "69.1M"
+        ],
+        [
+          "Variance 參數量",
+          "26.9M"
+        ],
+        [
+          "訓練步數（Acoustic / Variance）",
+          "100k / 80k"
+        ],
+        [
+          "取樣率 / 梅爾頻帶數",
+          "44.1 kHz / 128"
+        ]
+      ],
+      "en": [
+        [
+          "Encoder (layers × width)",
+          "4 × 384"
+        ],
+        [
+          "Acoustic backbone (layers × width)",
+          "lynxnet2, 6 × 1024"
+        ],
+        [
+          "Pitch backbone (layers × width)",
+          "lynxnet2, 6 × 512"
+        ],
+        [
+          "Duration predictor",
+          "attention (attn)"
+        ],
+        [
+          "Phonemes",
+          "64"
+        ],
+        [
+          "Merged phonemes",
+          "None"
+        ],
+        [
+          "Vocoder",
+          "pc_nsf_hifigan 2025.02"
+        ],
+        [
+          "Pitch shift range in training",
+          "-5 ~ +5 semitones"
+        ],
+        [
+          "Acoustic parameters",
+          "69.1M"
+        ],
+        [
+          "Variance parameters",
+          "26.9M"
+        ],
+        [
+          "Training steps (acoustic / variance)",
+          "100k / 80k"
+        ],
+        [
+          "Sample rate / mel bands",
+          "44.1 kHz / 128"
+        ]
+      ],
+      "ja": [
+        [
+          "エンコーダー（層数 × 幅）",
+          "4 × 384"
+        ],
+        [
+          "Acoustic バックボーン（層数 × 幅）",
+          "lynxnet2, 6 × 1024"
+        ],
+        [
+          "Pitch バックボーン（層数 × 幅）",
+          "lynxnet2, 6 × 512"
+        ],
+        [
+          "音素長の予測",
+          "アテンション（attn）"
+        ],
+        [
+          "音素数",
+          "64"
+        ],
+        [
+          "統合した音素",
+          "なし"
+        ],
+        [
+          "ボコーダー",
+          "pc_nsf_hifigan 2025.02"
+        ],
+        [
+          "学習時の移調範囲",
+          "-5 ~ +5 半音"
+        ],
+        [
+          "Acoustic パラメーター数",
+          "69.1M"
+        ],
+        [
+          "Variance パラメーター数",
+          "26.9M"
+        ],
+        [
+          "学習ステップ数（Acoustic / Variance）",
+          "100k / 80k"
+        ],
+        [
+          "サンプリング周波数 / メルバンド数",
+          "44.1 kHz / 128"
+        ]
+      ]
+    },
     "usage": {
       "non_commercial": "yes",
       "platform_revenue": "yes",
@@ -100,6 +252,158 @@ window.VOICEBANKS = [
       "zh": "禁止將角色立繪作為素材用於 AI 訓練及二改創作。",
       "en": "Using the character illustrations as material for AI training or for modified derivative works is prohibited.",
       "ja": "キャラクターの立ち絵を素材として、AI 学習や改変による創作に使用することは禁止です。"
+    },
+    "specs": {
+      "zh": [
+        [
+          "編碼器（層數 × 寬度）",
+          "4 × 384"
+        ],
+        [
+          "Acoustic 主幹（層數 × 寬度）",
+          "lynxnet2, 6 × 1024"
+        ],
+        [
+          "Pitch 主幹（層數 × 寬度）",
+          "lynxnet2, 6 × 512"
+        ],
+        [
+          "音長預測",
+          "注意力式（attn）"
+        ],
+        [
+          "音素數",
+          "42"
+        ],
+        [
+          "合併的音素",
+          "7 組"
+        ],
+        [
+          "聲碼器",
+          "pc_nsf_hifigan 2025.02"
+        ],
+        [
+          "訓練移調範圍",
+          "-5 ~ +5 半音"
+        ],
+        [
+          "Acoustic 參數量",
+          "69.1M"
+        ],
+        [
+          "Variance 參數量",
+          "26.9M"
+        ],
+        [
+          "訓練步數（Acoustic / Variance）",
+          "100k / 50k"
+        ],
+        [
+          "取樣率 / 梅爾頻帶數",
+          "44.1 kHz / 128"
+        ]
+      ],
+      "en": [
+        [
+          "Encoder (layers × width)",
+          "4 × 384"
+        ],
+        [
+          "Acoustic backbone (layers × width)",
+          "lynxnet2, 6 × 1024"
+        ],
+        [
+          "Pitch backbone (layers × width)",
+          "lynxnet2, 6 × 512"
+        ],
+        [
+          "Duration predictor",
+          "attention (attn)"
+        ],
+        [
+          "Phonemes",
+          "42"
+        ],
+        [
+          "Merged phonemes",
+          "7 groups"
+        ],
+        [
+          "Vocoder",
+          "pc_nsf_hifigan 2025.02"
+        ],
+        [
+          "Pitch shift range in training",
+          "-5 ~ +5 semitones"
+        ],
+        [
+          "Acoustic parameters",
+          "69.1M"
+        ],
+        [
+          "Variance parameters",
+          "26.9M"
+        ],
+        [
+          "Training steps (acoustic / variance)",
+          "100k / 50k"
+        ],
+        [
+          "Sample rate / mel bands",
+          "44.1 kHz / 128"
+        ]
+      ],
+      "ja": [
+        [
+          "エンコーダー（層数 × 幅）",
+          "4 × 384"
+        ],
+        [
+          "Acoustic バックボーン（層数 × 幅）",
+          "lynxnet2, 6 × 1024"
+        ],
+        [
+          "Pitch バックボーン（層数 × 幅）",
+          "lynxnet2, 6 × 512"
+        ],
+        [
+          "音素長の予測",
+          "アテンション（attn）"
+        ],
+        [
+          "音素数",
+          "42"
+        ],
+        [
+          "統合した音素",
+          "7 組"
+        ],
+        [
+          "ボコーダー",
+          "pc_nsf_hifigan 2025.02"
+        ],
+        [
+          "学習時の移調範囲",
+          "-5 ~ +5 半音"
+        ],
+        [
+          "Acoustic パラメーター数",
+          "69.1M"
+        ],
+        [
+          "Variance パラメーター数",
+          "26.9M"
+        ],
+        [
+          "学習ステップ数（Acoustic / Variance）",
+          "100k / 50k"
+        ],
+        [
+          "サンプリング周波数 / メルバンド数",
+          "44.1 kHz / 128"
+        ]
+      ]
     },
     "usage": {
       "non_commercial": "yes",
@@ -178,6 +482,158 @@ window.VOICEBANKS = [
       "ja": "https://github.com/Hikari-Tsai/svs-voicebank-release/blob/main/voicebanks/topa/ja-normal/TERMS.ja.md"
     },
     "restrictions": null,
+    "specs": {
+      "zh": [
+        [
+          "編碼器（層數 × 寬度）",
+          "4 × 256"
+        ],
+        [
+          "Acoustic 主幹（層數 × 寬度）",
+          "lynxnet, 6 × 1024"
+        ],
+        [
+          "Pitch 主幹（層數 × 寬度）",
+          "wavenet, 20 × 256"
+        ],
+        [
+          "音長預測",
+          "卷積式（fs2）"
+        ],
+        [
+          "音素數",
+          "42"
+        ],
+        [
+          "合併的音素",
+          "無"
+        ],
+        [
+          "聲碼器",
+          "pc_nsf_hifigan 2025.02"
+        ],
+        [
+          "訓練移調範圍",
+          "-7 ~ +12 半音"
+        ],
+        [
+          "Acoustic 參數量",
+          "74.9M"
+        ],
+        [
+          "Variance 參數量",
+          "25.3M"
+        ],
+        [
+          "訓練步數（Acoustic / Variance）",
+          "60k / 60k"
+        ],
+        [
+          "取樣率 / 梅爾頻帶數",
+          "44.1 kHz / 128"
+        ]
+      ],
+      "en": [
+        [
+          "Encoder (layers × width)",
+          "4 × 256"
+        ],
+        [
+          "Acoustic backbone (layers × width)",
+          "lynxnet, 6 × 1024"
+        ],
+        [
+          "Pitch backbone (layers × width)",
+          "wavenet, 20 × 256"
+        ],
+        [
+          "Duration predictor",
+          "convolutional (fs2)"
+        ],
+        [
+          "Phonemes",
+          "42"
+        ],
+        [
+          "Merged phonemes",
+          "None"
+        ],
+        [
+          "Vocoder",
+          "pc_nsf_hifigan 2025.02"
+        ],
+        [
+          "Pitch shift range in training",
+          "-7 ~ +12 semitones"
+        ],
+        [
+          "Acoustic parameters",
+          "74.9M"
+        ],
+        [
+          "Variance parameters",
+          "25.3M"
+        ],
+        [
+          "Training steps (acoustic / variance)",
+          "60k / 60k"
+        ],
+        [
+          "Sample rate / mel bands",
+          "44.1 kHz / 128"
+        ]
+      ],
+      "ja": [
+        [
+          "エンコーダー（層数 × 幅）",
+          "4 × 256"
+        ],
+        [
+          "Acoustic バックボーン（層数 × 幅）",
+          "lynxnet, 6 × 1024"
+        ],
+        [
+          "Pitch バックボーン（層数 × 幅）",
+          "wavenet, 20 × 256"
+        ],
+        [
+          "音素長の予測",
+          "畳み込み（fs2）"
+        ],
+        [
+          "音素数",
+          "42"
+        ],
+        [
+          "統合した音素",
+          "なし"
+        ],
+        [
+          "ボコーダー",
+          "pc_nsf_hifigan 2025.02"
+        ],
+        [
+          "学習時の移調範囲",
+          "-7 ~ +12 半音"
+        ],
+        [
+          "Acoustic パラメーター数",
+          "74.9M"
+        ],
+        [
+          "Variance パラメーター数",
+          "25.3M"
+        ],
+        [
+          "学習ステップ数（Acoustic / Variance）",
+          "60k / 60k"
+        ],
+        [
+          "サンプリング周波数 / メルバンド数",
+          "44.1 kHz / 128"
+        ]
+      ]
+    },
     "usage": {
       "non_commercial": "yes",
       "platform_revenue": "yes",

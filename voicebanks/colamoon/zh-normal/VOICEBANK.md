@@ -25,6 +25,25 @@
 | 委託單位 / 合約編號 | <!--v:artist.commissioner-->可樂月月<!--/v--> / <!--v:artist.contract_id-->SVS-2026-COLAMOON-001<!--/v--> |
 | 授權期間 / 地區 | <!--v:bank.license_period_region-->不限期（可依共通條款第 10 條終止） / 全世界<!--/v--> |
 
+## 技術規格
+
+<!--auto:specs-->
+| 項目 | v2 |
+|---|---|
+| 編碼器（層數 × 寬度） | 4 × 384 |
+| Acoustic 主幹（層數 × 寬度） | lynxnet2, 6 × 1024 |
+| Pitch 主幹（層數 × 寬度） | lynxnet2, 6 × 512 |
+| 音長預測 | 注意力式（attn） |
+| 音素數 | 64 |
+| 合併的音素 | 無 |
+| 聲碼器 | pc_nsf_hifigan 2025.02 |
+| 訓練移調範圍 | -5 ~ +5 半音 |
+| Acoustic 參數量 | 69.1M |
+| Variance 參數量 | 26.9M |
+| 訓練步數（Acoustic / Variance） | 100k / 80k |
+| 取樣率 / 梅爾頻帶數 | 44.1 kHz / 128 |
+<!--/auto:specs-->
+
 ## 版本
 
 | 版本 | acoustic | variance | 發佈日期 | 狀態 | 紀錄 |
