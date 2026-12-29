@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SVS Voicebank Release｜免費歌聲合成聲庫</title>
+<title>虛擬歌手聲庫計畫｜SVS Voicebank Release</title>
 <meta name="description" content="真實藝人授權製作的歌聲合成聲庫。個人非商業使用免費，不需申請。認識每個聲庫、查看使用規約，並前往下載頁。">
-<meta property="og:title" content="SVS Voicebank Release">
+<meta property="og:title" content="虛擬歌手聲庫計畫｜SVS Voicebank Release">
 <meta property="og:description" content="真實藝人授權製作的歌聲合成聲庫。個人非商業使用免費，不需申請。">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#211a45">
@@ -23,7 +23,9 @@
     <a href="#what" data-t="navWhat">什麼是聲庫</a>
     <a href="#banks" data-t="navBanks">聲庫一覽</a>
     <a href="#how" data-t="navHow">怎麼使用</a>
+    <a href="#openutau">OpenUtau</a>
     <a href="#rules" data-t="navRules">使用規則</a>
+    <a href="#about" data-t="navAbout">發起人</a>
     <a href="#contact" data-t="navContact">聯絡窗口</a>
   </nav>
   <div class="langs" role="group" aria-label="Language">
@@ -36,41 +38,51 @@
 <main id="main">
 <section class="hero" id="top">
   <div class="hero-text">
-    <h1 data-t="h1">寫下旋律，讓聲庫替你唱</h1>
-    <p data-t="lead">這裡收錄真實藝人授權製作的歌聲合成聲庫。個人非商業使用免費，不需申請。</p>
+    <h1 data-t="h1">虛擬歌手聲庫計畫</h1>
+    <p data-t="lead">個人非商業使用免費，不需申請</p>
     <p class="cta">
       <a class="btn" href="#banks" data-t="ctaBanks">看看有哪些聲庫</a>
-      <a class="plain" id="license" href="#" data-t="notOpen">免費，但不是開源</a>
+      <a class="plain" id="license" href="#" data-t="licenseCta">授權聲明</a>
+      <a class="plain" id="common" href="#" data-t="commonCta">共用規約</a>
     </p>
   </div>
-  <figure class="hero-char" id="heroChar" hidden></figure>
-  <div class="roll-wrap">
-    <svg id="roll" role="img" aria-label="可以點選的鋼琴捲簾"></svg>
-    <div class="roll-bar">
-      <button type="button" class="btn small" id="play"></button>
-      <button type="button" class="ghost" id="shuffle" data-t="shuffle">換一段旋律</button>
-      <button type="button" class="ghost" id="clear" data-t="clear">清空</button>
-      <span data-t="rollHint">點格子可以新增或刪除音符。這裡播放的是示意音，不是聲庫的歌聲。</span>
-    </div>
-  </div>
+  <svg class="hero-icon" viewBox="0 0 256 256" aria-hidden="true">
+<defs><linearGradient id="heroG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d2a55"/><stop offset="1" stop-color="#1e1530"/></linearGradient></defs>
+<rect width="256" height="256" rx="56" fill="url(#heroG)"/>
+<g stroke="#ffffff" stroke-opacity=".07" stroke-width="2"><path d="M40 80h176M40 112h176M40 144h176M40 176h176"/></g>
+<rect x="44" class="n" y="150" width="44" height="16" rx="5" fill="#f9a8c9"/><rect x="96" class="n" y="118" width="36" height="16" rx="5" fill="#f9a8c9"/>
+<rect x="140" class="n" y="86" width="40" height="16" rx="5" fill="#ffc9de"/><rect x="186" class="n" y="118" width="28" height="16" rx="5" fill="#f9a8c9"/>
+<path d="M44 158c22 0 26-32 52-32s20-32 44-32 28 32 46 32 20 0 28 0" stroke="#fff" stroke-width="3" fill="none" stroke-opacity=".8"/>
+<path class="wv" d="M40 206c10-14 16 14 26 0s16 14 26 0 16 14 26 0 16 14 26 0 16 14 26 0 16 14 26 0" stroke="#b197fc" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path class="tw" d="M200 40l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#ffd43b"/>
+  </svg>
+  <svg id="roll" aria-hidden="true"></svg>
 </section>
 
 <section class="official">
-  <h2 data-t="offH">每一個聲音，都有正式授權</h2>
+  <h2 data-t="offH">每個聲音都來自真人</h2>
   <div class="cols">
-    <p data-t="off1">所有聲庫都由藝人本人或其經紀單位正式委託製作，具有書面授權，並非同人創作或二次創作。聲音與相關權利屬於原藝人及權利人。</p>
-    <p data-t="off2">為了區分藝人本人與聲庫，每個聲庫都有自己的聲庫角色。在 VTuber 圈，聲庫角色通常是藝人形象的差分或色違版本，讓觀眾一眼就能分辨。</p>
+    <p data-t="off1">虛擬藝人，讓一個人擁有第二種存在的形式；聲庫，則讓這個形式擁有可以被譜寫的歌聲。它承接真人的音色與氣息，成為虛擬形象在音樂裡的延伸。即使藝人不在錄音室，聲音依然能走進下一段旋律。</p>
+    <p data-t="off2">對作曲者而言，歌聲不再只是一次錄音的結果，而是抽象成音高、語氣與時間，可以像文字一樣推敲、改寫、重組。真人留下聲音的本質，創作者賦予它新的語境，作品就在兩者之間誕生。</p>
   </div>
 </section>
 
 <section class="what" id="what">
   <h2 data-t="whatH">聲庫是一種會唱歌的樂器</h2>
   <p class="intro" data-t="whatP">它不會自己寫歌，也不會自己決定怎麼唱。每一個音高、每一個字、每一處換氣，都由作曲者親手編排，就像鋼琴依照琴譜彈奏一樣。</p>
+  <p class="intro" data-t="aiP">聲庫常提到 AI，這裡指的是由神經網路驅動的機器學習，不是大語言模型（LLM），也不會替人作詞作曲。</p>
   <ol class="story">
     <li><div class="gif" data-gif="record"></div><h3 data-t="s1h">歌手錄下大量演唱</h3><p data-t="s1p">錄音切成一段一段，整理成聲庫。</p></li>
     <li><div class="gif" data-gif="arrange"></div><h3 data-t="s2h">作曲者寫好旋律和歌詞</h3><p data-t="s2p">在編曲軟體裡排好音符，再調整音高的起伏。</p></li>
     <li><div class="gif" data-gif="diffuse"></div><h3 data-t="s3h">聲庫照著唱出來</h3><p data-t="s3p">神經網路從雜訊一步步算出歌聲的頻譜，再轉成聲音。它的角色始終是樂器，不會取代創作者。</p></li>
   </ol>
+  <div class="live">
+    <div class="screen" id="screen"><button type="button" id="play"><img src="https://i.ytimg.com/vi/NlSZfMXcgNQ/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button></div>
+    <div><h3 data-t="liveH">看看聲庫實際作曲的樣子</h3>
+      <p data-t="liveP">Hikari 的作曲直播片段，從 1:21:22 開始，看看用聲庫寫歌實際上是什麼樣子。</p>
+      <p class="note" data-t="liveNote">示範使用的是 Synthesizer V 的聲庫「夏語遙」，不是本計畫的聲庫。</p>
+      <p class="links"><a href="https://www.youtube.com/live/NlSZfMXcgNQ?t=4882" data-t="liveOpen">在 YouTube 觀看</a></p></div>
+  </div>
 </section>
 
 <section class="banks" id="banks">
@@ -88,6 +100,22 @@
   </ol>
 </section>
 
+<section class="ou" id="openutau">
+  <h2 data-t="ouH">OpenUtau 是什麼？</h2>
+  <div class="cols">
+    <p data-t="ouP">OpenUtau 是一套免費、開源的歌聲合成編輯器，Windows、macOS、Linux 都能用。在編輯器裡輸入音符和歌詞，聲庫就會照著唱出來。它延續了 UTAU 的社群和聲庫，也支援 DiffSinger 這類 AI 聲庫。這裡的聲庫，就是放進 OpenUtau 使用。</p>
+    <p data-t="whyP">商業軟體的聲庫要和廠商合作才做得出來，個人很難擁有屬於自己的聲庫。OpenUtau 和 DiffSinger 都是開源的，任何人都能訓練、發布自己的聲庫，這也是這個計畫能免費進行的原因。</p>
+  </div>
+  <h3 class="cmp-h" data-t="cmpH">各家歌聲合成軟體比較</h3>
+  <div class="pick" id="pick" role="group"></div>
+  <table class="cmp" id="cmp"></table>
+  <p class="note" id="cmpNote"></p>
+  <dl class="terms">
+    <div><dt data-t="g1h">取樣拼接 + DSP</dt><dd data-t="g1p">把預先錄好的音節片段接起來，再用訊號處理調整音高和長度。好處是穩定，缺點是聽起來比較機械。</dd></div>
+    <div><dt data-t="g2h">神經網路</dt><dd data-t="g2p">模型直接從大量歌聲中學會怎麼唱，轉音和氣息比較自然。這裡的 DiffSinger 聲庫就是這一類，表現好壞有很大一部分取決於藝人提供的歌聲素材。</dd></div>
+  </dl>
+</section>
+
 <section class="rules" id="rules">
   <h2 data-t="rulesH">聲音屬於藝人，請尊重藝人</h2>
   <div class="rule-grid">
@@ -98,6 +126,15 @@
   <p class="fan" data-t="fan">歡迎創作同人圖：以聲庫角色為題材重新創作，非營利並免費公開的，不需申請。部分聲庫另有限制，請看個別規約。</p>
 </section>
 
+<section class="about" id="about">
+  <h2 data-t="aboutH">我是 Hikari</h2>
+  <div class="cols">
+    <p data-t="ab1">創作者與混音師，本職是音樂公司的軟體工程師。曾經幫多位百萬追蹤的藝人訓練聲庫，也幫過多位個人勢訓練。</p>
+    <p data-t="ab2">這整個訓練架構、工具與程式，有很多來自其他工程師無私的付出。把做好的聲庫免費分享給大家使用，也是延續這個圈子的生態。</p>
+  </div>
+  <p class="go"><a class="btn" href="https://hikari-tsai.github.io/homepage/" data-t="abLink">我的經歷與音樂作品</a></p>
+</section>
+
 <section class="contact" id="contact">
   <h2 data-t="contactH">授權與通報，請洽藝人的窗口</h2>
   <p class="intro" data-t="contactP">商業授權、公司或團體使用、擅自散布或侵權通報，一律請洽藝人所屬的經紀團隊或所屬企業。</p>
@@ -106,12 +143,13 @@
 </main>
 
 <footer>
-  <p data-t="foot">本頁是簡化說明，內容與規約有出入時，以繁體中文版規約為準。本專案不是開源專案，保留所有權利。</p>
+  <p data-t="foot">所有聲庫都由藝人本人或其經紀單位正式委託製作，並非同人創作。本頁是簡化說明，內容與規約有出入時，以繁體中文版規約為準。本專案不是開源專案，保留所有權利。</p>
   <p class="links" id="footLinks"></p>
   <p><button type="button" class="ghost" id="motion"></button></p>
   <p>© 2026 各聲庫所屬藝人及其經紀單位；製作：Hikari. All rights reserved.</p>
 </footer>
 <script src="voicebanks.js"></script>
+<script src="engines.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
