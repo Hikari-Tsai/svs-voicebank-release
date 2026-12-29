@@ -100,7 +100,7 @@ README 的聲庫一覽由 `py scripts/svsrel.py sync` 依各藝人的 `artist.ya
    - 日文以外的聲庫加上 `--lang zh` 或 `--lang en`；`--bank-name` 省略時和藝人同名。
    - 同一位藝人要增加聲庫時，用同一個藝人 ID 再執行一次，會加進原本的 `artist.yaml`，不影響既有設定。
    - 範本在 [`templates/voicebank/`](../templates/voicebank/)，修改範本只影響之後新增的藝人。
-3. 填寫 `artist.yaml` 裡的 `null` 和各文件的〈請填寫〉。範本帶入的使用範圍和額外限制是建議值，請依這位藝人的合約確認。
+3. 填寫 `artist.yaml` 裡的 `null` 和各文件的〈請填寫〉。範本帶入的使用範圍是建議值，額外限制預設為「無」，請依這位藝人的合約確認。
 4. 把交付的聲庫包放進 `<version>/release/`，統計 CSV 放進 `experiments/<version>/data/`。
 5. 確認聲庫包內建的聲碼器，以及訓練時用到的模型權重授權，更新 [`THIRD_PARTY_LICENSES.md`](../THIRD_PARTY_LICENSES.md) 第 4 節的表格。
 6. 在 `CHANGELOG.md` 加上這個版本的段落（`## <版本>`），再依[發佈流程](#發佈流程)發佈。交付原檔的雜湊檔 `checksums.sha256` 會在發佈時自動產生；想先歸檔、暫不發佈時，自行產生：

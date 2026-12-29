@@ -41,6 +41,7 @@
 <!--auto:install-table-->
 | ライブラリ | シンガー名 | 音素器 | ボコーダー | 推奨音域 | ダウンロード |
 |---|---|---|---|---|---|
+| [可樂月月](../voicebanks/colamoon/zh-normal/VOICEBANK.md) | `可樂月月` | DIFFS ZH | 内蔵（別途インストール不要） | G3～C5 | 未公開 |
 | [月洛櫻](../voicebanks/luoying/ja-normal/VOICEBANK.md) | `月洛櫻` | DIFFS JA | 内蔵（別途インストール不要） | G3～D5 | [luoying_ja-normal_v1.zip](https://github.com/Hikari-Tsai/svs-voicebank-release/releases/download/luoying-ja-normal-v1/luoying_ja-normal_v1.zip)（ダウンロードした時点で規約に同意したものとみなします） |
 | [犬音多帕](../voicebanks/topa/ja-normal/VOICEBANK.md) | `Topa_ja_v2` | DIFFS JA | 内蔵（別途インストール不要） | A2～F5 | 未公開 |
 <!--/auto:install-table-->

@@ -41,6 +41,7 @@ That's it.
 <!--auto:install-table-->
 | Voicebank | Singer name | Phonemizer | Vocoder | Recommended range | Download |
 |---|---|---|---|---|---|
+| [可樂月月](../voicebanks/colamoon/zh-normal/VOICEBANK.md) | `可樂月月` | DIFFS ZH | Built in; no separate installation needed | G3～C5 | Not available yet |
 | [月洛櫻](../voicebanks/luoying/ja-normal/VOICEBANK.md) | `月洛櫻` | DIFFS JA | Built in; no separate installation needed | G3～D5 | [luoying_ja-normal_v1.zip](https://github.com/Hikari-Tsai/svs-voicebank-release/releases/download/luoying-ja-normal-v1/luoying_ja-normal_v1.zip) (by downloading, you agree to the terms) |
 | [犬音多帕](../voicebanks/topa/ja-normal/VOICEBANK.md) | `Topa_ja_v2` | DIFFS JA | Built in; no separate installation needed | A2～F5 | Not available yet |
 <!--/auto:install-table-->

@@ -82,6 +82,74 @@ window.VOICEBANKS = [
     ]
   },
   {
+    "id": "colamoon/zh-normal",
+    "name": "可樂月月",
+    "artist": "可樂月月",
+    "status": "unreleased",
+    "version": "v2",
+    "framework": "DiffSinger",
+    "language": {
+      "zh": "中文",
+      "en": "Chinese",
+      "ja": "中国語"
+    },
+    "singer": "可樂月月",
+    "phonemizer": "DIFFS ZH",
+    "range": "G3～C5",
+    "range_midi": [55, 72],
+    "release_url": null,
+    "page": "https://github.com/Hikari-Tsai/svs-voicebank-release/blob/main/voicebanks/colamoon/zh-normal/VOICEBANK.md",
+    "terms": {
+      "zh": "https://github.com/Hikari-Tsai/svs-voicebank-release/blob/main/voicebanks/colamoon/zh-normal/TERMS.md",
+      "en": "https://github.com/Hikari-Tsai/svs-voicebank-release/blob/main/voicebanks/colamoon/zh-normal/TERMS.en.md",
+      "ja": "https://github.com/Hikari-Tsai/svs-voicebank-release/blob/main/voicebanks/colamoon/zh-normal/TERMS.ja.md"
+    },
+    "restrictions": null,
+    "usage": {
+      "non_commercial": "yes",
+      "platform_revenue": "yes",
+      "commercial_release": "ask"
+    },
+    "credit": {
+      "text": "Vocal：可樂月月 SVS 聲庫（可樂月月 v2 / DiffSinger）",
+      "note": {
+        "zh": "本作品為合成歌聲，非可樂月月本人演唱",
+        "en": "This work uses synthesized singing and is not performed by 可樂月月.",
+        "ja": "本作品は合成音声による歌唱であり、可樂月月本人の歌唱ではありません。"
+      }
+    },
+    "contact": "colamoonie@gmail.com",
+    "website": "https://lnk.bio/colamoonie",
+    "image": null,
+    "pitch": [
+      [52, 6.4],
+      [53, 25.5],
+      [54, 45.3],
+      [55, 69.9],
+      [56, 118.3],
+      [57, 152.3],
+      [58, 212.8],
+      [59, 224.9],
+      [60, 368.0],
+      [61, 314.8],
+      [62, 377.1],
+      [63, 365.8],
+      [64, 430.2],
+      [65, 437.9],
+      [66, 360.9],
+      [67, 353.6],
+      [68, 356.6],
+      [69, 295.2],
+      [70, 165.7],
+      [71, 103.2],
+      [72, 70.3],
+      [73, 36.1],
+      [74, 11.1],
+      [75, 5.5],
+      [76, 2.6]
+    ]
+  },
+  {
     "id": "topa/ja-normal",
     "name": "犬音多帕",
     "artist": "多帕",
