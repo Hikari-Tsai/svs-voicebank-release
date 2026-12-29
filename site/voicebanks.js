@@ -27,152 +27,188 @@ window.VOICEBANKS = [
     "specs": {
       "zh": [
         [
-          "編碼器（層數 × 寬度）",
-          "4 × 384"
+          "編碼器（層 × 寬）",
+          "4 × 384",
+          "encoder"
         ],
         [
-          "Acoustic 主幹（層數 × 寬度）",
-          "lynxnet2, 6 × 1024"
+          "Acoustic 主幹（層 × 寬）",
+          "lynxnet2, 6 × 1024",
+          "acoustic_backbone"
         ],
         [
-          "Pitch 主幹（層數 × 寬度）",
-          "lynxnet2, 6 × 512"
+          "Pitch 主幹（層 × 寬）",
+          "lynxnet2, 6 × 512",
+          "pitch_backbone"
         ],
         [
           "音長預測",
-          "注意力式（attn）"
+          "注意力式（attn）",
+          "duration_predictor"
         ],
         [
           "音素數",
-          "64"
+          "64",
+          "phonemes"
         ],
         [
           "合併的音素",
-          "無"
+          "無",
+          "merged_phoneme_groups"
         ],
         [
           "聲碼器",
-          "pc_nsf_hifigan 2025.02"
+          "pc_nsf_hifigan 2025.02",
+          "vocoder"
         ],
         [
           "訓練移調範圍",
-          "-5 ~ +5 半音"
+          "-5 ~ +5 半音",
+          "pitch_shift_range"
         ],
         [
           "Acoustic 參數量",
-          "69.1M"
+          "69.1M",
+          "acoustic_params"
         ],
         [
           "Variance 參數量",
-          "26.9M"
+          "26.9M",
+          "variance_params"
         ],
         [
           "訓練步數（Acoustic / Variance）",
-          "100k / 80k"
+          "100k / 80k",
+          "training_steps"
         ],
         [
           "取樣率 / 梅爾頻帶數",
-          "44.1 kHz / 128"
+          "44.1 kHz / 128",
+          "audio"
         ]
       ],
       "en": [
         [
           "Encoder (layers × width)",
-          "4 × 384"
+          "4 × 384",
+          "encoder"
         ],
         [
           "Acoustic backbone (layers × width)",
-          "lynxnet2, 6 × 1024"
+          "lynxnet2, 6 × 1024",
+          "acoustic_backbone"
         ],
         [
           "Pitch backbone (layers × width)",
-          "lynxnet2, 6 × 512"
+          "lynxnet2, 6 × 512",
+          "pitch_backbone"
         ],
         [
           "Duration predictor",
-          "attention (attn)"
+          "attention (attn)",
+          "duration_predictor"
         ],
         [
           "Phonemes",
-          "64"
+          "64",
+          "phonemes"
         ],
         [
           "Merged phonemes",
-          "None"
+          "None",
+          "merged_phoneme_groups"
         ],
         [
           "Vocoder",
-          "pc_nsf_hifigan 2025.02"
+          "pc_nsf_hifigan 2025.02",
+          "vocoder"
         ],
         [
           "Pitch shift range in training",
-          "-5 ~ +5 semitones"
+          "-5 ~ +5 semitones",
+          "pitch_shift_range"
         ],
         [
           "Acoustic parameters",
-          "69.1M"
+          "69.1M",
+          "acoustic_params"
         ],
         [
           "Variance parameters",
-          "26.9M"
+          "26.9M",
+          "variance_params"
         ],
         [
           "Training steps (acoustic / variance)",
-          "100k / 80k"
+          "100k / 80k",
+          "training_steps"
         ],
         [
           "Sample rate / mel bands",
-          "44.1 kHz / 128"
+          "44.1 kHz / 128",
+          "audio"
         ]
       ],
       "ja": [
         [
           "エンコーダー（層数 × 幅）",
-          "4 × 384"
+          "4 × 384",
+          "encoder"
         ],
         [
           "Acoustic バックボーン（層数 × 幅）",
-          "lynxnet2, 6 × 1024"
+          "lynxnet2, 6 × 1024",
+          "acoustic_backbone"
         ],
         [
           "Pitch バックボーン（層数 × 幅）",
-          "lynxnet2, 6 × 512"
+          "lynxnet2, 6 × 512",
+          "pitch_backbone"
         ],
         [
           "音素長の予測",
-          "アテンション（attn）"
+          "アテンション（attn）",
+          "duration_predictor"
         ],
         [
           "音素数",
-          "64"
+          "64",
+          "phonemes"
         ],
         [
           "統合した音素",
-          "なし"
+          "なし",
+          "merged_phoneme_groups"
         ],
         [
           "ボコーダー",
-          "pc_nsf_hifigan 2025.02"
+          "pc_nsf_hifigan 2025.02",
+          "vocoder"
         ],
         [
           "学習時の移調範囲",
-          "-5 ~ +5 半音"
+          "-5 ~ +5 半音",
+          "pitch_shift_range"
         ],
         [
           "Acoustic パラメーター数",
-          "69.1M"
+          "69.1M",
+          "acoustic_params"
         ],
         [
           "Variance パラメーター数",
-          "26.9M"
+          "26.9M",
+          "variance_params"
         ],
         [
           "学習ステップ数（Acoustic / Variance）",
-          "100k / 80k"
+          "100k / 80k",
+          "training_steps"
         ],
         [
           "サンプリング周波数 / メルバンド数",
-          "44.1 kHz / 128"
+          "44.1 kHz / 128",
+          "audio"
         ]
       ]
     },
@@ -256,152 +292,188 @@ window.VOICEBANKS = [
     "specs": {
       "zh": [
         [
-          "編碼器（層數 × 寬度）",
-          "4 × 384"
+          "編碼器（層 × 寬）",
+          "4 × 384",
+          "encoder"
         ],
         [
-          "Acoustic 主幹（層數 × 寬度）",
-          "lynxnet2, 6 × 1024"
+          "Acoustic 主幹（層 × 寬）",
+          "lynxnet2, 6 × 1024",
+          "acoustic_backbone"
         ],
         [
-          "Pitch 主幹（層數 × 寬度）",
-          "lynxnet2, 6 × 512"
+          "Pitch 主幹（層 × 寬）",
+          "lynxnet2, 6 × 512",
+          "pitch_backbone"
         ],
         [
           "音長預測",
-          "注意力式（attn）"
+          "注意力式（attn）",
+          "duration_predictor"
         ],
         [
           "音素數",
-          "42"
+          "42",
+          "phonemes"
         ],
         [
           "合併的音素",
-          "7 組"
+          "7 組",
+          "merged_phoneme_groups"
         ],
         [
           "聲碼器",
-          "pc_nsf_hifigan 2025.02"
+          "pc_nsf_hifigan 2025.02",
+          "vocoder"
         ],
         [
           "訓練移調範圍",
-          "-5 ~ +5 半音"
+          "-5 ~ +5 半音",
+          "pitch_shift_range"
         ],
         [
           "Acoustic 參數量",
-          "69.1M"
+          "69.1M",
+          "acoustic_params"
         ],
         [
           "Variance 參數量",
-          "26.9M"
+          "26.9M",
+          "variance_params"
         ],
         [
           "訓練步數（Acoustic / Variance）",
-          "100k / 50k"
+          "100k / 50k",
+          "training_steps"
         ],
         [
           "取樣率 / 梅爾頻帶數",
-          "44.1 kHz / 128"
+          "44.1 kHz / 128",
+          "audio"
         ]
       ],
       "en": [
         [
           "Encoder (layers × width)",
-          "4 × 384"
+          "4 × 384",
+          "encoder"
         ],
         [
           "Acoustic backbone (layers × width)",
-          "lynxnet2, 6 × 1024"
+          "lynxnet2, 6 × 1024",
+          "acoustic_backbone"
         ],
         [
           "Pitch backbone (layers × width)",
-          "lynxnet2, 6 × 512"
+          "lynxnet2, 6 × 512",
+          "pitch_backbone"
         ],
         [
           "Duration predictor",
-          "attention (attn)"
+          "attention (attn)",
+          "duration_predictor"
         ],
         [
           "Phonemes",
-          "42"
+          "42",
+          "phonemes"
         ],
         [
           "Merged phonemes",
-          "7 groups"
+          "7 groups",
+          "merged_phoneme_groups"
         ],
         [
           "Vocoder",
-          "pc_nsf_hifigan 2025.02"
+          "pc_nsf_hifigan 2025.02",
+          "vocoder"
         ],
         [
           "Pitch shift range in training",
-          "-5 ~ +5 semitones"
+          "-5 ~ +5 semitones",
+          "pitch_shift_range"
         ],
         [
           "Acoustic parameters",
-          "69.1M"
+          "69.1M",
+          "acoustic_params"
         ],
         [
           "Variance parameters",
-          "26.9M"
+          "26.9M",
+          "variance_params"
         ],
         [
           "Training steps (acoustic / variance)",
-          "100k / 50k"
+          "100k / 50k",
+          "training_steps"
         ],
         [
           "Sample rate / mel bands",
-          "44.1 kHz / 128"
+          "44.1 kHz / 128",
+          "audio"
         ]
       ],
       "ja": [
         [
           "エンコーダー（層数 × 幅）",
-          "4 × 384"
+          "4 × 384",
+          "encoder"
         ],
         [
           "Acoustic バックボーン（層数 × 幅）",
-          "lynxnet2, 6 × 1024"
+          "lynxnet2, 6 × 1024",
+          "acoustic_backbone"
         ],
         [
           "Pitch バックボーン（層数 × 幅）",
-          "lynxnet2, 6 × 512"
+          "lynxnet2, 6 × 512",
+          "pitch_backbone"
         ],
         [
           "音素長の予測",
-          "アテンション（attn）"
+          "アテンション（attn）",
+          "duration_predictor"
         ],
         [
           "音素数",
-          "42"
+          "42",
+          "phonemes"
         ],
         [
           "統合した音素",
-          "7 組"
+          "7 組",
+          "merged_phoneme_groups"
         ],
         [
           "ボコーダー",
-          "pc_nsf_hifigan 2025.02"
+          "pc_nsf_hifigan 2025.02",
+          "vocoder"
         ],
         [
           "学習時の移調範囲",
-          "-5 ~ +5 半音"
+          "-5 ~ +5 半音",
+          "pitch_shift_range"
         ],
         [
           "Acoustic パラメーター数",
-          "69.1M"
+          "69.1M",
+          "acoustic_params"
         ],
         [
           "Variance パラメーター数",
-          "26.9M"
+          "26.9M",
+          "variance_params"
         ],
         [
           "学習ステップ数（Acoustic / Variance）",
-          "100k / 50k"
+          "100k / 50k",
+          "training_steps"
         ],
         [
           "サンプリング周波数 / メルバンド数",
-          "44.1 kHz / 128"
+          "44.1 kHz / 128",
+          "audio"
         ]
       ]
     },
@@ -485,152 +557,188 @@ window.VOICEBANKS = [
     "specs": {
       "zh": [
         [
-          "編碼器（層數 × 寬度）",
-          "4 × 256"
+          "編碼器（層 × 寬）",
+          "4 × 256",
+          "encoder"
         ],
         [
-          "Acoustic 主幹（層數 × 寬度）",
-          "lynxnet, 6 × 1024"
+          "Acoustic 主幹（層 × 寬）",
+          "lynxnet, 6 × 1024",
+          "acoustic_backbone"
         ],
         [
-          "Pitch 主幹（層數 × 寬度）",
-          "wavenet, 20 × 256"
+          "Pitch 主幹（層 × 寬）",
+          "wavenet, 20 × 256",
+          "pitch_backbone"
         ],
         [
           "音長預測",
-          "卷積式（fs2）"
+          "卷積式（fs2）",
+          "duration_predictor"
         ],
         [
           "音素數",
-          "42"
+          "42",
+          "phonemes"
         ],
         [
           "合併的音素",
-          "無"
+          "無",
+          "merged_phoneme_groups"
         ],
         [
           "聲碼器",
-          "pc_nsf_hifigan 2025.02"
+          "pc_nsf_hifigan 2025.02",
+          "vocoder"
         ],
         [
           "訓練移調範圍",
-          "-7 ~ +12 半音"
+          "-7 ~ +12 半音",
+          "pitch_shift_range"
         ],
         [
           "Acoustic 參數量",
-          "74.9M"
+          "74.9M",
+          "acoustic_params"
         ],
         [
           "Variance 參數量",
-          "25.3M"
+          "25.3M",
+          "variance_params"
         ],
         [
           "訓練步數（Acoustic / Variance）",
-          "60k / 60k"
+          "60k / 60k",
+          "training_steps"
         ],
         [
           "取樣率 / 梅爾頻帶數",
-          "44.1 kHz / 128"
+          "44.1 kHz / 128",
+          "audio"
         ]
       ],
       "en": [
         [
           "Encoder (layers × width)",
-          "4 × 256"
+          "4 × 256",
+          "encoder"
         ],
         [
           "Acoustic backbone (layers × width)",
-          "lynxnet, 6 × 1024"
+          "lynxnet, 6 × 1024",
+          "acoustic_backbone"
         ],
         [
           "Pitch backbone (layers × width)",
-          "wavenet, 20 × 256"
+          "wavenet, 20 × 256",
+          "pitch_backbone"
         ],
         [
           "Duration predictor",
-          "convolutional (fs2)"
+          "convolutional (fs2)",
+          "duration_predictor"
         ],
         [
           "Phonemes",
-          "42"
+          "42",
+          "phonemes"
         ],
         [
           "Merged phonemes",
-          "None"
+          "None",
+          "merged_phoneme_groups"
         ],
         [
           "Vocoder",
-          "pc_nsf_hifigan 2025.02"
+          "pc_nsf_hifigan 2025.02",
+          "vocoder"
         ],
         [
           "Pitch shift range in training",
-          "-7 ~ +12 semitones"
+          "-7 ~ +12 semitones",
+          "pitch_shift_range"
         ],
         [
           "Acoustic parameters",
-          "74.9M"
+          "74.9M",
+          "acoustic_params"
         ],
         [
           "Variance parameters",
-          "25.3M"
+          "25.3M",
+          "variance_params"
         ],
         [
           "Training steps (acoustic / variance)",
-          "60k / 60k"
+          "60k / 60k",
+          "training_steps"
         ],
         [
           "Sample rate / mel bands",
-          "44.1 kHz / 128"
+          "44.1 kHz / 128",
+          "audio"
         ]
       ],
       "ja": [
         [
           "エンコーダー（層数 × 幅）",
-          "4 × 256"
+          "4 × 256",
+          "encoder"
         ],
         [
           "Acoustic バックボーン（層数 × 幅）",
-          "lynxnet, 6 × 1024"
+          "lynxnet, 6 × 1024",
+          "acoustic_backbone"
         ],
         [
           "Pitch バックボーン（層数 × 幅）",
-          "wavenet, 20 × 256"
+          "wavenet, 20 × 256",
+          "pitch_backbone"
         ],
         [
           "音素長の予測",
-          "畳み込み（fs2）"
+          "畳み込み（fs2）",
+          "duration_predictor"
         ],
         [
           "音素数",
-          "42"
+          "42",
+          "phonemes"
         ],
         [
           "統合した音素",
-          "なし"
+          "なし",
+          "merged_phoneme_groups"
         ],
         [
           "ボコーダー",
-          "pc_nsf_hifigan 2025.02"
+          "pc_nsf_hifigan 2025.02",
+          "vocoder"
         ],
         [
           "学習時の移調範囲",
-          "-7 ~ +12 半音"
+          "-7 ~ +12 半音",
+          "pitch_shift_range"
         ],
         [
           "Acoustic パラメーター数",
-          "74.9M"
+          "74.9M",
+          "acoustic_params"
         ],
         [
           "Variance パラメーター数",
-          "25.3M"
+          "25.3M",
+          "variance_params"
         ],
         [
           "学習ステップ数（Acoustic / Variance）",
-          "60k / 60k"
+          "60k / 60k",
+          "training_steps"
         ],
         [
           "サンプリング周波数 / メルバンド数",
-          "44.1 kHz / 128"
+          "44.1 kHz / 128",
+          "audio"
         ]
       ]
     },

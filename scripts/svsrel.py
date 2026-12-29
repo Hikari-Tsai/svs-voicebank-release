@@ -365,9 +365,9 @@ def block_install_notice(md: Path, cfg: dict, state: dict, ctx: dict) -> str:
 
 # 技術規格（artist.yaml 的 specs）：聲庫說明頁和網站共用。順序就是顯示順序。
 SPEC_LABELS = {
-    "encoder": ("編碼器（層數 × 寬度）", "Encoder (layers × width)", "エンコーダー（層数 × 幅）"),
-    "acoustic_backbone": ("Acoustic 主幹（層數 × 寬度）", "Acoustic backbone (layers × width)", "Acoustic バックボーン（層数 × 幅）"),
-    "pitch_backbone": ("Pitch 主幹（層數 × 寬度）", "Pitch backbone (layers × width)", "Pitch バックボーン（層数 × 幅）"),
+    "encoder": ("編碼器（層 × 寬）", "Encoder (layers × width)", "エンコーダー（層数 × 幅）"),
+    "acoustic_backbone": ("Acoustic 主幹（層 × 寬）", "Acoustic backbone (layers × width)", "Acoustic バックボーン（層数 × 幅）"),
+    "pitch_backbone": ("Pitch 主幹（層 × 寬）", "Pitch backbone (layers × width)", "Pitch バックボーン（層数 × 幅）"),
     "duration_predictor": ("音長預測", "Duration predictor", "音素長の予測"),
     "phonemes": ("音素數", "Phonemes", "音素数"),
     "merged_phoneme_groups": ("合併的音素", "Merged phonemes", "統合した音素"),
@@ -382,7 +382,7 @@ DURATION_TYPES = {"attn": ("注意力式", "attention", "アテンション"), "
 
 
 def spec_rows(bank: dict, lang: str) -> list[list[str]]:
-    """技術規格的 [項目, 內容]；沒有填的項目不列出。"""
+    """技術規格的 [項目, 內容, 鍵值]；沒有填的項目不列出。鍵值供網站查 site/specs.js 的說明。"""
     i, specs, rows = ("zh", "en", "ja").index(lang), bank.get("specs") or {}, []
     for key, labels in SPEC_LABELS.items():
         value = specs.get(key)
@@ -395,7 +395,7 @@ def spec_rows(bank: dict, lang: str) -> list[list[str]]:
             text = ("無", "None", "なし")[i] if value == 0 else (f"{value} 組", f"{value} group{'s' if value != 1 else ''}", f"{value} 組")[i]
         elif key == "pitch_shift_range":
             text += (" 半音", " semitones", " 半音")[i]
-        rows.append([labels[i], text])
+        rows.append([labels[i], text, key])
     return rows
 
 
@@ -403,7 +403,7 @@ def block_specs(md: Path, cfg: dict, state: dict, ctx: dict) -> str:
     rows = spec_rows(ctx["bank"], "zh")
     if not rows:
         return "尚未提供。\n"
-    return "\n".join([f"| 項目 | {fmt(ctx['bank']['version'])} |", "|---|---|", *(f"| {k} | {v} |" for k, v in rows)]) + "\n"
+    return "\n".join([f"| 項目 | {fmt(ctx['bank']['version'])} |", "|---|---|", *(f"| {label} | {value} |" for label, value, _ in rows)]) + "\n"
 
 
 def package_specs(source: Path) -> dict:
