@@ -76,9 +76,41 @@
 
 使用申請、商業授權、外流或侵權通報，**一律請洽藝人所屬的經紀團隊或所屬企業**。
 
+## 維護指南
+
+給維護者看的發佈步驟。
+
+**1. 準備這些檔案**
+
+| 檔案 | 要做什麼 |
+|---|---|
+| `voicebanks/<藝人>/<聲庫>/<版本>/release/` | 放入聲庫 zip 檔 |
+| [`voicebanks.yaml`](voicebanks.yaml) | 填寫版本、檔名、狀態、權利人和使用範圍等設定 |
+| 該聲庫的 `CHANGELOG.md` | 新增 `## <版本>` 段落，寫下這版的差異 |
+| 該聲庫的 `VOICEBANK.md`、`TERMS.md` | 出新版本時，更新版本表和適用版本 |
+| [`TERMS_OF_USE.md`](TERMS_OF_USE.md) | 只有規約改變時才修改，並更新 `voicebanks.yaml` 裡的規約版本 |
+
+聲庫一覽、下載連結和發佈日期會自動更新，不用手動修改。
+
+**2. 檢查是否準備好**
+
+```powershell
+py scripts/svsrel.py check topa/ja-normal
+```
+
+會一次列出所有還沒完成的項目，不會修改檔案。
+
+**3. 觸發 Release**
+
+```powershell
+py scripts/svsrel.py publish topa/ja-normal
+```
+
+確認摘要後輸入 `y`，就會自動打包、上傳、更新文件、推送並公開。想先看草稿，把 `publish` 換成 `release`。
+
+第一次使用前的安裝、新增聲庫和其他細節，見[完整維護指南](docs/maintainer-guide.md)。
+
 ---
 
 © 2026 各聲庫所屬藝人及其經紀單位；製作：Hikari. All rights reserved.
 各聲庫之聲音權利歸屬原藝人及其權利人所有。
-
-<sub>維護者請見[維護指南](docs/maintainer-guide.md)。</sub>
