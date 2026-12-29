@@ -1,7 +1,9 @@
 # 個別規約：犬音多帕（topa / ja-normal）
 
+<!--auto:terms-notice-->
 > [!WARNING]
 > 尚未定案。下表的「預設」欄是建議的保守設定；「本聲庫」欄請依委託合約填寫在 [`voicebanks.yaml`](../../../voicebanks.yaml)，再執行 `py scripts/svsrel.py sync`。
+<!--/auto:terms-notice-->
 
 本聲庫除了適用下列個別規定，也適用 [聲庫使用規約（共通條款）](../../../TERMS_OF_USE.md)。兩者有衝突時，以本文件為準；書面合約另有約定的，以合約為準。
 
@@ -14,7 +16,7 @@
 | 製作方 | Hikari |
 | 合約編號 | <!--v:artist.contract_id-->SVS-2026-TOPA-001<!--/v-->（內部參照編號） |
 | 適用版本 | v2（唯一釋出版本） |
-| 規約版本 / 生效日 | <!--v:terms.version-->v1.0<!--/v--> / <!--v:bank.terms_effective_date-->本聲庫 release 日<!--/v--> |
+| 規約版本 / 生效日 | <!--v:terms.version-->v1.1<!--/v--> / <!--v:bank.terms_effective_date-->本聲庫 release 日<!--/v--> |
 
 ## 2. 使用範圍
 
