@@ -30,6 +30,9 @@ svs-voicebank-release/
 ├── voicebanks.yaml                  # 所有藝人共用的設定：規約參數、使用範圍的項目
 ├── release-state.yaml               # 發佈狀態（tag、下載網址、雜湊值；由腳本產生）
 ├── scripts/svsrel.py                # 檢查、同步文件、一鍵發佈
+├── site/                            # 介紹網頁（GitHub Pages）；聲庫清單和立繪由發佈程式更新
+├── .github/workflows/pages.yml      # site/ 有變更時，自動更新線上的網頁
+├── scripts/site_gifs.py             # 產生網頁的 GIF 動畫，只有要改動畫時才需要
 ├── scripts/dataset_charts.py        # 由統計 CSV 產生分佈圖（音域、音素、五十音、中文音節）
 ├── docs/
 │   ├── license-evidence/            # 上游授權說明的網頁快照（附日期與 SHA256SUMS）
@@ -162,6 +165,24 @@ py scripts/dataset_charts.py charts voicebanks/<藝人ID>/<聲庫ID>/experiments
 | `syllable_coverage.svg` 音節覆蓋（中文，聲母 × 韻母，標注音和拼音） | `syllable_stats.csv` |
 
 diffsinger-autopipe 的 `dataset_stats.py` 產生的 `pitch_hist.csv`、`phoneme_stats.csv`、`kana_stats.csv` 可以直接放進 `data/` 使用。
+
+## 介紹網頁
+
+網頁放在 [`site/`](../site/)，是純靜態的 HTML、CSS 和 JavaScript，內容有中、英、日三種語言。推送到 `main` 後，GitHub Actions 會自動更新線上的網頁。
+
+**發佈新聲庫時不用另外處理網頁**，`publish` 會自動更新並推送：
+
+| 檔案 | 內容 | 誰更新 |
+|---|---|---|
+| `site/voicebanks.js` | 聲庫清單、音域圖資料、規約和 Release 連結 | `sync`、`release`、`publish` 自動產生，不要手動修改 |
+| `site/voicebanks/` | 立繪，取自聲庫包裡 `image_portrait` 指定的檔案 | 同上 |
+| `site/index.html`、`site/app.js` | 介紹文字；中文在前者，英文和日文在後者 | 手動修改，三種語言要一起改 |
+| `site/gif/` | GIF 動畫和靜態圖 | 執行 `py scripts/site_gifs.py`（需要 Pillow） |
+
+- 下載按鈕一律連到 Release 頁面，不直接連到 zip，讓使用者先看到規約。
+- **立繪在聲庫正式公開後才會放上網頁**；尚未公開的聲庫只顯示名稱和基本資料。
+- 規約內容有變時，記得檢查網頁上的〈使用規則〉是否也要修改。
+- 在自己的電腦預覽：用瀏覽器打開 `site/index.html`。
 
 ## 版本與保存原則
 

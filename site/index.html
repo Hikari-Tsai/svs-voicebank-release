@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SVS Voicebank Release｜免費歌聲合成聲庫</title>
+<meta name="description" content="真實藝人授權製作的歌聲合成聲庫。個人非商業使用免費，不需申請。認識每個聲庫、查看使用規約，並前往下載頁。">
+<meta property="og:title" content="SVS Voicebank Release">
+<meta property="og:description" content="真實藝人授權製作的歌聲合成聲庫。個人非商業使用免費，不需申請。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#211a45">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip">跳到主要內容</a>
+<header class="top">
+  <a class="brand" href="#top"><img src="logo.svg" alt="" width="34" height="34">SVS Voicebank</a>
+  <nav aria-label="網站選單">
+    <a href="#what" data-t="navWhat">什麼是聲庫</a>
+    <a href="#banks" data-t="navBanks">聲庫一覽</a>
+    <a href="#how" data-t="navHow">怎麼使用</a>
+    <a href="#rules" data-t="navRules">使用規則</a>
+    <a href="#contact" data-t="navContact">聯絡窗口</a>
+  </nav>
+  <div class="langs" role="group" aria-label="Language">
+    <button type="button" data-lang="zh" id="lang-zh">中文</button>
+    <button type="button" data-lang="en" id="lang-en" lang="en">EN</button>
+    <button type="button" data-lang="ja" id="lang-ja" lang="ja">日本語</button>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-text">
+    <h1 data-t="h1">寫下旋律，讓聲庫替你唱</h1>
+    <p data-t="lead">這裡收錄真實藝人授權製作的歌聲合成聲庫。個人非商業使用免費，不需申請。</p>
+    <p class="cta">
+      <a class="btn" href="#banks" data-t="ctaBanks">看看有哪些聲庫</a>
+      <a class="plain" id="license" href="#" data-t="notOpen">免費，但不是開源</a>
+    </p>
+  </div>
+  <figure class="hero-char" id="heroChar" hidden></figure>
+  <div class="roll-wrap">
+    <svg id="roll" role="img" aria-label="可以點選的鋼琴捲簾"></svg>
+    <div class="roll-bar">
+      <button type="button" class="btn small" id="play"></button>
+      <button type="button" class="ghost" id="shuffle" data-t="shuffle">換一段旋律</button>
+      <button type="button" class="ghost" id="clear" data-t="clear">清空</button>
+      <span data-t="rollHint">點格子可以新增或刪除音符。這裡播放的是示意音，不是聲庫的歌聲。</span>
+    </div>
+  </div>
+</section>
+
+<section class="official">
+  <h2 data-t="offH">每一個聲音，都有正式授權</h2>
+  <div class="cols">
+    <p data-t="off1">所有聲庫都由藝人本人或其經紀單位正式委託製作，具有書面授權，並非同人創作或二次創作。聲音與相關權利屬於原藝人及權利人。</p>
+    <p data-t="off2">為了區分藝人本人與聲庫，每個聲庫都有自己的聲庫角色。在 VTuber 圈，聲庫角色通常是藝人形象的差分或色違版本，讓觀眾一眼就能分辨。</p>
+  </div>
+</section>
+
+<section class="what" id="what">
+  <h2 data-t="whatH">聲庫是一種會唱歌的樂器</h2>
+  <p class="intro" data-t="whatP">它不會自己寫歌，也不會自己決定怎麼唱。每一個音高、每一個字、每一處換氣，都由作曲者親手編排，就像鋼琴依照琴譜彈奏一樣。</p>
+  <ol class="story">
+    <li><div class="gif" data-gif="record"></div><h3 data-t="s1h">歌手錄下大量演唱</h3><p data-t="s1p">錄音切成一段一段，整理成聲庫。</p></li>
+    <li><div class="gif" data-gif="arrange"></div><h3 data-t="s2h">作曲者寫好旋律和歌詞</h3><p data-t="s2p">在編曲軟體裡排好音符，再調整音高的起伏。</p></li>
+    <li><div class="gif" data-gif="diffuse"></div><h3 data-t="s3h">聲庫照著唱出來</h3><p data-t="s3p">神經網路從雜訊一步步算出歌聲的頻譜，再轉成聲音。它的角色始終是樂器，不會取代創作者。</p></li>
+  </ol>
+</section>
+
+<section class="banks" id="banks">
+  <h2 data-t="banksH">選一個聲音</h2>
+  <div id="bankList"></div>
+  <noscript><p>請開啟 JavaScript，或到 <a href="https://github.com/Hikari-Tsai/svs-voicebank-release/releases">GitHub Releases</a> 查看聲庫。</p></noscript>
+</section>
+
+<section class="how" id="how">
+  <h2 data-t="howH">三步開始創作</h2>
+  <ol class="steps">
+    <li><div class="gif" data-gif="terms"></div><div><h3 data-t="h1h">先看規約</h3><p data-t="h1p">閱讀聲庫使用規約，以及該聲庫的個別規約。</p><p class="links" id="termsLinks"></p></div></li>
+    <li><div class="gif" data-gif="release"></div><div><h3 data-t="h2h">到 Release 頁面下載</h3><p data-t="h2p">按下下載，即表示你已閱讀並同意 LICENSE、聲庫使用規約和個別規約；不同意請勿下載。</p></div></li>
+    <li><div class="gif" data-gif="install"></div><div><h3 data-t="h3h">拖進 OpenUtau</h3><p data-t="h3p">zip 不用解壓縮，直接拖進 OpenUtau 視窗，選好歌手和音素器就能開始寫歌。</p><p class="links" id="installLinks"></p></div></li>
+  </ol>
+</section>
+
+<section class="rules" id="rules">
+  <h2 data-t="rulesH">聲音屬於藝人，請尊重藝人</h2>
+  <div class="rule-grid">
+    <div class="do"><h3 data-t="doH">請務必做到</h3><ul><li data-t="do1">同意規約後再使用聲庫，並從官方管道下載。</li><li data-t="do2">發表作品時標示來源，並說明這是合成的歌聲，不是藝人本人演唱。</li></ul><div class="gif" data-gif="credit"></div></div>
+    <div class="dont"><h3 data-t="dontH">請不要</h3><ul><li data-t="no1">轉傳、分享或販售聲庫檔案。</li><li data-t="no2">冒充藝人本人發言、演唱或代言。</li><li data-t="no3">製作政治、宗教、成人、仇恨、詐騙，或其他可能損害藝人名譽的內容。</li><li data-t="no4">把聲庫、合成的歌聲或角色立繪用於 AI 訓練。</li></ul>
+      <h3 data-t="askH">這些用途請先取得同意</h3><p data-t="askP">商業發行、廣告等商業用途，以及公司或團體的使用。影片或直播的平台收益，個別規約允許時不需申請。</p></div>
+  </div>
+  <p class="fan" data-t="fan">歡迎創作同人圖：以聲庫角色為題材重新創作，非營利並免費公開的，不需申請。部分聲庫另有限制，請看個別規約。</p>
+</section>
+
+<section class="contact" id="contact">
+  <h2 data-t="contactH">授權與通報，請洽藝人的窗口</h2>
+  <p class="intro" data-t="contactP">商業授權、公司或團體使用、擅自散布或侵權通報，一律請洽藝人所屬的經紀團隊或所屬企業。</p>
+  <ul id="contacts"></ul>
+</section>
+</main>
+
+<footer>
+  <p data-t="foot">本頁是簡化說明，內容與規約有出入時，以繁體中文版規約為準。本專案不是開源專案，保留所有權利。</p>
+  <p class="links" id="footLinks"></p>
+  <p><button type="button" class="ghost" id="motion"></button></p>
+  <p>© 2026 各聲庫所屬藝人及其經紀單位；製作：Hikari. All rights reserved.</p>
+</footer>
+<script src="voicebanks.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

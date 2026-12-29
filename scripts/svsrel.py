@@ -8,7 +8,7 @@
     py scripts/svsrel.py publish [<藝人>/<聲庫>]      一鍵發佈：檢查、打包、上傳、更新文件、commit、推送、公開
         --yes                不詢問，直接發佈
     py scripts/svsrel.py new <藝人>/<聲庫> --artist-name <藝人名稱>   從 templates/voicebank 新增藝人或聲庫
-    py scripts/svsrel.py sync                         把 YAML 的值同步到各 Markdown，並產生三種語言的個別規約
+    py scripts/svsrel.py sync                         把 YAML 的值同步到各 Markdown 和網頁，並產生三種語言的個別規約
     py scripts/svsrel.py release [<藝人>/<聲庫>]      只打包並建立 GitHub Release 草稿，不公開
         --allow-incomplete   還有未定參數時仍繼續（只警告）
         --dry-run            只打包，不上傳、不改發佈狀態
@@ -25,8 +25,10 @@ import argparse
 import csv
 import datetime as dt
 import hashlib
+import json
 import os
 import re
+import struct
 import subprocess
 import sys
 import zipfile
@@ -469,6 +471,102 @@ def missing_translations(cfg: dict, bank_id: str) -> list[str]:
     return [f"{item} 缺少翻譯" for item in dict.fromkeys(found)]
 
 
+# ---------------------------------------------------------------- 網頁（site/）
+
+SITE = ROOT / "site"
+SITE_DATA = "site/voicebanks.js"      # 網頁讀取的聲庫清單
+SITE_IMAGES = "site/voicebanks"       # 已公開聲庫的立繪
+
+
+def portrait_member(source: Path, name: str | None) -> str | None:
+    """立繪在聲庫 zip 裡的路徑；找不到時傳回 None。"""
+    if not name or not source.exists():
+        return None
+    with zipfile.ZipFile(source) as z:
+        return next((n for n in z.namelist() if PurePosixPath(n).name == name), None)
+
+
+def image_size(path: Path) -> tuple[int, int]:
+    """PNG 的寬高；其他格式傳回 (0, 0)，網頁會完整顯示整張圖。"""
+    head = path.read_bytes()[:24]
+    return struct.unpack(">II", head[16:24]) if head[:8] == b"\x89PNG\r\n\x1a\n" else (0, 0)
+
+
+def site_image(bank_id: str, bank: dict, status: str) -> dict | None:
+    """從聲庫包取出立繪放進網頁。只處理已公開的聲庫，避免提早公開立繪。"""
+    name = bank.get("image_portrait")
+    if status != "public" or not name:
+        return None
+    target = ROOT / SITE_IMAGES / f"{bank_id.replace('/', '-')}{PurePosixPath(name).suffix.lower()}"
+    source = bank_dir(bank_id) / bank["release"]["source"]
+    if member := portrait_member(source, name):
+        with zipfile.ZipFile(source) as z:
+            data = z.read(member)
+        if not target.exists() or target.read_bytes() != data:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+    if not target.exists():               # 這台電腦沒有聲庫包，網頁上也還沒有這張圖
+        return None
+    width, height = image_size(target)
+    return {"src": target.relative_to(SITE).as_posix(), "width": width, "height": height, "owner": fmt(bank.get("image_owner"))}
+
+
+def note_to_midi(name: str) -> int | None:
+    m = re.fullmatch(r"([A-G])(#?)(-?\d+)", name.strip())
+    return None if not m else "C D EF G A B".index(m[1]) + bool(m[2]) + (int(m[3]) + 1) * 12
+
+
+def site_pitch(bank_id: str, version: str) -> list[list[float]]:
+    """各音高的錄音秒數，給網頁畫音域圖；沒有統計 CSV 時是空的。"""
+    data = stats_dir(bank_id, version) / "data"
+    path = next((data / n for n in ("pitch_hist.csv", "pitch_distribution.csv") if (data / n).exists()), None)
+    if not path:
+        return []
+    rows = sorted((int(r["midi"]), round(float(r.get("seconds") or r.get("total_seconds") or 0), 1))
+                  for r in dataset_charts.read_rows(path))
+    rows = [r for r in rows if r[1] >= 1]  # 不到 1 秒的音高幾乎看不見，不列出
+    return [[midi, dict(rows).get(midi, 0)] for midi in range(rows[0][0], rows[-1][0] + 1)] if rows else []
+
+
+def sync_site(cfg: dict, state: dict) -> list[str]:
+    """更新網頁的聲庫清單和立繪，傳回有變更的檔案。"""
+    if not (SITE / "index.html").exists():
+        return []
+    items, changed = [], []
+    for bank_id in cfg["voicebanks"]:
+        bank, artist = bank_view(cfg, state, bank_id), cfg["artists"][get_bank(cfg, bank_id)["artist"]]
+        st = state.get(bank_id, {})
+        status, version = st.get("status", "unreleased"), bank["version"]
+        limits = bank.get("extra_restrictions")
+        ends = [note_to_midi(n) for n in re.split("[～~]", str(bank.get("range") or ""))]
+        public = {k: (None if artist.get(k) in (None, "無") else fmt(artist[k])) for k in ("contact", "website")}
+        before = {p: p.read_bytes() for p in (ROOT / SITE_IMAGES).glob("*")}
+        image = site_image(bank_id, bank, status)
+        changed += [p.relative_to(ROOT).as_posix() for p in (ROOT / SITE_IMAGES).glob("*") if before.get(p) != p.read_bytes()]
+        items.append({
+            "id": bank_id, "name": bank["name"], "artist": str(artist["display_name"]).partition("（")[0],
+            "status": status, "version": version, "framework": bank["framework"],
+            "language": dict(zip(("zh", "en", "ja"), LANGUAGE_NAMES.get(bank["language"], (bank["language"],) * 3))),
+            "singer": bank.get("singer"), "phonemizer": bank.get("phonemizer"), "range": bank.get("range"),
+            "range_midi": ends if len(ends) == 2 and None not in ends else None,
+            "release_url": release_url(cfg, st["tag"]) if status == "public" else None,  # 規約在 Release 頁面，不直接連到 zip
+            "page": blob_url(cfg, f"voicebanks/{bank_id}/VOICEBANK.md"),
+            "terms": {lang: blob_url(cfg, f"voicebanks/{bank_id}/{name}") for lang, name in BANK_TERMS.items()},
+            "restrictions": None if limits in (None, "無") else {
+                "zh": limits, "en": bank.get("extra_restrictions_en") or limits, "ja": bank.get("extra_restrictions_ja") or limits},
+            "contact": (public["contact"] or "").partition("（")[0] or None, "website": public["website"],
+            "image": image, "pitch": site_pitch(bank_id, version),
+        })
+    items.sort(key=lambda b: b["status"] != "public")  # 可以下載的排在前面
+    text = ("// 由 scripts/svsrel.py 自動產生，請不要手動修改。\nwindow.VOICEBANKS = "
+            + re.sub(r"\[\s+(-?[\d.]+),\s+(-?[\d.]+)\s+\]", r"[\1, \2]", json.dumps(items, ensure_ascii=False, indent=2)) + ";\n")
+    path = ROOT / SITE_DATA
+    if not path.exists() or path.read_text(encoding="utf-8") != text:
+        path.write_text(text, encoding="utf-8", newline="\n")
+        changed.append(SITE_DATA)
+    return changed
+
+
 # ---------------------------------------------------------------- sync
 
 def markdown_files() -> list[Path]:
@@ -537,6 +635,7 @@ def cmd_sync(args=None, refresh: bool = True) -> None:
             if not path.exists() or path.read_text(encoding="utf-8") != new:
                 path.write_text(new, encoding="utf-8", newline="\n")
                 changed.append(path.relative_to(ROOT).as_posix())
+    changed += sync_site(cfg, state)
     print("已更新：" + ("、".join(changed) if changed else "（沒有變更）"))
 
 
@@ -591,7 +690,7 @@ def is_managed(path: str, bank_id: str) -> bool:
     """publish 可以一併 commit 的檔案：設定、狀態、文件，以及這個聲庫的資料夾。"""
     return (path in ("voicebanks.yaml", "release-state.yaml", *LICENSE_FILES.values()) or path.endswith(".md")
             or re.fullmatch(r"voicebanks/[^/]+/artist\.yaml", path) is not None
-            or path.startswith(f"voicebanks/{bank_id}/"))
+            or path == SITE_DATA or path.startswith((f"{SITE_IMAGES}/", f"voicebanks/{bank_id}/")))
 
 
 def check_git(cfg: dict, bank_id: str) -> list[str]:
@@ -645,6 +744,9 @@ def find_warnings(cfg: dict, bank_id: str) -> list[str]:
     version = get_bank(cfg, bank_id)["release"]["version"]
     if not has_stats(bank_id, version):
         warnings.append(f"experiments/{version}/data/ 缺少統計 CSV（{'、'.join(STATS_CSV)}），不會附上統計報告")
+    portrait, source = get_bank(cfg, bank_id).get("image_portrait"), bank_dir(bank_id) / get_bank(cfg, bank_id)["release"]["source"]
+    if portrait and source.exists() and not portrait_member(source, portrait):
+        warnings.append(f"聲庫包裡找不到立繪 {portrait}，網頁不會顯示立繪；請確認 image_portrait")
     note = str(get_bank(cfg, bank_id).get("status_note") or "")
     if "開發中" in note or "尚未" in note:
         warnings.append(f"status_note 仍是「{note}」，公開後文件會照樣顯示")
