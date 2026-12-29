@@ -1,11 +1,11 @@
 # Voicebank Terms of Use (Common Terms)
 
-<!--translated-from:v1.6-->
+<!--translated-from:v1.7-->
 **Language**: [繁體中文](TERMS_OF_USE.md) | English | [日本語](TERMS_OF_USE.ja.md)
 
 > This is a translation provided for reference. If it differs from the [Traditional Chinese version](TERMS_OF_USE.md), the Traditional Chinese version prevails.
 
-Version: <!--v:terms.version-->v1.6<!--/v--> | Effective date: <!--v:terms.effective_date_text_en-->the release date of each voicebank (see the voicebank-specific terms); for voicebanks released earlier, 2026-12-29, the date this version was announced<!--/v-->
+Version: <!--v:terms.version-->v1.7<!--/v--> | Effective date: <!--v:terms.effective_date_text_en-->the release date of each voicebank (see the voicebank-specific terms); for voicebanks released earlier, 2026-12-29, the date this version was announced<!--/v-->
 
 These Terms apply to every singing voicebank in this repository. Each voicebank was formally commissioned by the artist or the artist's management agency and reproduces **the voice of a real artist**. When using a voicebank, you must therefore respect the artist's personality and reputation as well as ordinary copyright rules.
 
@@ -69,7 +69,8 @@ Unless the voicebank-specific terms impose further restrictions, the User may:
    - Credit is given at the venue, in the program or on the event page as required by the voicebank-specific terms, together with a statement that the vocals are synthesized.
    - The use does not fall under Article 6, items 20, 22 or 23, such as advertising, use by an Organization, or large events.
 6. **Unpaid collaborative tuning**: An individual may use a voicebank to synthesize singing for another individual **without applying**, provided that all of the following conditions are met:
-   - No fee or other remuneration is received, and the Work is used only for non-commercial purposes.
+   - The person doing the tuning receives no fee or other remuneration and takes no share of any revenue.
+   - The Work is used only for non-commercial purposes. Videos or live streams may also earn Platform Revenue where the voicebank-specific terms allow it.
    - The other person is informed of these Terms and the voicebank-specific terms in advance. When the Work is published, both parties must comply with them and give credit as required by the voicebank-specific terms.
    - The voicebank files are not given to the other person, and the other person does not operate the voicebank on the User's device.
 
@@ -220,5 +221,6 @@ For all matters, including applications for use, commercial licensing, leaks, an
 
 | Version | Announced | Changes |
 |---|---|---|
+| v1.7 | 2026-12-29 | Unpaid collaborative tuning also requires no application when the Work earns Platform Revenue allowed by the voicebank-specific terms (amended Article 4.6) |
 | v1.6 | 2026-12-29 | Unpaid collaborative tuning between individuals no longer requires an application (added Article 4.6, amended Article 6, item 24) |
 | v1.5 | 2026-12-29 | Non-profit public performance by individuals no longer requires an application (added Article 4.5, amended Article 6, item 21) |

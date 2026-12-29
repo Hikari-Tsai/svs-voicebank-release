@@ -22,7 +22,7 @@ repo:                             # 倉庫資訊
 
 # 共通條款（TERMS_OF_USE.md）
 terms:                            # 共通條款的參數
-  version: v1.6                   # 規約版本；修改共通條款時一併更新
+  version: v1.7                   # 規約版本；修改共通條款時一併更新
   effective_date: auto            # auto = 以各聲庫在 GitHub 公開發佈的日期為生效日；也可以填固定日期 YYYY-MM-DD
   updated: 2026-12-29             # 這一版規約的公告日；修改規約時一併更新。更早發佈的聲庫，從這天起適用新版
   takedown_days: 7                # 第 9 條：收到下架通知後的處理期限（日）

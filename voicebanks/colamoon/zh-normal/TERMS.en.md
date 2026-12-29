@@ -16,7 +16,7 @@ In addition to the provisions below, this voicebank is subject to the [Voicebank
 | Producer | Hikari |
 | Contract number | SVS-2026-COLAMOON-001 (internal reference number) |
 | Applicable version | v2 |
-| Terms version / effective date | v1.6 / 2026-12-29 (release date of this voicebank) |
+| Terms version / effective date | v1.7 / 2026-12-29 (release date of this voicebank) |
 
 ## 2. Scope of Use
 
