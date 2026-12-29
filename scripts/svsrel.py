@@ -119,6 +119,10 @@ def download_url(cfg: dict, tag: str, asset: str) -> str:
     return f"https://github.com/{gh_repo(cfg)}/releases/download/{tag}/{asset}"
 
 
+def release_url(cfg: dict, tag: str) -> str:
+    return f"https://github.com/{gh_repo(cfg)}/releases/tag/{tag}"
+
+
 def rel(from_file: Path, target: str) -> str:
     """從 from_file 所在資料夾到 repo 內 target 的相對路徑（posix）。"""
     return PurePosixPath(os.path.relpath(ROOT / target, from_file.parent).replace("\\", "/")).as_posix()
@@ -149,8 +153,9 @@ def bank_view(cfg: dict, state: dict, bank_id: str) -> dict:
     st = state.get(bank_id, {})
     status = st.get("status", "unreleased")
     if status == "public":
-        bank["download"] = f"[{st['asset']}]({st['url']})"
-        bank["availability"] = bank["availability_text"] = "可下載"
+        bank["download"] = f"[{st['asset']}]({st['url']})（按下下載即表示同意使用規約）"
+        bank["availability"] = f"[**前往下載**]({release_url(cfg, st['tag'])})"
+        bank["availability_text"] = "可下載"
     elif status == "draft":
         bank["download"] = "尚未提供下載（發佈準備中）"
         bank["availability"] = "**尚未提供下載**（發佈準備中）"
@@ -277,17 +282,19 @@ def block_readme_notice(md: Path, cfg: dict, state: dict, ctx: dict) -> str:
         return ("> [!NOTE]\n"
                 "> **已開放下載的聲庫，請見下方〈聲庫一覽〉。**\n"
                 f"> 聲庫包放在 [GitHub Releases](https://github.com/{gh_repo(cfg)}/releases)，不在倉庫內。\n"
-                "> 拿到聲庫檔案不代表取得使用權，使用申請請洽藝人所屬的經紀團隊或所屬企業。\n"
+                "> 個人非商業使用免費，不需申請。\n"
+                "> **按下下載，即表示你已閱讀並同意 [LICENSE](LICENSE)、[聲庫使用規約](TERMS_OF_USE.md)和個別規約。**\n"
                 "> 安裝方式見 [聲庫安裝教學](docs/install-guide.md)。\n")
     return ("> [!NOTE]\n"
             "> **聲庫包目前尚未提供下載。**\n"
-            "> 開放下載的時間與方式另行公告。使用申請請洽藝人所屬的經紀團隊或所屬企業。\n"
+            "> 開放下載的時間另行公告。開放後，個人非商業使用免費，不需申請。\n"
             "> 安裝方式已先整理在 [聲庫安裝教學](docs/install-guide.md)。\n")
 
 
 def block_install_notice(md: Path, cfg: dict, state: dict, ctx: dict) -> str:
     if any_public(cfg, state):
-        return "> [!NOTE]\n> 各聲庫的下載連結見下方表格。\n"
+        return ("> [!IMPORTANT]\n> 各聲庫的下載連結見下方表格。"
+                "**按下下載，即表示你已閱讀並同意 [LICENSE](../LICENSE)、[聲庫使用規約](../TERMS_OF_USE.md)和個別規約；不同意請勿下載。**\n")
     return "> [!NOTE]\n> **聲庫包目前尚未提供下載。** 本教學供日後開放下載時使用。\n"
 
 
@@ -561,6 +568,8 @@ def readme_txt(cfg: dict, bank_id: str, bank: dict, version: str, release_date: 
         "",
         "【使用前請閱讀】",
         "本資料夾內的 LICENSE.txt、TERMS_OF_USE.md（共通條款）、TERMS.md（本聲庫的個別規約）。",
+        "個人非商業使用免費，不需申請；下載、安裝或使用本聲庫，即表示已閱讀並同意上述文件。",
+        "商業用途，以及法人或團體的使用，請依規約事先取得同意。",
         f"規約版本：{cfg['terms']['version']}　生效日：{package_effective(cfg, release_date)}",
         f"來源標示：{bank['credit']}",
         f"本聲庫合成的歌聲不是藝人（{artist['display_name']}）本人演唱，發表作品時請清楚標示。",
@@ -570,7 +579,7 @@ def readme_txt(cfg: dict, bank_id: str, bank: dict, version: str, release_date: 
         f"詳見：{blob_url(cfg, 'THIRD_PARTY_LICENSES.md')}",
         "",
         "【聯絡】",
-        f"使用申請、授權與所有聯絡事項，請洽{cfg['repo']['contact']}。",
+        f"商業授權與所有聯絡事項，請洽{cfg['repo']['contact']}。",
         "",
     ])
 
@@ -580,13 +589,20 @@ def release_notes(cfg: dict, bank_id: str, bank: dict, version: str, asset: str,
     return "\n".join([
         f"## {bank['display_name']} {version}",
         "",
+        "> [!IMPORTANT]",
+        "> **按下下載，即表示你已閱讀並同意下列文件；不同意請勿下載。**",
+        f"> [LICENSE]({blob_url(cfg, 'LICENSE')})｜"
+        f"[聲庫使用規約]({blob_url(cfg, 'TERMS_OF_USE.md')})｜"
+        f"[個別規約]({blob_url(cfg, f'voicebanks/{bank_id}/TERMS.md')})",
+        ">",
+        "> By downloading, you confirm that you have read and agree to the documents above. "
+        "If you do not agree, do not download.",
+        "",
         f"- 發佈日期：{release_date}",
         f"- 規約版本：{cfg['terms']['version']}（生效日：{package_effective(cfg, release_date)}）",
         f"- 聲庫名稱：{bank['name']}",
         f"- 歌手名稱：`{bank['singer']}`（{bank['framework']}，音素器 {bank['phonemizer']}）",
-        f"- 使用前請閱讀：[LICENSE]({blob_url(cfg, 'LICENSE')})、"
-        f"[聲庫使用規約]({blob_url(cfg, 'TERMS_OF_USE.md')})、"
-        f"[個別規約]({blob_url(cfg, f'voicebanks/{bank_id}/TERMS.md')})",
+        "- 個人非商業使用免費，不需申請。商業用途，以及法人或團體的使用，請依規約事先取得同意。",
         f"- 來源標示：{bank['credit']}",
         "",
         "> 本聲庫合成的歌聲不是藝人本人演唱，發表作品時請清楚標示。",
@@ -603,7 +619,7 @@ def release_notes(cfg: dict, bank_id: str, bank: dict, version: str, asset: str,
         "",
         "| 檔案 | 說明 |",
         "|---|---|",
-        f"| `{asset}` | 聲庫包，內含 LICENSE.txt、規約、安裝教學和 readme.txt |",
+        f"| `{asset}` | 聲庫包，內含 LICENSE.txt、規約、安裝教學和 readme.txt（**下載即表示同意使用條款**） |",
         "| `INSTALL.md` | 安裝教學 |",
         "| `TERMS_OF_USE.md` | 聲庫使用規約（共通條款） |",
         f"| `{terms_asset}` | 本聲庫的個別規約 |",
@@ -787,7 +803,7 @@ def cmd_publish(args) -> None:
     bank = get_bank(cfg, bank_id)
     version = bank["release"]["version"]
     tag = tag_for(bank_id, version)
-    url = f"https://github.com/{gh_repo(cfg)}/releases/tag/{tag}"
+    url = release_url(cfg, tag)
     status = release_status(cfg, tag)
 
     if status == "public":

@@ -7,31 +7,38 @@ All rights reserved.
 
 本倉庫不是開源專案，沒有採用任何開源授權（例如 MIT、Apache、GPL 或
 Creative Commons）。除了下列明文規定的情形以外，不得複製、散布、修改
-或使用本倉庫的任何內容。
+或使用本倉庫的任何內容。著作權法等法律允許的合理使用，不在此限。
+
+本文件說明各部分適用哪份授權。聲庫和官方圖片的使用條件，與聲庫使用規約
+或個別規約不一致時，以規約為準。
 
 
 1. 各部分適用的授權
 -------------------
 
   (1) 聲庫
-      範圍：voicebanks/ 底下的聲庫包，包括模型權重、設定檔、字典、
-            圖片和說明文件。
+      範圍：voicebanks/ 底下的聲庫包，包括模型權重、設定檔、字典
+            和說明文件，以及用聲庫合成的產出音訊。
       授權：自訂授權。依下列兩份文件使用：
             - 聲庫使用規約（共通條款）：TERMS_OF_USE.md
             - 各聲庫的個別規約：voicebanks/<藝人>/<聲庫>/TERMS.md
             兩者有衝突時，以個別規約為準；與權利人簽訂的書面合約另有
             約定的，以合約為準。
 
-  (2) 第三方元件
+  (2) 官方圖片
+      範圍：聲庫包內的角色圖、立繪等圖片，以及權利人標明可供使用的圖片。
+      授權：和聲庫分開授權，依聲庫使用規約第 7 條和個別規約使用。
+
+  (3) 第三方元件
       範圍：聲庫包內的第三方元件，例如 dsvocoder/ 底下的聲碼器。
       授權：依各元件的原授權，例如 CC BY-NC-SA 4.0。
             本授權聲明、聲庫使用規約和個別規約的限制，都不適用於第三方
             元件本身；使用者對第三方元件的權利，依該元件的授權決定。
             詳見 THIRD_PARTY_LICENSES.md。
 
-  (3) 文件、實驗紀錄、統計資料與程式
-      範圍：README.md、docs/、experiments/ 底下的文件、圖表、CSV 和
-            程式碼。
+  (4) 文件、實驗紀錄、統計資料與程式
+      範圍：本倉庫的其他內容，包括 README.md、docs/、assets/、scripts/，
+            以及 experiments/ 底下的文件、圖表、CSV 和程式碼。
       授權：All rights reserved。未經書面同意，不得複製或散布。
 
 
@@ -48,8 +55,15 @@ Creative Commons）。除了下列明文規定的情形以外，不得複製、�
 3. 取得使用權
 -------------
 
-  只有經權利人或製作方書面同意的使用者，才能使用本倉庫的聲庫。
-  取得聲庫檔案，不代表取得使用權。
+  按下下載，或安裝、複製、以其他方式使用聲庫，即表示已閱讀並同意本授權
+  聲明、聲庫使用規約和該聲庫的個別規約；不同意的，請勿下載或使用。
+
+  聲庫免費提供給個人使用，不需申請：從本倉庫的 GitHub Releases 等官方
+  發佈管道下載並同意上述文件後，就可以在規約允許的範圍內使用。
+
+  法人或團體的使用、商業用途，以及規約列明的其他用途，除了規約明文允許
+  的以外（例如學校課堂教學），仍須事先取得書面同意。從其他管道取得聲庫
+  檔案的，不取得使用權。
 
 
 4. 權利保留
@@ -73,12 +87,23 @@ This repository is NOT open source. All rights reserved, except:
 
   - Voicebanks are licensed under a custom license: see TERMS_OF_USE.md
     and the TERMS.md of each voicebank.
+  - Official images are licensed separately from the voicebanks: see
+    Article 7 of TERMS_OF_USE.md.
   - Third-party components (e.g. the vocoder in dsvocoder/) remain under
     their original licenses (e.g. CC BY-NC-SA 4.0). The restrictions of
     this repository do not apply to them. See THIRD_PARTY_LICENSES.md.
 
-The voices belong to the respective artists. Only users authorized in
-writing by the rights holders may use the voicebanks. For any inquiry,
-please contact the artist's management agency or company.
+By downloading, installing, copying or otherwise using a voicebank, you
+confirm that you have read and agree to this notice, TERMS_OF_USE.md and
+the TERMS.md of that voicebank. If you do not agree, do not download or
+use it.
+
+The voices belong to the respective artists. Individuals may download the
+voicebanks from the official releases and use them free of charge, without
+applying, as long as they agree to and follow the terms. Unless the terms
+expressly allow it (e.g. classroom teaching), use by companies or
+organizations, commercial use, and other uses listed in the terms require
+prior written permission. For any inquiry, please contact the artist's
+management agency or company.
 
 The Traditional Chinese version prevails in case of any discrepancy.
