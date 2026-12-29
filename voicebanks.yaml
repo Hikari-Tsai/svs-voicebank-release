@@ -22,7 +22,7 @@ repo:                             # 倉庫資訊
 
 # 共通條款（TERMS_OF_USE.md）
 terms:                            # 共通條款的參數
-  version: v1.5                   # 規約版本；修改共通條款時一併更新
+  version: v1.6                   # 規約版本；修改共通條款時一併更新
   effective_date: auto            # auto = 以各聲庫在 GitHub 公開發佈的日期為生效日；也可以填固定日期 YYYY-MM-DD
   updated: 2026-12-29             # 這一版規約的公告日；修改規約時一併更新。更早發佈的聲庫，從這天起適用新版
   takedown_days: 7                # 第 9 條：收到下架通知後的處理期限（日）
@@ -47,7 +47,7 @@ scope_template:
   - {key: live,               label: 公開演出、活動現場播放,                             default: 個人非營利允許，需標示來源（共通條款第 4 條第 5 項）；其他需事先書面同意}
   - {key: embedded,           label: 遊戲、App 或其他產品內建**產出音訊**,               default: 需事先書面同意}
   - {key: corporate,          label: 法人或團體的使用（含法人經營的頻道）,               default: 需事先書面同意}
-  - {key: commission,         label: 接受委託代為合成（代調教）,                         default: 需事先書面同意}
+  - {key: commission,         label: 接受委託代為合成（代調教）,                         default: 個人之間無償合作允許，需標示來源（共通條款第 4 條第 6 項）；其他需事先書面同意}
   - {key: education,          label: 學校課堂教學,                                       default: 允許（共通條款第 4 條第 4 項）}
   - {key: speech,             label: 語音、對話、旁白（非歌唱）,                         default: 不允許}
   - {key: artist_name,        label: 使用藝人姓名宣傳作品,                               default: 只能用於標示來源}
@@ -111,6 +111,9 @@ translations:
   "個人非營利允許，需標示來源（共通條款第 4 條第 5 項）；其他需事先書面同意":
     en: "Allowed for non-profit performance by individuals, credit required (Common Terms, Article 4.5); otherwise prior written consent required"
     ja: "個人による非営利の上演は可、クレジット表記が必要（共通規約第4条第5項）。その他は事前に書面による同意が必要"
+  "個人之間無償合作允許，需標示來源（共通條款第 4 條第 6 項）；其他需事先書面同意":
+    en: "Allowed for unpaid collaboration between individuals, credit required (Common Terms, Article 4.6); otherwise prior written consent required"
+    ja: "個人間の無償の共同制作は可、クレジット表記が必要（共通規約第4条第6項）。その他は事前に書面による同意が必要"
   "允許（共通條款第 4 條第 4 項）":
     en: "Allowed (Common Terms, Article 4.4)"
     ja: "可（共通規約第4条第4項）"

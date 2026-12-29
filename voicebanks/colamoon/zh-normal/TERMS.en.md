@@ -16,7 +16,7 @@ In addition to the provisions below, this voicebank is subject to the [Voicebank
 | Producer | Hikari |
 | Contract number | SVS-2026-COLAMOON-001 (internal reference number) |
 | Applicable version | v2 |
-| Terms version / effective date | v1.5 / 2026-12-29 (release date of this voicebank) |
+| Terms version / effective date | v1.6 / 2026-12-29 (release date of this voicebank) |
 
 ## 2. Scope of Use
 
@@ -32,7 +32,7 @@ The table below shows how **Works made with the voicebank** may be used. Accordi
 | Public performance and playback at events | Allowed for non-profit performance by individuals, credit required (Common Terms, Article 4.5); otherwise prior written consent required | Allowed for non-profit performance by individuals, credit required (Common Terms, Article 4.5); otherwise prior written consent required |
 | Embedding **Output Audio** in games, apps or other products | Prior written consent required | Prior written consent required |
 | Use by an Organization (including channels operated by a company) | Prior written consent required | Prior written consent required |
-| Commissioned synthesis for others (tuning services) | Prior written consent required | Prior written consent required |
+| Commissioned synthesis for others (tuning services) | Allowed for unpaid collaboration between individuals, credit required (Common Terms, Article 4.6); otherwise prior written consent required | Allowed for unpaid collaboration between individuals, credit required (Common Terms, Article 4.6); otherwise prior written consent required |
 | Classroom teaching at schools | Allowed (Common Terms, Article 4.4) | Allowed (Common Terms, Article 4.4) |
 | Speech, dialogue and narration (non-singing) | Not allowed | Not allowed |
 | Using the artist's name to promote Works | For credit only | For credit only |
