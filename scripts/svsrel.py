@@ -1117,7 +1117,8 @@ def terms_files(cfg: dict, state: dict, bank_id: str, entry: dict, effective: st
 
     def packaged(path: Path, lang: str, text: str | None = None) -> str:
         text = text or render(path, path.read_text(encoding="utf-8"), cfg, state)
-        return stamp_terms(strip_markers(absolutize_links(text, path, cfg)), cfg, bank, entry["version"],
+        named = {**bank, "name": english_name(cfg, bank_id, bank["name"])} if lang == "en" else bank
+        return stamp_terms(strip_markers(absolutize_links(text, path, cfg)), cfg, named, entry["version"],
                            entry["released_at"], lang, updated)
 
     common = {name: packaged(ROOT / name, lang) for lang, name in {"zh": "TERMS_OF_USE.md", **TERMS_TRANSLATIONS}.items()}

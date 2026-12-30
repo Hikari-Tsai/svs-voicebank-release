@@ -48,7 +48,8 @@
 
 | 版本 | acoustic | variance | 發佈日期 | 狀態 | 紀錄 |
 |---|---|---|---|---|---|
-| v2 | 100k | 80k | <!--v:bank.release_date-->2026-12-29<!--/v--> | <!--v:bank.status_note-->正式版<!--/v--> | [experiments/v2/EXPERIMENT.md](experiments/v2/EXPERIMENT.md)；聲庫包 `colamoon_v2.zip` <!--v:bank.availability_text-->可下載<!--/v-->（不在本倉庫內，雜湊值見 [`v2/checksums.sha256`](v2/checksums.sha256)） |
+| v2.1 | 100k | 80k | <!--v:bank.release_date-->未發佈<!--/v--> | <!--v:bank.status_note-->正式版<!--/v--> | [experiments/v2.1/EXPERIMENT.md](experiments/v2.1/EXPERIMENT.md)；聲庫包 `colamoon_v2.1.zip` <!--v:bank.availability_text-->尚未提供下載<!--/v-->（不在本倉庫內，雜湊值見 [`v2.1/checksums.sha256`](v2.1/checksums.sha256)） |
+| v2 | 100k | 80k | 2026-12-29 | 正式版，由 v2.1 取代（模型相同） | [experiments/v2/EXPERIMENT.md](experiments/v2/EXPERIMENT.md)；聲庫包 `colamoon_v2.zip` 可下載（不在本倉庫內，雜湊值見 [`v2/checksums.sha256`](v2/checksums.sha256)） |
 
 各版本差異見 [CHANGELOG.md](CHANGELOG.md)。
 
@@ -56,5 +57,6 @@
 
 | 路徑 | 內容 |
 |---|---|
+| `experiments/v2.1/EXPERIMENT.md` | v2.1 紀錄：和 v2 的差異；統計圖和數據與 v2 相同 |
 | `experiments/v2/EXPERIMENT.md` | v2 實驗紀錄：資料、訓練設定、結果、待辦 |
 | `experiments/v2/*.svg`、`data/*.csv` | 訓練資料的統計圖和原始數據 |

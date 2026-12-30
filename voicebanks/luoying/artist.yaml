@@ -34,7 +34,7 @@ voicebanks:
     status_note: 正式版  # 目前狀態，會公開顯示；正式發佈前改掉「開發中」
     rights_holder: 月洛櫻             # 權利人：藝人本人或經紀單位名稱
     license_period_region: 不限期（可依共通條款第 10 條終止） / 全世界   # 授權期間 / 地區
-    credit: "Vocal：月洛櫻 SVS 聲庫（月洛櫻 v1 / DiffSinger）"  # 來源標示格式，使用者發表作品時要照這樣寫
+    credit: "Vocal：月洛櫻 SVS 聲庫（月洛櫻 v1.1 / DiffSinger）"  # 來源標示格式，使用者發表作品時要照這樣寫
     credit_note: 本作品為合成歌聲，非月洛櫻本人演唱   # 來源標示的補充；不需要時寫「無」
     credit_note_en: This work uses synthesized singing and is not performed by Luoying.  # 上一項的英文翻譯
     credit_note_ja: 本作品は合成音声による歌唱であり、月洛櫻本人の歌唱ではありません。  # 上一項的日文翻譯
@@ -47,9 +47,9 @@ voicebanks:
     revenue_share_en: Platform revenue (ad revenue and viewer support) does not need to be shared. Other commercial use is subject to individual agreement.  # 上一項的英文翻譯
     revenue_share_ja: プラットフォーム収益（広告収入、投げ銭など）は分配不要です。その他の商用利用については、個別にご相談ください。  # 上一項的日文翻譯
     # 本聲庫的額外限制；沒有時寫「無」，也不需要翻譯。
-    extra_restrictions: 禁止將角色立繪作為素材用於 AI 訓練及二改創作。  # 個別規約第 5 條的中文內容
-    extra_restrictions_en: Using the character illustrations as material for AI training or for modified derivative works is prohibited.  # 英文翻譯，用於英文版個別規約和 Release 頁面
-    extra_restrictions_ja: キャラクターの立ち絵を素材として、AI 学習や改変による創作に使用することは禁止です。  # 日文翻譯，用於日文版個別規約和 Release 頁面
+    extra_restrictions: 禁止將角色立繪作為素材用於二改創作。  # 個別規約第 5 條的中文內容
+    extra_restrictions_en: Using the character illustrations as material for modified derivative works is prohibited.  # 英文翻譯，用於英文版個別規約和 Release 頁面
+    extra_restrictions_ja: キャラクターの立ち絵を素材として、改変による創作に使用することは禁止です。  # 日文翻譯，用於日文版個別規約和 Release 頁面
     scope:                        # 使用範圍：先採用建議的預設值，請依合約確認；null = 未定
       non_commercial: 允許，不需申請，需標示來源  # 非商業作品：個人投稿、同好分享
       platform_revenue: 允許，需標示來源  # 影片或直播的平台收益：廣告分潤、贊助
@@ -78,7 +78,7 @@ voicebanks:
       training_steps: 100k / 50k                # 聲庫包採用的訓練步數：acoustic / variance
       audio: 44.1 kHz / 128                     # 取樣率 / 梅爾頻帶數
     release:                      # 發佈設定：出新版本時修改這一段
-      version: v1                 # 版本號，要和 CHANGELOG.md 的段落、版本資料夾同名
-      source: v1/release/luoying_v1.zip    # 交付原檔（相對於聲庫資料夾）
-      package_root: luoying_v1             # zip 內的最上層資料夾
-      asset: luoying_ja-normal_v1.zip      # 上傳到 GitHub Release 的檔名
+      version: v1.1               # 版本號，要和 CHANGELOG.md 的段落、版本資料夾同名
+      source: v1.1/release/luoying_v1.1.zip    # 交付原檔（相對於聲庫資料夾）
+      package_root: luoying_v1  # zip 內的最上層資料夾；和 v1 同名，安裝時會覆蓋舊版
+      asset: luoying_ja-normal_v1.1.zip      # 上傳到 GitHub Release 的檔名
