@@ -1,4 +1,4 @@
-# Voicebank-Specific Terms: 犬音多帕(暫) (topa / ja-normal)
+# Voicebank-Specific Terms: Topa (topa / ja-normal)
 
 <!--generated: 由 scripts/svsrel.py 產生，請修改 artist.yaml 或 templates/voicebank/bank/ 的範本，不要直接修改本檔-->
 **Language**: [繁體中文](TERMS.md) | English | [日本語](TERMS.ja.md)
@@ -11,12 +11,12 @@ In addition to the provisions below, this voicebank is subject to the [Voicebank
 
 | Item | Details |
 |---|---|
-| Voicebank name | 犬音多帕(暫) (voice provided by 多帕) |
-| Rights Holder | 多帕 |
+| Voicebank name | Topa (voice provided by Topa; original name: 犬音多帕(暫)) |
+| Rights Holder | Topa |
 | Producer | Hikari |
 | Contract number | SVS-2026-TOPA-001 (internal reference number) |
 | Applicable version | v3 |
-| Terms version / effective date | v1.7 / release date of this voicebank |
+| Terms version / effective date | v1.7 / 2026-12-30 (release date of this voicebank) |
 
 ## 2. Scope of Use
 
@@ -45,8 +45,8 @@ Devices on which it may be installed: computers or devices owned and operated by
 | Item | Details |
 |---|---|
 | Official Images | `topa.jpg` (icon) and `topa_body.png` (character illustration) in the voicebank package |
-| Copyright owner of the images | 多帕 |
-| Image rights notice | `「犬音多帕(暫)」立繪的著作權屬於多帕。© 多帕` (Copyright in the illustration of "犬音多帕(暫)" belongs to 多帕.) |
+| Copyright owner of the images | Topa |
+| Image rights notice | `「犬音多帕(暫)」立繪的著作權屬於多帕。© 多帕` (Copyright in the illustration of "Topa" belongs to Topa.) |
 | Use together with a Work (non-profit, or videos and live streams for which these terms allow Platform Revenue) | No application needed, under Common Terms, Article 7, item 1 |
 | Using the illustration as material for AI training | **Not allowed** (Common Terms, Article 7, item 4) |
 | Non-profit fan works (newly created fan art that does not use the illustration as material) | No application needed, under Common Terms, Article 7, item 2. Videos and live streams for which these terms allow Platform Revenue may also use them |
@@ -66,7 +66,7 @@ The v3 voicebank package contains the vocoder PC-NSF-HiFiGAN 2025.02 (CC BY-NC-S
 
 > Vocal：犬音多帕 SVS 聲庫（Topa_ja_v3 / DiffSinger）
 
-Additional note: This work uses synthesized singing and is not performed by 多帕.
+Additional note: This work uses synthesized singing and is not performed by Topa.
 
 ## 4. Revenue Sharing
 
@@ -78,7 +78,7 @@ None
 
 ## 6. Applications and Contact
 
-For applications for use, licensing and all other matters, contact the management team or company of 多帕:
+For applications for use, licensing and all other matters, contact the management team or company of Topa:
 
 - Contact: samoyed.topa1120@gmail.com
 - Official website: https://samoyedtopa1120-cmd.github.io/topa-homepage/

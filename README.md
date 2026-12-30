@@ -49,9 +49,9 @@
 <!--auto:catalog-->
 | 聲庫名稱 | 聲庫 ID | 藝人 | 委託單位 | 語言 | 合成框架 | 版本 | 規約 | 狀態 |
 |---|---|---|---|---|---|---|---|---|
-| [可樂月月](voicebanks/colamoon/zh-normal/VOICEBANK.md) | `colamoon/zh-normal` | 可樂月月（colamoon） | 可樂月月 | zh | DiffSinger | v2 | [個別規約](voicebanks/colamoon/zh-normal/TERMS.md)（[EN](voicebanks/colamoon/zh-normal/TERMS.en.md)｜[日本語](voicebanks/colamoon/zh-normal/TERMS.ja.md)） | 正式版；[**前往下載**](https://github.com/Hikari-Tsai/svs-voicebank-release/releases/tag/colamoon-zh-normal-v2) |
+| [可樂月月](voicebanks/colamoon/zh-normal/VOICEBANK.md) | `colamoon/zh-normal` | 可樂月月（colamoon） | 可樂月月 | zh | DiffSinger | v2.1 | [個別規約](voicebanks/colamoon/zh-normal/TERMS.md)（[EN](voicebanks/colamoon/zh-normal/TERMS.en.md)｜[日本語](voicebanks/colamoon/zh-normal/TERMS.ja.md)） | 正式版；[**前往下載**](https://github.com/Hikari-Tsai/svs-voicebank-release/releases/tag/colamoon-zh-normal-v2.1) |
 | [月洛櫻](voicebanks/luoying/ja-normal/VOICEBANK.md) | `luoying/ja-normal` | 月洛櫻（luoying） | 月洛櫻/蕾兒娛樂 | ja | DiffSinger | v1 | [個別規約](voicebanks/luoying/ja-normal/TERMS.md)（[EN](voicebanks/luoying/ja-normal/TERMS.en.md)｜[日本語](voicebanks/luoying/ja-normal/TERMS.ja.md)） | 正式版；[**前往下載**](https://github.com/Hikari-Tsai/svs-voicebank-release/releases/tag/luoying-ja-normal-v1) |
-| [犬音多帕(暫)](voicebanks/topa/ja-normal/VOICEBANK.md) | `topa/ja-normal` | 多帕（topa） | 多帕 | ja | DiffSinger | v3 | [個別規約](voicebanks/topa/ja-normal/TERMS.md)（[EN](voicebanks/topa/ja-normal/TERMS.en.md)｜[日本語](voicebanks/topa/ja-normal/TERMS.ja.md)） | 開發中（v3 尚未試唱評估）；**尚未提供下載** |
+| [犬音多帕(暫)](voicebanks/topa/ja-normal/VOICEBANK.md) | `topa/ja-normal` | 多帕（topa） | 多帕 | ja | DiffSinger | v3 | [個別規約](voicebanks/topa/ja-normal/TERMS.md)（[EN](voicebanks/topa/ja-normal/TERMS.en.md)｜[日本語](voicebanks/topa/ja-normal/TERMS.ja.md)） | 開發中（v3 尚未試唱評估）；**尚未提供下載**（發佈準備中） |
 <!--/auto:catalog-->
 
 點聲庫名稱可以看詳細介紹。

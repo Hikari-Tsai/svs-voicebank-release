@@ -14,5 +14,5 @@
 <!--auto:artist-banks-->
 | 聲庫名稱 | 聲庫 ID | 語言 | 框架 | 最新版本 | 狀態 |
 |---|---|---|---|---|---|
-| [犬音多帕(暫)](ja-normal/VOICEBANK.md) | `ja-normal` | ja | DiffSinger | v3 | 開發中（v3 尚未試唱評估）；**尚未提供下載** |
+| [犬音多帕(暫)](ja-normal/VOICEBANK.md) | `ja-normal` | ja | DiffSinger | v3 | 開發中（v3 尚未試唱評估）；**尚未提供下載**（發佈準備中） |
 <!--/auto:artist-banks-->

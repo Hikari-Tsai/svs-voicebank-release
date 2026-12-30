@@ -15,14 +15,14 @@ In addition to the provisions below, this voicebank is subject to the [Voicebank
 | Rights Holder | Cola Moon |
 | Producer | Hikari |
 | Contract number | SVS-2026-COLAMOON-001 (internal reference number) |
-| Applicable version | v2 |
-| Terms version / effective date | v1.7 / 2026-12-29 (release date of this voicebank) |
+| Applicable version | v2.1 |
+| Terms version / effective date | v1.7 / 2026-12-30 (release date of this voicebank) |
 
 ## 2. Scope of Use
 
 The table below shows how **Works made with the voicebank** may be used. According to OpenVPI's official documentation, commercial works synthesized with the bundled vocoder are not constrained by the vocoder's license, so the table is based solely on the agreement with the artist. See [Third-Party Licenses](../../../THIRD_PARTY_LICENSES.md#2-1-用聲庫合成的作品不受聲碼器授權限制) (in Chinese).
 
-| Use | Default | This voicebank (v2) |
+| Use | Default | This voicebank (v2.1) |
 |---|---|---|
 | Non-commercial Works (personal posts, sharing with fellow fans) | Allowed without applying; credit required | Allowed without applying; credit required |
 | Platform Revenue from videos or live streams (ad revenue, viewer support) | Allowed; credit required | Allowed; credit required |
@@ -56,7 +56,7 @@ Devices on which it may be installed: computers or devices owned and operated by
 
 ## 2-2. Distribution of the Voicebank Package
 
-The v2 voicebank package contains the vocoder PC-NSF-HiFiGAN 2025.02 (CC BY-NC-SA 4.0). Therefore:
+The v2.1 voicebank package contains the vocoder PC-NSF-HiFiGAN 2025.02 (CC BY-NC-SA 4.0). Therefore:
 
 - When the voicebank package is provided, `NOTICE.txt` and `STATEMENTS.txt` in `dsvocoder/` must not be deleted.
 - **No fee may be charged for the vocoder.** Before the voicebank package is provided for a fee, remove `dsvocoder/` and ask users to download the vocoder from the [official OpenVPI page](https://openvpi.github.io/vocoders/), or give the notice described in [Third-Party Licenses 2-2](../../../THIRD_PARTY_LICENSES.md#2-2-散布聲庫包要遵守聲碼器的條件) (in Chinese) before purchase.
@@ -64,7 +64,7 @@ The v2 voicebank package contains the vocoder PC-NSF-HiFiGAN 2025.02 (CC BY-NC-S
 
 ## 3. Credit Format
 
-> Vocal：可樂月月 SVS 聲庫（可樂月月 v2 / DiffSinger）
+> Vocal：可樂月月 SVS 聲庫（可樂月月 v2.1 / DiffSinger）
 
 Additional note: This work uses synthesized singing and is not performed by Cola Moon.
 

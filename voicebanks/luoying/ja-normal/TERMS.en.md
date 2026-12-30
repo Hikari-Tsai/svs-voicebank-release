@@ -48,7 +48,7 @@ Devices on which it may be installed: computers or devices owned and operated by
 | Copyright owner of the images | Luoying |
 | Image rights notice | `「月洛櫻」立繪的著作權屬於月洛櫻。© 月洛櫻` (Copyright in the illustration of "Luoying" belongs to Luoying.) |
 | Use together with a Work (non-profit, or videos and live streams for which these terms allow Platform Revenue) | No application needed, under Common Terms, Article 7, item 1 |
-| Using the illustration as material for AI training | **Not allowed** (Section 5 of these terms; Common Terms, Article 7, item 4) |
+| Using the illustration as material for AI training | **Not allowed** (Common Terms, Article 7, item 4) |
 | Using the illustration as material for modified derivative works | **Not allowed** (Section 5 of these terms). This means works that directly alter the content of the illustration itself, such as repainting, recoloring or splicing. Resizing, cropping, removing the background, adding text or subtitles, and compositing into a background or video under Common Terms, Article 7, item 1 are not included |
 | Non-profit fan works (newly created fan art that does not use the illustration as material) | No application needed, under Common Terms, Article 7, item 2. Videos and live streams for which these terms allow Platform Revenue may also use them |
 | Hand-drawn copies | Not allowed |
@@ -65,7 +65,7 @@ The v1 voicebank package contains the vocoder PC-NSF-HiFiGAN 2025.02 (CC BY-NC-S
 
 ## 3. Credit Format
 
-> Vocal：月洛櫻 SVS 聲庫（月洛櫻 v1 / DiffSinger）
+> Vocal：月洛櫻 SVS 聲庫（月洛櫻 v1.1 / DiffSinger）
 
 Additional note: This work uses synthesized singing and is not performed by Luoying.
 
@@ -75,7 +75,7 @@ Platform revenue (ad revenue and viewer support) does not need to be shared. Oth
 
 ## 5. Additional Restrictions for This Voicebank
 
-Using the character illustrations as material for AI training or for modified derivative works is prohibited.
+Using the character illustrations as material for modified derivative works is prohibited.
 
 ## 6. Applications and Contact
 

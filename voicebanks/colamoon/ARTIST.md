@@ -14,5 +14,5 @@
 <!--auto:artist-banks-->
 | 聲庫名稱 | 聲庫 ID | 語言 | 框架 | 最新版本 | 狀態 |
 |---|---|---|---|---|---|
-| [可樂月月](zh-normal/VOICEBANK.md) | `zh-normal` | zh | DiffSinger | v2 | 正式版；[**前往下載**](https://github.com/Hikari-Tsai/svs-voicebank-release/releases/tag/colamoon-zh-normal-v2) |
+| [可樂月月](zh-normal/VOICEBANK.md) | `zh-normal` | zh | DiffSinger | v2.1 | 正式版；[**前往下載**](https://github.com/Hikari-Tsai/svs-voicebank-release/releases/tag/colamoon-zh-normal-v2.1) |
 <!--/auto:artist-banks-->

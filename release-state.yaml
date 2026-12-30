@@ -1,13 +1,13 @@
 # 由 scripts/svsrel.py 自動產生，請不要手動修改。
 colamoon/zh-normal:
-  asset: colamoon_zh-normal_v2.zip
-  published_at: '2026-12-29'
-  released_at: '2026-12-29'
-  sha256: 3d4a7b84785ad0e497e531334b6f49d7b6f73f6723fd38cba84820c4e004c7d7
+  asset: colamoon_zh-normal_v2.1.zip
+  published_at: '2026-12-30'
+  released_at: '2026-12-30'
+  sha256: fe8374a347c2a8bf6c6856f94d62af86ae44a3b1c3cb1f5b6451501af1e8c3a0
   status: public
-  tag: colamoon-zh-normal-v2
-  url: https://github.com/Hikari-Tsai/svs-voicebank-release/releases/download/colamoon-zh-normal-v2/colamoon_zh-normal_v2.zip
-  version: v2
+  tag: colamoon-zh-normal-v2.1
+  url: https://github.com/Hikari-Tsai/svs-voicebank-release/releases/download/colamoon-zh-normal-v2.1/colamoon_zh-normal_v2.1.zip
+  version: v2.1
 luoying/ja-normal:
   asset: luoying_ja-normal_v1.zip
   published_at: '2026-12-29'
@@ -17,3 +17,11 @@ luoying/ja-normal:
   tag: luoying-ja-normal-v1
   url: https://github.com/Hikari-Tsai/svs-voicebank-release/releases/download/luoying-ja-normal-v1/luoying_ja-normal_v1.zip
   version: v1
+topa/ja-normal:
+  asset: topa_ja-normal_v3.zip
+  released_at: '2026-12-30'
+  sha256: 23044282f69aac6730f91d3323f7dbc2b3a1cfa20a9f65683ee8e7dd42ff9c8c
+  status: draft
+  tag: topa-ja-normal-v3
+  url: https://github.com/Hikari-Tsai/svs-voicebank-release/releases/download/topa-ja-normal-v3/topa_ja-normal_v3.zip
+  version: v3

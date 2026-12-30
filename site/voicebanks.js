@@ -7,7 +7,7 @@ window.VOICEBANKS = [
     "artist": "可樂月月",
     "artist_en": "Cola Moon",
     "status": "public",
-    "version": "v2",
+    "version": "v2.1",
     "framework": "DiffSinger",
     "language": {
       "zh": "中文",
@@ -18,8 +18,8 @@ window.VOICEBANKS = [
     "phonemizer": "DIFFS ZH",
     "range": "G3～C5",
     "range_midi": [55, 72],
-    "release_date": "2026-12-29",
-    "release_url": "https://github.com/Hikari-Tsai/svs-voicebank-release/releases/tag/colamoon-zh-normal-v2",
+    "release_date": "2026-12-30",
+    "release_url": "https://github.com/Hikari-Tsai/svs-voicebank-release/releases/tag/colamoon-zh-normal-v2.1",
     "page": "https://github.com/Hikari-Tsai/svs-voicebank-release/blob/main/voicebanks/colamoon/zh-normal/VOICEBANK.md",
     "terms": {
       "zh": "https://github.com/Hikari-Tsai/svs-voicebank-release/blob/main/voicebanks/colamoon/zh-normal/TERMS.md",
@@ -221,7 +221,7 @@ window.VOICEBANKS = [
       "commercial_release": "ask"
     },
     "credit": {
-      "text": "Vocal：可樂月月 SVS 聲庫（可樂月月 v2 / DiffSinger）",
+      "text": "Vocal：可樂月月 SVS 聲庫（可樂月月 v2.1 / DiffSinger）",
       "note": {
         "zh": "本作品為合成歌聲，非可樂月月本人演唱",
         "en": "This work uses synthesized singing and is not performed by Cola Moon.",
@@ -292,9 +292,9 @@ window.VOICEBANKS = [
       "ja": "https://github.com/Hikari-Tsai/svs-voicebank-release/blob/main/voicebanks/luoying/ja-normal/TERMS.ja.md"
     },
     "restrictions": {
-      "zh": "禁止將角色立繪作為素材用於 AI 訓練及二改創作。",
-      "en": "Using the character illustrations as material for AI training or for modified derivative works is prohibited.",
-      "ja": "キャラクターの立ち絵を素材として、AI 学習や改変による創作に使用することは禁止です。"
+      "zh": "禁止將角色立繪作為素材用於二改創作。",
+      "en": "Using the character illustrations as material for modified derivative works is prohibited.",
+      "ja": "キャラクターの立ち絵を素材として、改変による創作に使用することは禁止です。"
     },
     "specs": {
       "zh": [
@@ -490,7 +490,7 @@ window.VOICEBANKS = [
       "commercial_release": "ask"
     },
     "credit": {
-      "text": "Vocal：月洛櫻 SVS 聲庫（月洛櫻 v1 / DiffSinger）",
+      "text": "Vocal：月洛櫻 SVS 聲庫（月洛櫻 v1.1 / DiffSinger）",
       "note": {
         "zh": "本作品為合成歌聲，非月洛櫻本人演唱",
         "en": "This work uses synthesized singing and is not performed by Luoying.",
@@ -541,10 +541,10 @@ window.VOICEBANKS = [
   {
     "id": "topa/ja-normal",
     "name": "犬音多帕(暫)",
-    "name_en": "犬音多帕(暫)",
+    "name_en": "Topa",
     "artist": "多帕",
-    "artist_en": "多帕",
-    "status": "unreleased",
+    "artist_en": "Topa",
+    "status": "draft",
     "version": "v3",
     "framework": "DiffSinger",
     "language": {
@@ -762,7 +762,7 @@ window.VOICEBANKS = [
       "text": "Vocal：犬音多帕 SVS 聲庫（Topa_ja_v3 / DiffSinger）",
       "note": {
         "zh": "本作品為合成歌聲，非多帕本人演唱",
-        "en": "This work uses synthesized singing and is not performed by 多帕.",
+        "en": "This work uses synthesized singing and is not performed by Topa.",
         "ja": "本作品は合成音声による歌唱であり、多帕本人の歌唱ではありません。"
       }
     },
