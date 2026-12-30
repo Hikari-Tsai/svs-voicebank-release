@@ -41,8 +41,8 @@ en: {uses:{non_commercial:['Non-commercial works','personal posts, sharing with 
   t3c:'Before submitting the form, check every related term one by one. Make sure that you accept them all and are able to see the collaboration through.', t3r:'Basic requirements include being 18 or older, providing at least 2 hours of dry vocals, and agreeing to release the finished voicebank for free.', t3a:'See the terms and form (in Chinese)',
   aboutH:'I\'m Hikari', ab1:'I am a music creator and mixing engineer, and work as a software engineer at a music company. I have trained voicebanks for several artists with over a million followers, and for many independent VTubers.',
   ab2:'Much of the training framework, tools and code behind this comes from the generous work of other engineers. Sharing the finished voicebanks for free is a way to carry that spirit on.', abLink:'My background and music',
-  s1h:'Training: A singer records many performances', s1p:'Recordings of a real singer go through standard mastering and post-production, then are segmented and cataloged at the phoneme level. Training uses attention or convolution, so the voicebank learns the singer’s voice and way of singing by itself.', s2h:'Editing: A composer writes the melody and lyrics', s2p:'They arrange the notes in OpenUtau, then fine-tune the details and dynamics of the singing (known as tuning).',
-  s3h:'Rendering: The voicebank sings it', s3p:'A neural network removes noise step by step to work out the spectrum of the singing voice, and a vocoder then turns that spectrum into sound. The melody shown is the one you arranged at the top of the page. It remains an instrument and does not replace the creator.',
+  s1h:'Data: A singer records many performances', s1p:'Recordings of a real singer go through standard mastering and post-production, then are segmented and cataloged at the phoneme level.', s2h:'Training: The voicebank learns to sing like the singer', s2p:'Training uses attention or convolution, so the voicebank learns the singer’s voice and way of singing by itself.', s3h:'Editing: A composer writes the melody and lyrics', s3p:'They arrange the notes in OpenUtau, then fine-tune the details and dynamics of the singing (known as tuning).',
+  s4h:'Rendering: The voicebank sings it', s4p:'A neural network removes noise step by step to work out the spectrum of the singing voice, and a vocoder then turns that spectrum into sound. The melody shown is the one you arranged at the top of the page. It remains an instrument and does not replace the creator.',
   banksH:'Choose a voice', howH:'Start creating in three steps', h1h:'Read the terms', h1p:'Read the Terms of Use and the voicebank-specific terms.',
   h2h:'Download from the Release page', h2p:'By downloading, you confirm that you have read and agree to the LICENSE, the Terms of Use and the voicebank-specific terms. If you do not agree, do not download.',
   h3h:'Drag it into OpenUtau', h3p:'Drag the zip file into the OpenUtau window without unzipping it, choose the singer and phonemizer, and start writing.',
@@ -79,8 +79,8 @@ ja: {uses:{non_commercial:['非商用作品','個人投稿、同好間での共�
   t3c:'フォームを送信する前に、関連するすべての条項を一つずつ確認してください。内容に同意でき、最後まで協力できると判断した場合のみお申し込みください。', t3r:'18歳以上であること、2時間以上のドライボーカルを提供すること、完成したライブラリの無料公開に同意することなどが基本条件です。', t3a:'条項と申込フォームを見る（中国語）',
   aboutH:'Hikari です', ab1:'クリエイター、ミックスエンジニアとして活動し、本業は音楽会社のソフトウェアエンジニアです。フォロワー100万人を超える複数のアーティストのほか、多くの個人勢のライブラリも学習してきました。',
   ab2:'学習の仕組みやツール、プログラムの多くは、ほかのエンジニアの惜しみない貢献に支えられています。完成したライブラリを無料で公開することも、この文化を受け継ぐ取り組みの一つです。', abLink:'経歴と音楽作品',
-  s1h:'学習｜歌い手がたくさんの歌を録音する', s1p:'実在の歌手の歌声を録音し、標準的なマスタリングなどの後処理を行ったうえで、音素（phoneme）単位で切り分けて整理します。さらにアテンション機構や畳み込みを用いて学習させ、歌手の歌声と歌い方をライブラリ自身に身につけさせます。', s2h:'編集｜作り手がメロディーと歌詞を書く', s2p:'OpenUtau で音符を並べ、歌い方の細かなニュアンスや抑揚を調整します（調声）。',
-  s3h:'レンダリング｜ライブラリがそのとおりに歌う', s3p:'ニューラルネットワークがノイズを少しずつ取り除いて歌声のスペクトルを求め、ボコーダー（Vocoder）が音に変えます。ここに映る旋律は、ページ上部で並べた音符です。役割はあくまで楽器で、作り手の代わりにはなりません。',
+  s1h:'データ｜歌い手がたくさんの歌を録音する', s1p:'実在の歌手の歌声を録音し、標準的なマスタリングなどの後処理を行ったうえで、音素（phoneme）単位で切り分けて整理します。', s2h:'学習｜ライブラリが歌い方を身につける', s2p:'アテンション機構や畳み込みを用いて学習させ、歌手の歌声と歌い方をライブラリ自身に身につけさせます。', s3h:'編集｜作り手がメロディーと歌詞を書く', s3p:'OpenUtau で音符を並べ、歌い方の細かなニュアンスや抑揚を調整します（調声）。',
+  s4h:'レンダリング｜ライブラリがそのとおりに歌う', s4p:'ニューラルネットワークがノイズを少しずつ取り除いて歌声のスペクトルを求め、ボコーダー（Vocoder）が音に変えます。ここに映る旋律は、ページ上部で並べた音符です。役割はあくまで楽器で、作り手の代わりにはなりません。',
   banksH:'声を選ぶ', howH:'3ステップではじめる', h1h:'まず規約を読む', h1p:'利用規約と、各ライブラリの個別規約をお読みください。',
   h2h:'Release ページからダウンロード', h2p:'ダウンロードした時点で、LICENSE、利用規約、個別規約を読み、同意したものとみなします。同意しない場合はダウンロードしないでください。',
   h3h:'OpenUtau にドラッグする', h3p:'zip は解凍せずに OpenUtau のウィンドウへドラッグし、シンガーと音素器を選べば、すぐに作り始められます。',
@@ -112,9 +112,19 @@ function waitCards() {                       // 換語言時聲庫卡片會重�
 document.addEventListener('focusin', e => { const el = e.target.closest('.wait'); if (el) showCard(el); });
 
 /* ---- 首頁的鋼琴捲簾：可以拖曳音符；只有畫面，沒有聲音 ---- */
-const ROWS = 8, COLS = 16, LYRIC = 'うたをきかせて', START = [[0,6,2],[2,4,2],[4,2,3],[7,3,1],[8,1,3],[11,3,2],[13,4,2]];
+const ROWS = 8, COLS = 16;
+const SONGS = [                              // 語言、歌詞（一個音一個字）、音符 [位置, 列（0 最高）, 長度]；每播完一輪換下一組
+  ['ja', 'うたをきかせて', [[0,6,2],[2,4,2],[4,2,3],[7,3,1],[8,1,3],[11,3,2],[13,4,2]]],
+  ['zh-Hant', '一起唱首歌吧', [[0,3,2],[2,2,2],[4,5,3],[8,4,2],[10,2,2],[12,1,4]]],
+  ['ja', 'そらをとぶゆめ', [[0,5,1],[1,4,2],[3,2,3],[7,1,2],[9,3,1],[10,2,2],[12,5,4]]],
+  ['zh-Hant', '讓我唱給你聽', [[0,2,2],[2,1,3],[6,3,2],[8,5,1],[9,4,2],[12,3,3]]],
+  ['ja', 'きみとうたいたい', [[0,4,1],[1,3,2],[3,5,2],[6,3,2],[8,1,2],[10,2,1],[11,3,2],[13,1,3]]],
+];
 const svg = $('#roll');
-let notes = START, words = [...LYRIC], head = 0, last = 0, lit = null, drag = null, tapped = null;
+let song = 0, edited = false, notes, words;   // edited：訪客改過音符後就不再自動換，免得蓋掉他排的內容
+const loadSong = () => { words = [...SONGS[song][1]]; notes = SONGS[song][2].map(n => [...n]); };
+loadSong();
+let head = 0, last = 0, lit = null, drag = null, tapped = null;
 let still = store.get('still') ? store.get('still') === '1' : matchMedia('(prefers-reduced-motion:reduce)').matches;
 function drawRoll() {
   const w = svg.clientWidth || 900, h = svg.clientHeight || 280, cw = w / COLS, rh = h / ROWS;
@@ -129,7 +139,7 @@ function drawRoll() {
     if (size >= 9) text += `<text x="${x + Math.min(10, (n*cw - 4 - wide*size)/2)}" y="${mid + size*.36}" font-size="${size}" stroke="${on ? '#ffd43b' : '#ffb8d2'}">${esc(word)}</text>`;
     p += `${p ? `S${c*cw - cw*.2} ${mid} ` : 'M'}${c*cw + cw*.3} ${mid}L${(c + n)*cw - cw*.3} ${mid}`;
   });
-  svg.innerHTML = s + `<path d="${p}" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" pointer-events="none"/><g class="words" lang="ja">${text}</g><g id="head" pointer-events="none"><path d="M0 0V${h}" stroke="#9fd4ff" stroke-width="3"/><path d="M-9 0H9L0 13z" fill="#9fd4ff"/></g>`;
+  svg.innerHTML = s + `<path d="${p}" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" pointer-events="none"/><g class="words" lang="${SONGS[song][0]}">${text}</g><g id="head" pointer-events="none"><path d="M0 0V${h}" stroke="#9fd4ff" stroke-width="3"/><path d="M-9 0H9L0 13z" fill="#9fd4ff"/></g>`;
   moveHead();
 }
 const moveHead = () => $('#head')?.setAttribute('transform', `translate(${head / COLS * svg.clientWidth} 0)`);
@@ -138,7 +148,14 @@ const free = (c, n, self) => c >= 0 && c + n <= COLS && !notes.some(o => o !== s
 function tick(now) {
   const dt = Math.min(.1, (now - last) / 1000); last = now;
   if (!still && !document.hidden && scrollY < innerHeight) {
-    head += dt * 2.4; if (head >= COLS) head = 0;
+    head += dt * 2.4;
+    if (head >= COLS) {
+      head = 0;
+      if (!edited && !drag) {
+        song = (song + 1) % SONGS.length; loadSong(); lit = noteAt(0); changed();
+        for (const el of svg.querySelectorAll('.nt, .words')) el.animate([{opacity: 0}, {opacity: 1}], 350);
+      }
+    }
     const n = noteAt(Math.floor(head)) || null;
     if (n !== lit) { lit = n; drawRoll(); } else moveHead();
   }
@@ -157,18 +174,19 @@ svg.addEventListener('pointermove', e => {
   const [c, r] = cell(e), n = drag.note, to = c - drag.from;
   if (r === n[1] && (to === n[0] || !free(to, n[2], n))) return;
   if (free(to, n[2], n)) n[0] = to;
-  n[1] = r; drag.moved = true; changed();
+  n[1] = r; drag.moved = edited = true; changed();
 });
 svg.addEventListener('pointerup', e => {
   if (!drag) return;
   const {note, c, r, moved} = drag; drag = null;
   if (note) {
     const twice = !moved && tapped?.note === note && e.timeStamp - tapped.at < 400;
-    if (twice) notes.splice(notes.indexOf(note), 1);
+    if (twice) { notes.splice(notes.indexOf(note), 1); edited = true; }
     tapped = moved || twice ? null : {note, at: e.timeStamp};
   } else {                                // 同一時間只有一個音：這一格已有音符時，把它移到點的高度
     const [c2, r2] = cell(e); if (c2 !== c || r2 !== r) return;
     const n = noteAt(c); if (n) n[1] = r; else notes.push([c, r, free(c, 2) ? 2 : 1]);
+    edited = true;
   }
   changed();
 });

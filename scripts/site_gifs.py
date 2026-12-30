@@ -2,7 +2,8 @@
 """產生網頁用的 GIF 動畫（site/gif/）。只有要改動畫時才需要執行，發佈流程不會用到。
 
 需要 Pillow：py -m pip install pillow
-執行：py scripts/site_gifs.py
+執行：py scripts/site_gifs.py            全部重畫
+      py scripts/site_gifs.py train      只重畫指定的動畫
 
 每個動畫另外輸出一張同名的 PNG 靜態圖，給「暫停動畫」和系統設定為減少動態效果的使用者。
 """
@@ -10,13 +11,15 @@ from __future__ import annotations
 
 import math
 import random
+import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 
 OUT = Path(__file__).resolve().parent.parent / "site" / "gif"
 W, H, K = 480, 320, 3  # 輸出尺寸，以及繪製時的放大倍率（縮小後邊緣才會平滑）
 NIGHT, PANEL, LINE = "#211a45", "#30275f", "#463b80"
+FONT = "YuGothB.ttc"  # 歌詞用的字型：Windows 內建的游ゴシック粗體
 PINK, SKY, STAR, WHITE, INK, GREEN = "#ffb8d2", "#9fd4ff", "#ffd43b", "#ffffff", "#1d1738", "#3fbf7f"
 
 
@@ -47,6 +50,11 @@ class Pen:
 
     def arc(self, x, y, r, a, b, fill, width=2):
         self.d.arc([(x - r) * K, (y - r) * K, (x + r) * K, (y + r) * K], a, b, fill, int(width * K))
+
+    def text(self, x, y, s, size, fill, edge):
+        """置中的文字，外圍描上 edge 色，壓在線條上也看得清楚。"""
+        self.d.text((x * K, y * K), s, fill, ImageFont.truetype(FONT, int(size * K)), "mm",
+                    stroke_width=int(3 * K), stroke_fill=edge)
 
     def star(self, x, y, r, fill=STAR):
         self.poly([(x + math.cos(i * math.pi / 4) * (r if i % 2 == 0 else r * .36),
@@ -133,39 +141,95 @@ def record(t: float) -> Pen:
     return p
 
 
-NOTES = [(0, 5, 2), (2, 3, 2), (4, 1, 3), (7, 2, 1), (8, 0, 3), (11, 3, 2)]  # 位置、列、長度
+def train(t: float) -> Pen:
+    """聲音片段送進神經網路；學到的唱法（粉紅）從歪斜慢慢貼合歌手的原聲（藍）。"""
+    p = Pen()
+    learned = part(t, .06, .7) * (1 - part(t, .93, 1))   # 最後退回起點，循環時才不會跳動
+    level = round(learned * 10) / 10                     # 顏色分段變化，檔案才不會太大
+    layers = [[(x, 160 + (i - (n - 1) / 2) * gap) for i in range(n)]
+              for x, n, gap in ((176, 3, 62), (232, 4, 56), (288, 3, 62))]
+    rnd = random.Random(11)
+    for a, b in zip(layers, layers[1:]):                 # 連線：學得越多，重要的連線越亮
+        for start in a:
+            for end in b:
+                weight = max(0, rnd.uniform(-.7, 1)) * level
+                p.line([start, end], blend(LINE, SKY, weight), 1.5 + 2.5 * weight)
+    for k in range(9):                                   # 沿著連線前進的訊號
+        q, path = (t * 4 + k / 9) % 1 * 2, [rnd.choice(layer) for layer in layers]
+        a, b = path[int(q)], path[int(q) + 1]
+        p.circle(mix(a[0], b[0], q % 1), mix(a[1], b[1], q % 1), 4.5 * math.sin(q % 1 * math.pi) ** .5, STAR)
+    for x, y in sum(layers, []):
+        p.circle(x, y, 11, blend("#8f7fd0", PINK, level))
+    amp = [rnd.uniform(.3, 1) for _ in range(12)]
+    for i in range(3):                                   # 第一步收好的聲音片段，依序送進網路
+        for k in range(2):
+            q = (t * 2 + i / 3 + k / 2) % 1
+            x, size = mix(22, 134, q), math.sin(q * math.pi) ** .5
+            for j in range(5):
+                h = 32 * amp[(i * 4 + j + k * 5) % 12] * size
+                p.rect(x + j * 6, 98 + i * 62 - h / 2, 3.6, h, SKY if (i + k) % 2 else PINK, 2)
+    x0, y0, w, h = 326, 86, 132, 148
+    p.rect(x0, y0, w, h, PANEL, 14, blend(LINE, STAR, part(learned, .9, 1)), 3)
+    goal, guess = [], []
+    for k in range(49):
+        u = k / 48
+        y = y0 + h / 2 - 34 * math.sin(u * 5.2 - .7) - 9 * math.sin(u * 11)
+        off = 30 * math.sin(u * 8 + 2 + t * math.tau) + 16 * math.sin(u * 19 - t * math.tau * 2)
+        goal.append((x0 + 16 + u * (w - 32), y))
+        guess.append((x0 + 16 + u * (w - 32), y + off * (1 - learned)))
+    p.line(goal, SKY, 9)
+    p.line(guess, "#c23a78", 4)
+    p.star(x0 + w - 6, y0 + 4, 17 * part(learned, .92, 1))
+    return p
 
 
-def roll(p: Pen, x0=36, y0=52, cols=13, rows=7, cw=31.4, rh=31):
-    p.rect(x0 - 10, y0 - 10, cols * cw + 20, rows * rh + 20, PANEL, 14)
-    for r in range(rows + 1):
-        p.line([(x0, y0 + r * rh), (x0 + cols * cw, y0 + r * rh)], LINE, 1)
-    for c in range(0, cols + 1, 2):
-        p.line([(x0 + c * cw, y0), (x0 + c * cw, y0 + rows * rh)], LINE, 1)
-    return x0, y0, cw, rh
+NOTES = [(0, 4, 2, "う"), (2, 3, 2, "た"), (4, 1, 3, "を"), (7, 2, 2, "き"), (9, 0, 2, "か"), (11, 2, 2, "せ"),
+         (13, 3, 3, "て")]  # 位置、列、長度、歌詞
 
 
 def arrange(t: float) -> Pen:
-    """作曲者排好音符，畫出音高，聲庫照著唱。"""
+    """排好音符、打上歌詞、畫出唱法線，產生每個音對應的波形，最後從頭播放。"""
     p = Pen()
-    x0, y0, cw, rh = roll(p)
-    head = x0 + part(t, .5, .94) * 13 * cw if t > .5 else -1
+    x0, y0, cw, rh, cols, rows, wave = 36, 24, 25.5, 34, 16, 5, 260
+    right, bottom = x0 + cols * cw, y0 + rows * rh
+    p.rect(x0 - 10, y0 - 10, cols * cw + 20, rows * rh + 20, PANEL, 14)
+    p.rect(x0 - 10, wave - 44, cols * cw + 20, 88, PANEL, 14)
+    for r in range(rows + 1):
+        p.line([(x0, y0 + r * rh), (right, y0 + r * rh)], LINE, 1)
+    for c in range(0, cols + 1, 2):
+        p.line([(x0 + c * cw, y0), (x0 + c * cw, bottom)], LINE, 1)
+    p.line([(x0, wave), (right, wave)], LINE, 2)
+    head = mix(x0, right, (t - .66) / .3) if .66 < t < .96 else -1
+    boxes = [(x0 + c * cw + 1.5, y0 + r * rh + 3, n * cw - 3, word) for c, r, n, word in NOTES]
+    color = [STAR if x <= head < x + w + 3 else PINK for x, _, w, _ in boxes]
     centers = []
-    for i, (c, r, n) in enumerate(NOTES):
-        q = part(t, i * .055, i * .055 + .09)
-        x, y, w = x0 + c * cw + 2, y0 + r * rh + 4, n * cw - 4
-        lit = head > x
-        if q > 0:
-            p.rect(x, y + (1 - q) * 12, w * q, rh - 8, STAR if lit and head < x + w else PINK, 7)
-        centers += [(x + 2, y + rh / 2 - 4), (x + w - 4, y + rh / 2 - 4)]
+    for i, (x, y, w, _) in enumerate(boxes):             # 音符
+        q = part(t, .01 + i * .025, .05 + i * .025)
+        p.rect(x, y + (1 - q) * 10, w * q, rh - 6, color[i], 8)
+        centers += [(x + 5, y + rh / 2 - 3), (x + w - 6, y + rh / 2 - 3)]
     curve = []
-    for (xa, ya), (xb, yb) in zip(centers, centers[1:]):
-        curve += [(mix(xa, xb, k / 12), mix(ya, yb, ease(k / 12)) + math.sin(k / 12 * math.tau * 2) * 1.6)
+    for (xa, ya), (xb, yb) in zip(centers, centers[1:]):  # 唱法線
+        curve += [(mix(xa, xb, k / 12), mix(ya, yb, ease(k / 12)) + math.sin(k / 12 * math.tau * 2) * 1.8)
                   for k in range(12)]
-    p.line(curve[:int(len(curve) * part(t, .36, .54))], WHITE, 3)
-    if head > 0 and t < .95:
-        p.line([(head, y0 - 6), (head, y0 + 7 * rh + 6)], SKY, 3)
-        p.poly([(head - 8, y0 - 14), (head + 8, y0 - 14), (head, y0 - 2)], SKY)
+    p.line(curve[:int(len(curve) * part(t, .35, .49))], WHITE, 3)
+    for i, (x, y, w, word) in enumerate(boxes):          # 歌詞：一個字一個字打上去
+        begin = .21 + i * .019
+        if t > begin:
+            p.text(x + 16, y + rh / 2 - 3, word, 21 * (1 + .3 * (1 - part(t, begin, begin + .03))), INK, color[i])
+        if begin - .019 < t <= begin:
+            p.rect(x + 8, y + 5, 2.5, rh - 16, INK)
+    rnd = random.Random(6)
+    for i, (x, _, w, _) in enumerate(boxes):             # 每個音符下方對應一段波形
+        grow, count = part(t, .5 + i * .017, .55 + i * .017), int(w // 6)
+        for j in range(count):
+            bx, u = x + 2 + j * (w - 4) / count, (j + .5) / count
+            h = 68 * math.sin(u * math.pi) ** .55 * rnd.uniform(.5, 1) * grow
+            if color[i] == STAR:                         # 正在播放的那一段會跟著跳動
+                h *= .82 + .18 * math.sin(t * 190 + j * 1.7)
+            p.rect(bx, wave - h / 2, 3.6, h, STAR if head > bx or t >= .96 else SKY, 2)
+    if head > 0:
+        p.line([(head, y0 - 4), (head, wave + 40)], WHITE, 3)
+        p.poly([(head - 8, y0 - 14), (head + 8, y0 - 14), (head, y0 - 1)], WHITE)
     return p
 
 
@@ -272,21 +336,22 @@ def install(t: float) -> Pen:
 
 
 SCENES = {  # 名稱：（繪圖函式、張數、每張毫秒、靜態圖取用的時間點）
-    "record": (record, 40, 60, .4), "arrange": (arrange, 60, 60, .72),
+    "record": (record, 40, 60, .4), "train": (train, 50, 80, .82), "arrange": (arrange, 100, 70, .8),
     "terms": (terms, 48, 60, .85), "release": (release, 50, 60, .85), "install": (install, 60, 60, .92),
 }
 
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    for name, (draw, count, ms, still) in SCENES.items():
+    for name in sys.argv[1:] or SCENES:
+        draw, count, ms, still = SCENES[name]
         frames = [draw(i / count).done() for i in range(count)]
         poster = draw(still).done()
-        poster.quantize(96, dither=Image.Dither.NONE).save(OUT / f"{name}.png", optimize=True)
+        poster.quantize(48, dither=Image.Dither.NONE).save(OUT / f"{name}.png", optimize=True)
         sheet = Image.new("RGB", (W, H * 6))              # 色盤取自整段動畫，避免中途才出現的顏色跑掉
         for i in range(6):
             sheet.paste(frames[i * count // 6], (0, i * H))
-        palette = sheet.quantize(96, dither=Image.Dither.NONE)
+        palette = sheet.quantize(48, dither=Image.Dither.NONE)
         small = [f.quantize(palette=palette, dither=Image.Dither.NONE) for f in frames]
         small[0].save(OUT / f"{name}.gif", save_all=True, append_images=small[1:], duration=ms, loop=0,
                       optimize=False, disposal=1)

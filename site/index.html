@@ -88,9 +88,10 @@
   <p class="intro" data-t="whatP">聲庫是一種會唱歌的樂器。它不會自己寫歌，也不會自己決定怎麼唱。每一個音高、每一個字、每一處換氣，都由作曲者親手編排，就像鋼琴依照琴譜彈奏一樣。</p>
   <p class="intro" data-t="aiP">聲庫常提到 AI，這裡指的是由神經網路驅動的機器學習，不是大語言模型（LLM），也不會替人作詞作曲。</p>
   <ol class="story">
-    <li><div class="gif" data-gif="record"></div><h3 data-t="s1h">訓練｜歌手錄下大量演唱</h3><p data-t="s1p">真實歌手錄音，經過標準的母帶後期處理，並且以音素（phoneme）為層級進行切割建檔，並使用注意力機制或是捲積的方式訓練，讓聲庫自己學會歌手的歌聲以及唱法。</p></li>
-    <li><div class="gif" data-gif="arrange"></div><h3 data-t="s2h">編輯｜作曲者寫好旋律和歌詞</h3><p data-t="s2p">在 OpenUtau 裡面編排好音符，並微調演唱的細節與起伏（聲庫調教）。</p></li>
-    <li><div class="gif"><canvas id="diff" width="132" height="88" aria-hidden="true"></canvas></div><h3 data-t="s3h">渲染｜聲庫照著唱出來</h3><p data-t="s3p">神經網路一步步解除雜訊，算出歌聲的頻譜，再經過 Vocoder 把頻譜轉成聲音。畫面裡的旋律，就是你在頁首排的音符。它的角色始終是樂器，不會取代創作者。</p></li>
+    <li><div class="gif" data-gif="record"></div><h3 data-t="s1h">資料｜歌手錄下大量演唱</h3><p data-t="s1p">真實歌手錄音，經過標準的母帶後期處理，並且以音素（phoneme）為層級進行切割建檔。</p></li>
+    <li><div class="gif" data-gif="train"></div><h3 data-t="s2h">訓練｜聲庫學會歌手的唱法</h3><p data-t="s2p">使用注意力機制或是捲積的方式訓練，讓聲庫自己學會歌手的歌聲以及唱法。</p></li>
+    <li><div class="gif" data-gif="arrange"></div><h3 data-t="s3h">編輯｜作曲者寫好旋律和歌詞</h3><p data-t="s3p">在 OpenUtau 裡面編排好音符，並微調演唱的細節與起伏（聲庫調教）。</p></li>
+    <li><div class="gif"><canvas id="diff" width="132" height="88" aria-hidden="true"></canvas></div><h3 data-t="s4h">渲染｜聲庫照著唱出來</h3><p data-t="s4p">神經網路一步步解除雜訊，算出歌聲的頻譜，再經過 Vocoder 把頻譜轉成聲音。畫面裡的旋律，就是你在頁首排的音符。它的角色始終是樂器，不會取代創作者。</p></li>
   </ol>
   <div class="live">
     <div class="screen" id="screen"><button type="button" id="play"><img src="https://i.ytimg.com/vi/NlSZfMXcgNQ/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button></div>
@@ -184,8 +185,8 @@
       <p data-t="ab2">這整個訓練架構、工具與程式，有很多來自其他工程師無私的付出。把做好的聲庫免費分享給大家使用，也是延續這個圈子的生態。</p>
       <p class="go"><a class="btn" href="https://hikari-tsai.github.io/homepage/" data-t="abLink">我的經歷與音樂作品</a></p>
     </div>
-    <!-- 頭貼：把正方形圖片存成 site/hikari.png，再把下面的 <span> 換成 <img src="hikari.png" alt="Hikari"> -->
-    <div class="avatar"><span aria-hidden="true">H</span></div>
+    <!-- 頭貼：要換圖時，用正方形圖片取代 site/hikari.jpg -->
+    <div class="avatar"><img src="hikari.jpg" alt="Hikari" width="720" height="720" loading="lazy"></div>
   </div>
 </section>
 
