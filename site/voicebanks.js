@@ -230,6 +230,7 @@ window.VOICEBANKS = [
     },
     "contact": "colamoonie@gmail.com",
     "website": "https://lnk.bio/colamoonie",
+    "demo": null,
     "image": {
       "src": "voicebanks/colamoon-zh-normal.png",
       "width": 1417,
@@ -499,6 +500,7 @@ window.VOICEBANKS = [
     },
     "contact": "leorlive.project@gmail.com",
     "website": "https://portaly.cc/yueluoying",
+    "demo": null,
     "image": {
       "src": "voicebanks/luoying-ja-normal.png",
       "width": 2560,
@@ -768,6 +770,7 @@ window.VOICEBANKS = [
     },
     "contact": "samoyed.topa1120@gmail.com",
     "website": "https://samoyedtopa1120-cmd.github.io/topa-homepage/",
+    "demo": null,
     "image": null,
     "pitch": [
       [53, 1.4],

@@ -30,7 +30,8 @@ svs-voicebank-release/
 ├── voicebanks.yaml                  # 所有藝人共用的設定：規約參數、使用範圍的項目
 ├── release-state.yaml               # 發佈狀態（tag、下載網址、雜湊值；由腳本產生）
 ├── scripts/svsrel.py                # 檢查、同步文件、一鍵發佈
-├── site/                            # 介紹網頁（GitHub Pages）；聲庫清單和立繪由發佈程式更新
+├── scripts/render_demo/             # 用 OpenUtau 把 ustx 渲染成網頁的試聽 mp3
+├── site/                            # 介紹網頁（GitHub Pages）；聲庫清單、立繪和試聽由發佈程式更新
 ├── .github/workflows/pages.yml      # site/ 有變更時，自動更新線上的網頁
 ├── scripts/site_gifs.py             # 產生網頁的 GIF 動畫，只有要改動畫時才需要
 ├── scripts/dataset_charts.py        # 由統計 CSV 產生分佈圖（音域、音素、五十音、中文音節）
@@ -122,6 +123,7 @@ README 的聲庫一覽由 `py scripts/svsrel.py sync` 依各藝人的 `artist.ya
 
 ```powershell
 py scripts/svsrel.py check <藝人ID>/<聲庫ID>      # 一次列出所有還沒準備好的項目，不修改檔案
+py scripts/svsrel.py demo <藝人ID>/<聲庫ID>       # 選用：只渲染試聽，先在自己的電腦聽
 py scripts/svsrel.py publish <藝人ID>/<聲庫ID>    # 一鍵發佈
 ```
 
@@ -136,6 +138,8 @@ py scripts/svsrel.py publish <藝人ID>/<聲庫ID>    # 一鍵發佈
 - 分佈圖也會在發佈時由 CSV 自動產生，見[統計資料與分佈圖](#統計資料與分佈圖)。
 - Release 頁面最上方會自動加上下載按鈕（Shields.io），直接連到聲庫 zip；草稿階段連結還不能用，公開後才會生效。
 - Release 頁面的說明會自動產生中文、英文和日文版本，並直接顯示分佈圖。
+- 有設定試聽（`artist.yaml` 的 `demo`）時，打包前會先檢查：OpenUtau 專案、範圍、聲庫或渲染程式有改變，就重新渲染 `site/demos/<藝人ID>-<聲庫ID>.mp3`，和文件一起推送；網頁只顯示已公開聲庫的試聽。做法見 [README 的「試聽」](../README.md#試聽選填)。
+- 渲染是在 OpenUtau 開啟視窗之前，用它自己的程式庫完成，不會動到使用者的 OpenUtau 設定、歌手和快取。OpenUtau 更新後如果不相容，會停下來並顯示原因；這時可以把 `demo.ustx` 暫時改成「無」。
 - 中途失敗時，修正問題後重新執行同一個指令即可。
 - 發佈程式不會覆寫已公開的聲庫 zip；要修改內容，請改用新的版本號。這是本倉庫的規則，不是 GitHub 的限制。唯一的例外是規約：改版後用 `update-terms` 更新附件和說明。
 - 只有一個聲庫時，可以省略 `<藝人ID>/<聲庫ID>`。
@@ -212,7 +216,8 @@ git 只管理**文件、統計資料和小型程式**。下列檔案由 [`.gitig
 |---|---|
 | 聲庫包 | `release/` 資料夾、`*.zip`（實驗資料夾裡的 `*_stats.zip` 例外） |
 | 模型權重 | `*.ckpt`、`*.pt`、`*.onnx`、`*.safetensors`、`checkpoints/`、`exports/` |
-| 音檔 | `*.wav`、`*.flac`、`*.mp3` 等，包含 `samples/` 裡的試聽檔 |
+| 音檔 | `*.wav`、`*.flac`、`*.mp3` 等，包含 `samples/` 裡的試聽檔（網頁用的 `site/demos/*.mp3` 例外） |
+| OpenUtau 專案 | `*.ustx` |
 | 訓練資料 | `*.lab`、`*.TextGrid`、`*.ds`、`raw/`、`binary/`、`transcriptions.csv`、切片和排除段落資料夾 |
 | 訓練過程產物 | `logs/`、`*.log`、TensorBoard 事件檔 |
 
@@ -220,6 +225,6 @@ git 只管理**文件、統計資料和小型程式**。下列檔案由 [`.gitig
 
 **被排除的檔案怎麼保存**：
 
-- 聲庫包和試聽檔只存在本機的工作目錄，請另外備份到 <!--v:repo.backup_location-->〈未定〉<!--/v-->。
+- 聲庫包、`samples/` 的試聽檔和 OpenUtau 專案只存在本機的工作目錄，請另外備份到 <!--v:repo.backup_location-->〈未定〉<!--/v-->。
 - 每個版本的 `checksums.sha256` **要 commit**。從備份取回檔案後，在版本資料夾執行 `sha256sum -c checksums.sha256`，確認檔案沒有損壞或被改過。
 - 訓練資料和 checkpoint 留在訓練主機上，位置記在各實驗紀錄的「檔案位置」附錄。

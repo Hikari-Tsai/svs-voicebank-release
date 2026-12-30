@@ -39,6 +39,12 @@
 *.ogg
 *.aac
 
+# 例外：網頁的試聽（由 svsrel.py 渲染，體積小）
+!site/demos/*.mp3
+
+# ---- 試聽用的 OpenUtau 專案（只留在自己的電腦） ----
+*.ustx
+
 # ---- 訓練資料（原始錄音、切片、標註、binarize 結果） ----
 *.lab
 *.TextGrid

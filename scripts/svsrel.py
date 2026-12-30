@@ -47,6 +47,7 @@ except ModuleNotFoundError:
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import dataset_charts  # noqa: E402  同資料夾的產圖程式
+import render_demo  # noqa: E402  同資料夾的試聽渲染程式
 CONFIG = ROOT / "voicebanks.yaml"
 STATE = ROOT / "release-state.yaml"
 UNSET = "〈未定〉"
@@ -588,6 +589,7 @@ def missing_translations(cfg: dict, bank_id: str) -> list[str]:
 SITE = ROOT / "site"
 SITE_DATA = "site/voicebanks.js"      # 網頁讀取的聲庫清單
 SITE_IMAGES = "site/voicebanks"       # 已公開聲庫的立繪
+SITE_DEMOS = "site/demos"             # 試聽用的 mp3
 
 
 def portrait_member(source: Path, name: str | None) -> str | None:
@@ -653,6 +655,78 @@ def usage_status(value) -> str | None:
     return "yes" if re.match("允許|可以", text) else None
 
 
+def demo_settings(bank: dict) -> dict | None:
+    """試聽設定；ustx 沒填或寫「無」時，這個聲庫不提供試聽。"""
+    demo = bank.get("demo") or {}
+    return demo if demo.get("ustx") not in (None, "無") else None
+
+
+def demo_path(bank_id: str) -> Path:
+    return ROOT / SITE_DEMOS / f"{bank_id.replace('/', '-')}.mp3"
+
+
+def site_demo(bank_id: str, bank: dict, status: str) -> dict | None:
+    """網頁上的試聽。只提供已公開的聲庫，避免提早公開還沒發佈的聲音。"""
+    demo, path = demo_settings(bank), demo_path(bank_id)
+    if status != "public" or not demo or not path.exists():
+        return None
+
+    def texts(key: str) -> dict:
+        return {lang: demo.get(key + ext) or demo.get(key) for lang, ext in (("zh", ""), ("en", "_en"), ("ja", "_ja"))}
+    # 網址帶上內容代碼，換了試聽之後瀏覽器才不會播放舊的快取
+    return {"src": f"{path.relative_to(SITE).as_posix()}?v={render_demo.read_mark(path) or sha256(path)[:16]}",
+            "title": texts("title"), "credit": texts("credit")}
+
+
+def demo_errors(bank_id: str, bank: dict) -> list[str]:
+    """試聽的設定和工具有沒有問題；沒有設定試聽時不檢查。"""
+    demo = demo_settings(bank)
+    if not demo:
+        return []
+    where = f"{artist_config(bank_id)}：{bank_id.split('/', 1)[1]}.demo"
+    errors = [f"{where}.{key} 還沒填，試聽會顯示這一項" for key in ("title", "credit") if demo.get(key) in (None, "無")]
+    start, end = demo.get("start"), demo.get("end")
+    if any(v is not None and (isinstance(v, bool) or not isinstance(v, (int, float)) or v < 0) for v in (start, end)):
+        errors.append(f"{where} 的 start 和 end 要填秒數，例如 42.5")
+    elif start is not None and end is not None and end <= start:
+        errors.append(f"{where}.end 要大於 start")
+    ustx = bank_dir(bank_id) / demo["ustx"]
+    if not ustx.resolve().is_relative_to(bank_dir(bank_id).resolve()):
+        errors.append(f"{where}.ustx 要放在 voicebanks/{bank_id}/ 底下，填相對路徑")
+    elif not ustx.exists() and not demo_path(bank_id).exists():
+        errors.append(f"找不到試聽專案 {ustx.relative_to(ROOT).as_posix()}")
+    elif not errors and demo_outdated(bank_id, bank):
+        errors += [f"渲染試聽需要 {tool}" for tool in render_demo.missing_tools()]
+    return errors
+
+
+def demo_outdated(bank_id: str, bank: dict) -> bool:
+    """專案、範圍或聲庫改過，需要重新渲染。這台電腦沒有專案檔時，沿用現有的 mp3。"""
+    demo = demo_settings(bank)
+    ustx, package = bank_dir(bank_id) / demo["ustx"], bank_dir(bank_id) / bank["release"]["source"]
+    if not ustx.exists() or not package.exists():
+        return False
+    return render_demo.read_mark(demo_path(bank_id)) != render_demo.fingerprint(ustx, package, demo.get("start"), demo.get("end"))
+
+
+def ensure_demo(bank_id: str, bank: dict, force: bool = False) -> None:
+    """需要時重新渲染試聽；沒有改變就沿用現有的 mp3。"""
+    demo, path = demo_settings(bank), demo_path(bank_id)
+    if not demo:
+        return
+    if not force and not demo_outdated(bank_id, bank):
+        print(f"試聽沒有改變：{path.relative_to(ROOT).as_posix()}")
+        return
+    print("渲染試聽中，通常需要 1 到數分鐘……")
+    try:
+        length = render_demo.render(bank_dir(bank_id) / demo["ustx"], bank_dir(bank_id) / bank["release"]["source"],
+                                    demo.get("start"), demo.get("end"), path, fmt(demo["title"]))
+    except render_demo.RenderError as e:
+        die(f"試聽渲染失敗，還沒有上傳或公開任何東西。\n{e}\n修正後再執行一次；"
+            f"這次不提供試聽的話，把 {artist_config(bank_id)} 的 demo.ustx 改成「無」。")
+    print(f"試聽：{path.relative_to(ROOT).as_posix()}（{length:.0f} 秒，{path.stat().st_size / 1000:.0f} KB）")
+
+
 def sync_site(cfg: dict, state: dict) -> list[str]:
     """更新網頁的聲庫清單和立繪，傳回有變更的檔案。"""
     if not (SITE / "index.html").exists():
@@ -689,7 +763,7 @@ def sync_site(cfg: dict, state: dict) -> list[str]:
             "credit": {"text": bank.get("credit"), "note": None if bank.get("credit_note") in (None, "無") else {
                 lang: bank.get("credit_note" + ext) or bank["credit_note"] for lang, ext in (("zh", ""), ("en", "_en"), ("ja", "_ja"))}},
             "contact": (public["contact"] or "").partition("（")[0] or None, "website": public["website"],
-            "image": image, "pitch": site_pitch(bank_id, version),
+            "demo": site_demo(bank_id, bank, status), "image": image, "pitch": site_pitch(bank_id, version),
         })
     items.sort(key=lambda b: b["status"] != "public")  # 可以下載的排在前面
     text = ("// 由 scripts/svsrel.py 自動產生，請不要手動修改。\nwindow.VOICEBANKS = "
@@ -828,7 +902,8 @@ def is_managed(path: str, bank_id: str) -> bool:
     """publish 可以一併 commit 的檔案：設定、狀態、文件，以及這個聲庫的資料夾。"""
     return (path in ("voicebanks.yaml", "release-state.yaml", *LICENSE_FILES.values()) or path.endswith(".md")
             or re.fullmatch(r"voicebanks/[^/]+/artist\.yaml", path) is not None
-            or path == SITE_DATA or path.startswith((f"{SITE_IMAGES}/", f"voicebanks/{bank_id}/")))
+            or path == SITE_DATA or path == demo_path(bank_id).relative_to(ROOT).as_posix()
+            or path.startswith((f"{SITE_IMAGES}/", f"voicebanks/{bank_id}/")))
 
 
 def terms_errors(cfg: dict) -> list[str]:
@@ -870,6 +945,7 @@ def check_files(cfg: dict, bank_id: str) -> list[str]:
         errors += checksum_errors(bdir / version)
     if source.exists():
         errors += spec_errors(bank_id, bank, source)
+    errors += demo_errors(bank_id, bank)
     changelog = bdir / "CHANGELOG.md"
     text = changelog.read_text(encoding="utf-8") if changelog.exists() else ""
     if not re.search(rf"^## {re.escape(version)}(?![\w.])", text, re.M):
@@ -898,6 +974,9 @@ def find_warnings(cfg: dict, bank_id: str) -> list[str]:
     bank = get_bank(cfg, bank_id)
     if bank.get("name_en") is None or cfg["artists"][bank["artist"]].get("name_en") is None:
         warnings.append(f"{artist_config(bank_id)} 沒有填英文名稱（name_en），英文版會顯示原名")
+    demo = demo_settings(bank)
+    if demo and not (bank_dir(bank_id) / demo["ustx"]).exists() and demo_path(bank_id).exists():
+        warnings.append(f"這台電腦沒有試聽專案 {demo['ustx']}，會沿用現有的試聽，不會用新版聲庫重新渲染")
     note = str(get_bank(cfg, bank_id).get("status_note") or "")
     if "開發中" in note or "尚未" in note:
         warnings.append(f"status_note 仍是「{note}」，公開後文件會照樣顯示")
@@ -1494,11 +1573,33 @@ def cmd_release(args) -> None:
     status = release_status(cfg, tag)
     if status == "public":
         die(f"Release {tag} 已經公開，不會修改已公開的版本。請改版本號後再發佈。")
+    ensure_demo(bank_id, get_bank(cfg, bank_id))
     pkg = build_package(cfg, state, bank_id)
     upload_draft(cfg, pkg, exists=status == "draft")
     record_state(state, bank_id, pkg["entry"])
     print(f"\n草稿已建立，只有你看得到：https://github.com/{gh_repo(cfg)}/releases")
     print(f"確認後執行 py scripts/svsrel.py publish {bank_id} 公開。")
+
+
+def cmd_demo(args) -> None:
+    """只渲染試聽，先在自己的電腦聽聽看。"""
+    cfg, state = load()
+    bank_id = pick_bank(cfg, args.bank)
+    bank = get_bank(cfg, bank_id)
+    if not demo_settings(bank):
+        die(f"還沒有設定試聽，請先填寫 {artist_config(bank_id)} 的 demo")
+    if not (bank_dir(bank_id) / demo_settings(bank)["ustx"]).exists():
+        die(f"找不到試聽專案 voicebanks/{bank_id}/{demo_settings(bank)['ustx']}")
+    if not (bank_dir(bank_id) / bank["release"]["source"]).exists():
+        die(f"找不到交付原檔 voicebanks/{bank_id}/{bank['release']['source']}")
+    errors = demo_errors(bank_id, bank)
+    show("必須處理", errors)
+    if errors:
+        sys.exit(1)
+    ensure_demo(bank_id, bank, force=args.force)
+    cmd_sync(refresh=False)
+    print(f"聽聽看：start {demo_path(bank_id).relative_to(ROOT)}")
+    print(f"沒問題後執行 py scripts/svsrel.py publish {bank_id}，試聽會一起推送到網頁。")
 
 
 # ---------------------------------------------------------------- publish
@@ -1543,12 +1644,13 @@ def cmd_publish(args) -> None:
         entry = state.get(bank_id, {})
         if entry.get("tag") != tag:
             die(f"Release {tag} 已經公開，但 release-state.yaml 沒有紀錄。請改版本號後再發佈。")
-        errors = check_git(cfg, bank_id)
+        errors = check_git(cfg, bank_id) + demo_errors(bank_id, bank)
         show("必須處理", errors)
         if errors:
             sys.exit(1)
-        confirm(cfg, bank_id, f"{tag} 已經公開，不會再改發行包；只會更新文件並推送。", args.yes)
+        confirm(cfg, bank_id, f"{tag} 已經公開，不會再改發行包；只會更新文件和試聽並推送。", args.yes)
         refresh_state(cfg, state)
+        ensure_demo(bank_id, bank)
         cmd_sync(refresh=False)
         commit_and_push(cfg, bank_id, f"Sync docs for {bank_id} {version}")
         print(f"文件已是最新：{url}")
@@ -1563,6 +1665,7 @@ def cmd_publish(args) -> None:
             "公開後任何人都能下載。", args.yes)
 
     print("\n[1/4] 打包")
+    ensure_demo(bank_id, bank)
     pkg = build_package(cfg, state, bank_id)
     print("\n[2/4] 上傳草稿")
     upload_draft(cfg, pkg, exists=status == "draft")
@@ -1770,6 +1873,10 @@ def main() -> None:
     u.add_argument("bank", nargs="?", help=bank_help)
     u.add_argument("--yes", action="store_true", help="不詢問，直接發佈")
     u.set_defaults(func=cmd_publish)
+    d = sub.add_parser("demo", help="用 OpenUtau 渲染試聽，只在自己的電腦")
+    d.add_argument("bank", nargs="?", help=bank_help)
+    d.add_argument("--force", action="store_true", help="沒有改變也重新渲染")
+    d.set_defaults(func=cmd_demo)
     r = sub.add_parser("release", help="只打包並建立 GitHub Release 草稿")
     r.add_argument("bank", nargs="?", help=bank_help)
     r.add_argument("--allow-incomplete", action="store_true", help="還有未定參數時仍繼續")

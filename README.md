@@ -133,6 +133,7 @@
 | 現有聲庫出新版本 | 步驟 1 到 6，步驟 1 不用執行 `new` |
 | 草稿有問題，要修改 | 修正後，從步驟 3 開始重做 |
 | 聲庫已公開，只改文件或設定 | 修改後執行 `sync`，再做步驟 3 和 4；下載的檔案不會改變 |
+| 聲庫已公開，要新增或更換試聽 | 步驟 2 的[試聽](#試聽選填)，再執行 `publish`；下載的檔案不會改變 |
 | 規約改版，要更新已公開的 Release 頁面 | 先做步驟 3 和 4，再執行 `py scripts/svsrel.py update-terms`；聲庫 zip 不會改變 |
 
 ### 第一次使用：安裝工具
@@ -188,6 +189,7 @@ py scripts/dataset_charts.py charts voicebanks/<藝人ID>/<聲庫ID>/experiments
 | 圖片 | `image_owner`、`image_icon`、`image_portrait` | 檔名要和聲庫包裡的相同 |
 | 規約 | `credit`、`credit_note`、`revenue_share`、`extra_restrictions` | 後三項要一起填 `_en`、`_ja` 譯文；寫「無」時不用 |
 | 使用範圍 | `scope` 底下的各項 | 範本帶入的是建議值，請依合約確認；網頁會依這裡標示能不能商用 |
+| 試聽 | `demo` 底下的 `ustx`、`start`、`end`、`title`、`credit` | 選填，不提供時 `ustx` 寫「無」；做法見[試聽](#試聽選填) |
 | 發佈 | `release` 底下的 `version`、`source`、`package_root`、`asset` | 出新版本時 `version`、`source`、`asset` 要改，`credit` 裡的版本也要一起改；`package_root` 要和 zip 裡的資料夾同名，沿用舊版的名稱，使用者安裝時會直接覆蓋舊版 |
 
 共用的 [`voicebanks.yaml`](voicebanks.yaml) 平常不用改，只有這些情況例外：
@@ -204,6 +206,28 @@ py scripts/svsrel.py sync
 ```
 
 **成功會看到**：`已更新：` 和被更新的檔案清單。
+
+#### 試聽（選填）
+
+發佈程式可以用 OpenUtau 把一段歌渲染成 mp3，放在網頁的聲庫卡片上試聽。除了發佈程式原本的工具，這台電腦還要安裝 [OpenUtau](https://github.com/openutau/OpenUtau/releases)（Windows 版）和 [ffmpeg](https://ffmpeg.org/)：
+
+```powershell
+winget install Gyan.FFmpeg
+```
+
+1. 在 OpenUtau 編好歌，存成 `voicebanks/<藝人ID>/<聲庫ID>/demo/demo.ustx`。這個檔案只留在自己的電腦，不會推送。專案裡原本選哪個歌手都可以，渲染時會自動換成這個聲庫；歌詞和音素器要符合聲庫的語言。
+2. 填寫 `artist.yaml` 的 `demo`：`ustx` 填 `demo/demo.ustx`，`start` 和 `end` 填要試聽的秒數，`title` 填曲名，`credit` 填詞曲作者和授權依據。
+3. 渲染並試聽：
+
+```powershell
+py scripts/svsrel.py demo <藝人ID>/<聲庫ID>
+```
+
+**成功會看到**：`試聽：site/demos/<藝人ID>-<聲庫ID>.mp3` 和長度。
+
+- 試聽會公開在網頁上。**請使用自己的創作、已進入公有領域的歌，或已取得詞曲公開授權的歌**；翻唱別人的歌，即使免費也需要授權。
+- `publish` 會自動檢查：專案、範圍或聲庫有改變就重新渲染，沒有改變就沿用。渲染失敗時會停下來，不會公開任何東西。
+- 聲庫已經公開時，也可以只補上試聽：填好後執行 `publish`，下載的檔案不會改變。
 
 ### 步驟 3：檢查
 

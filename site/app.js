@@ -8,13 +8,13 @@ const link = (url, text) => `<a href="${esc(url)}">${esc(text)}</a>`;
 
 /* ---- 文字：中文寫在 index.html，這裡放英文、日文，以及由程式組出的句子 ---- */
 const T = {
-zh: {uses:{non_commercial:['非商業作品','個人投稿、同好分享'], platform_revenue:['平台收益','廣告分潤、贊助'], commercial_release:['商業發行','串流上架、CD、下載販售']}, usesH:'可以怎麼用', usesMore:'詳見個別規約', specH:'技術規格', helpFor:k=>`說明：${k}`, may:{yes:'可以', ask:'需取得授權', no:'不可以', null:'未定'},
+zh: {uses:{non_commercial:['非商業作品','個人投稿、同好分享'], platform_revenue:['平台收益','廣告分潤、贊助'], commercial_release:['商業發行','串流上架、CD、下載販售']}, usesH:'可以怎麼用', demoPlay:n=>`試聽：${n}`, demoStop:n=>`暫停：${n}`, demoSeek:'播放位置', demoBy:'試聽這個聲庫', demoFail:'無法播放，請稍後再試', usesMore:'詳見個別規約', specH:'技術規格', helpFor:k=>`說明：${k}`, may:{yes:'可以', ask:'需取得授權', no:'不可以', null:'未定'},
   loA:'最低音', hiA:'最高音', semis:n=>`${n} 個半音`, fitOk:'原調就能唱', fitShift:n=>`${n > 0 ? '升' : '降'} ${Math.abs(n)} 個半音就能唱`, fitWide:n=>`比建議音域寬 ${n} 個半音，建議調整旋律`, apply:'套用移調', fitSoon:'製作中', copy:'複製來源標示', copied:'已複製', creditFor:'選擇聲庫', usesA:'選擇使用情境', ans:{ok:'可以', ask:'請先取得同意', no:'不可以', bank:'看個別規約'}, basis:'依據：', readTerms:'閱讀共通條款', toContact:'查看聯絡窗口', toBanks:'選擇聲庫，查看個別規約',
   pause:'暫停動畫', resume:'播放動畫', title:'虛擬歌手聲庫計畫｜SVS Voicebank Release', menu:'網站選單', livePlay:'播放作曲直播片段', stars:n=>`在 GitHub 給我星星，目前 ${n} 顆`, pick:'選擇要和 OpenUtau 比較的軟體', item:'項目', cmpNote:d=>`資料整理於 ${d}，價格與功能以各家官方網站為準。各產品名稱與標誌屬於各自的權利人。`, singer:'歌手名稱', phonemizer:'音素器', lang:'演唱語言', range:'建議音域', version:'版本', released:'發佈日期',
   by:a=>`聲音提供：${a}`, go:'前往下載頁', soon:'製作中，尚未提供下載', agree:'下載前，請先在 Release 頁面閱讀並同意規約。', limit:'本聲庫另外規定：', terms:'個別規約', more:'詳細介紹',
   chart:'錄音資料的音高分佈', tip:(n,s)=>`${n}：${s} 秒`, tipNone:'點長條可以看錄音秒數', art:(b,o)=>`「${b}」立繪的著作權屬於${o}。© ${o}`, none:'尚未公布', site:'官方網頁', none2:'目前還沒有聲庫。',
   license:'LICENSE', common:'聲庫使用規約', guide:'安裝教學', third:'第三方元件授權（中文）', releases:'所有版本'},
-en: {uses:{non_commercial:['Non-commercial works','personal posts, sharing with fellow fans'], platform_revenue:['Platform revenue','ad revenue, viewer support'], commercial_release:['Commercial release','streaming, CDs, paid downloads']}, usesH:'What you can do', usesMore:'See the voicebank-specific terms', specH:'Technical specifications', helpFor:k=>`About: ${k}`, may:{yes:'Allowed', ask:'Permission required', no:'Not allowed', null:'Undecided'},
+en: {uses:{non_commercial:['Non-commercial works','personal posts, sharing with fellow fans'], platform_revenue:['Platform revenue','ad revenue, viewer support'], commercial_release:['Commercial release','streaming, CDs, paid downloads']}, usesH:'What you can do', demoPlay:n=>`Listen: ${n}`, demoStop:n=>`Pause: ${n}`, demoSeek:'Playback position', demoBy:'Listen to this voicebank', demoFail:'Could not play. Please try again later', usesMore:'See the voicebank-specific terms', specH:'Technical specifications', helpFor:k=>`About: ${k}`, may:{yes:'Allowed', ask:'Permission required', no:'Not allowed', null:'Undecided'},
   loA:'Lowest note', hiA:'Highest note', semis:n=>`${n} semitone${n === 1 ? '' : 's'}`, fitOk:'Fits in the original key', fitShift:n=>`Fits if moved ${n > 0 ? 'up' : 'down'} ${Math.abs(n)} semitone${Math.abs(n) === 1 ? '' : 's'}`, fitWide:n=>`${n} semitone${n === 1 ? '' : 's'} wider than the recommended range; consider adjusting the melody`, apply:'Transpose', fitSoon:'In production', copy:'Copy the credit', copied:'Copied', creditFor:'Choose a voicebank', usesA:'Choose a use', ans:{ok:'Yes', ask:'Ask for consent first', no:'No', bank:'Check the specific terms'}, basis:'Based on: ', readTerms:'Read the Common Terms', toContact:'See the contacts', toBanks:'Choose a voicebank to see its terms',
   fitH:'Who can sing your song?', fitP:'Drag the two dots to set the lowest and highest notes of your song, and see whether each voicebank can reach them or needs a different key.', fitSong:'Your song', fitNote:'Estimated from each voicebank\'s recommended range. Notes slightly outside it can usually be sung, but the tone may be less stable.',
   creditL:'Example credit to paste into your description', useH:'Can I use it for this?', useP:'Choose a situation to see what the terms say.',
@@ -52,7 +52,7 @@ en: {uses:{non_commercial:['Non-commercial works','personal posts, sharing with 
   fan:'Fan art is welcome. Newly created, non-profit works based on a voicebank character that are published for free need no application. Some voicebanks have additional limits, so check the voicebank-specific terms.',
   contactH:'For licensing and reports, contact the artist\'s team', contactP:'For commercial licensing, use by companies or organizations, and reports of unauthorized distribution or infringement, contact the artist\'s management team or company.',
   foot1:'All voicebanks are formally commissioned by the artists or their management and are not fan works. Please respect intellectual property rights and follow the terms of use.', foot2:'This page is a summary. If it differs from the terms, the Traditional Chinese version of the terms prevails.', foot3:'This is a free project. Voicebanks can be downloaded free of charge, but their use is subject to the terms, and the original commissioning teams reserve all rights.'},
-ja: {uses:{non_commercial:['非商用作品','個人投稿、同好間での共有'], platform_revenue:['プラットフォーム収益','広告収入、投げ銭など'], commercial_release:['商業リリース','ストリーミング配信、CD、ダウンロード販売']}, usesH:'できること', usesMore:'詳しくは個別規約へ', specH:'技術仕様', helpFor:k=>`説明：${k}`, may:{yes:'可', ask:'事前の許諾が必要', no:'不可', null:'未定'},
+ja: {uses:{non_commercial:['非商用作品','個人投稿、同好間での共有'], platform_revenue:['プラットフォーム収益','広告収入、投げ銭など'], commercial_release:['商業リリース','ストリーミング配信、CD、ダウンロード販売']}, usesH:'できること', demoPlay:n=>`試聴：${n}`, demoStop:n=>`一時停止：${n}`, demoSeek:'再生位置', demoBy:'このライブラリを試聴', demoFail:'再生できませんでした。しばらくしてからお試しください', usesMore:'詳しくは個別規約へ', specH:'技術仕様', helpFor:k=>`説明：${k}`, may:{yes:'可', ask:'事前の許諾が必要', no:'不可', null:'未定'},
   loA:'最低音', hiA:'最高音', semis:n=>`${n} 半音`, fitOk:'原曲キーで歌えます', fitShift:n=>`${Math.abs(n)} 半音${n > 0 ? '上げる' : '下げる'}と歌えます`, fitWide:n=>`推奨音域より ${n} 半音広いため、メロディーの調整をおすすめします`, apply:'移調する', fitSoon:'制作中', copy:'クレジットをコピー', copied:'コピーしました', creditFor:'ライブラリを選ぶ', usesA:'使い方を選ぶ', ans:{ok:'できます', ask:'事前に同意が必要です', no:'できません', bank:'個別規約を確認'}, basis:'根拠：', readTerms:'共通規約を読む', toContact:'連絡窓口を見る', toBanks:'ライブラリを選んで個別規約を見る',
   fitH:'あなたの曲は誰が歌える？', fitP:'2つの丸を動かして曲の最低音と最高音を決めると、各ライブラリで歌えるか、移調が必要かがわかります。', fitSong:'あなたの曲', fitNote:'各ライブラリの推奨音域をもとにした目安です。少し外れた音も歌えることが多いですが、声が不安定になる場合があります。',
   creditL:'クレジットの例。作品の説明欄に貼り付けられます', useH:'この使い方はできる？', useP:'使い方を選ぶと、規約での扱いを確認できます。',
@@ -240,6 +240,28 @@ addEventListener('scroll', () => {                    // 捲動時跟著圖示�
 }, {passive: true});
 const named = (o, key) => lang === 'en' && o[key + '_en'] || o[key];  // 英文版使用英文名稱
 const releaseDate = b => b.release_date && new Date(b.release_date).toLocaleDateString({zh: 'zh-TW', en: 'en-US', ja: 'ja-JP'}[lang], {dateStyle: 'long', timeZone: 'UTC'});
+/* 試聽：mp3 由發佈程式用 OpenUtau 渲染。同時只播放一個，按下播放才下載 */
+const player = new Audio(), clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+let demoOf = null, demoFailed = false; player.preload = 'none';
+const demo = b => !b.demo ? '' : `<div class="demo" data-demo="${esc(b.id)}"><button type="button"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path class="p" d="M8 5v14l11-7z"/><path class="s" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+  <div><span class="state"></span><b>${esc(b.demo.title[lang])}</b><small>${esc(b.demo.credit[lang])}</small><input type="range" min="0" max="1000" value="0" aria-label="${esc(t.demoSeek)}" disabled></div></div>`;
+function drawDemo() {
+  for (const el of $$('.demo')) {
+    const b = BANKS.find(x => x.id === el.dataset.demo), mine = demoOf === b.id, on = mine && !player.paused && !demoFailed, bar = el.querySelector('input'), length = mine && player.duration || 0;
+    el.classList.toggle('on', on); el.querySelector('button').setAttribute('aria-label', (on ? t.demoStop : t.demoPlay)(b.demo.title[lang]));
+    bar.disabled = !length; bar.value = length ? player.currentTime / length * 1000 : 0; bar.setAttribute('aria-valuetext', clock(length ? player.currentTime : 0));
+    el.querySelector('.state').textContent = mine && demoFailed ? t.demoFail : length ? `${clock(player.currentTime)} / ${clock(length)}` : t.demoBy;
+  }
+}
+for (const e of ['play', 'pause', 'ended', 'timeupdate', 'durationchange', 'seeked']) player.addEventListener(e, drawDemo);
+$('#bankList').addEventListener('click', e => {
+  const el = e.target.closest('.demo'); if (!el || !e.target.closest('button')) return;
+  const id = el.dataset.demo; demoFailed = false;
+  if (demoOf === id && !player.paused && !player.error) return player.pause();
+  if (demoOf !== id || player.error) { demoOf = id; player.src = BANKS.find(b => b.id === id).demo.src; }
+  player.play().catch(err => { if (err.name !== 'AbortError') { demoFailed = true; drawDemo(); } });
+});
+$('#bankList').addEventListener('input', e => { if (e.target.closest('.demo') && player.duration) player.currentTime = e.target.value / 1000 * player.duration; });
 function drawBanks() {
   hideTip();
   $('#bankList').innerHTML = BANKS.map((b, i) => {
@@ -247,11 +269,12 @@ function drawBanks() {
     const stage = b.image ? `<img class="art" loading="lazy" src="${esc(b.image.src)}" alt="${esc(named(b, 'name'))}" style="${fit(b)}"><small>${esc(t.art(named(b, 'name'), named(b.image, 'owner')))}</small>`
       : `<div class="soon"><div class="eq" aria-hidden="true">${[...Array(9)].map((_, k) => `<i style="animation-delay:${-(k*.37 % 1.5).toFixed(2)}s"></i>`).join('')}</div>${esc(t.soon)}</div>`;
     const facts = [[t.lang, b.language[lang]], [t.range, b.range], [t.singer, b.singer], [t.phonemizer, b.phonemizer], [t.version, `${b.version}（${b.framework}）`], [t.released, releaseDate(b)]];
-    return `<article class="bank" id="${esc(b.id.replace('/', '-'))}"><div class="stage">${rays(i)}${stage}</div><div class="info"><h3>${esc(named(b, 'name'))}</h3><p class="by">${esc(t.by(named(b, 'artist')))}</p>
+    return `<article class="bank" id="${esc(b.id.replace('/', '-'))}"><div class="stage">${rays(i)}${stage}</div><div class="info"><h3>${esc(named(b, 'name'))}</h3><p class="by">${esc(t.by(named(b, 'artist')))}</p>${demo(b)}
       <dl class="facts">${facts.filter(f => f[1]).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${usage(b)}${chart(b)}${specs(b)}
       <p class="go">${open ? `<a class="btn" href="${esc(b.release_url)}">${esc(t.go)}</a>` : `<span class="btn off">${esc(t.soon)}</span>`}${link(b.terms[lang], t.terms)}${link(b.page, t.more)}</p>
       ${open ? `<p class="note">${esc(t.agree)}</p>` : ''}${limit ? `<p class="note"><b>${esc(t.limit)}</b>${esc(limit)}</p>` : ''}</div></article>`;
   }).join('') || `<p>${esc(t.none2)}</p>`;
+  drawDemo();
   const seen = new Set();
   $('#contacts').innerHTML = BANKS.filter(b => !seen.has(b.artist) && seen.add(b.artist)).map(b => {
     const mail = /^[^\s@]+@[^\s@]+$/.test(b.contact || ''), web = /^https?:/.test(b.website || '');
