@@ -11,6 +11,7 @@
 # 不是實際合約的編號；與實際合約的對照請另外保存，不要放進本倉庫。
 artist:
   display_name: 〔藝人名稱〕（〔藝人ID〕）  # 藝人的顯示名稱，會出現在 README 的聲庫列表
+  name_en: null  # 藝人的英文名稱，英文版的網站、規約和安裝教學會使用；沒有時寫「無」，會顯示原名
   commissioner: null              # 委託單位：經紀公司或藝人本人
   contract_id: SVS-〔年〕-〔藝人ID大寫〕-001  # 內部參照編號，不是實際合約編號
   website: null                   # 藝人的官方網頁，也是 OpenUtau「造訪歌手網站」的網址；沒有時寫「無」
@@ -22,6 +23,7 @@ artist:
 voicebanks:
   〔聲庫ID〕:
     name: 〔聲庫名稱〕            # 聲庫（角色）名稱，對外一律用這個名稱
+    name_en: null  # 聲庫的英文名稱，用途同上；沒有時寫「無」
     display_name: 〔聲庫名稱〕 〔語言〕聲庫  # 聲庫的完整名稱，用於 Release 標題和統計報告
     language: 〔語言代碼〕        # 語言代碼：ja = 日文，zh = 中文，en = 英文
     framework: DiffSinger         # 歌聲合成框架
@@ -34,7 +36,7 @@ voicebanks:
     license_period_region: null   # 授權期間 / 地區，例如「不限期（可依共通條款第 10 條終止） / 全世界」
     credit: "Vocal：〔聲庫名稱〕 SVS 聲庫（〔聲庫名稱〕 〔版本〕 / DiffSinger）"  # 來源標示格式，使用者發表作品時要照這樣寫
     credit_note: 本作品為合成歌聲，非〔藝人名稱〕本人演唱  # 來源標示的補充；不需要時寫「無」
-    credit_note_en: This work uses synthesized singing and is not performed by 〔藝人名稱〕.  # 上一項的英文翻譯
+    credit_note_en: This work uses synthesized singing and is not performed by 〔藝人名稱〕.  # 上一項的英文翻譯；藝人名稱請改成 name_en
     credit_note_ja: 本作品は合成音声による歌唱であり、〔藝人名稱〕本人の歌唱ではありません。  # 上一項的日文翻譯
     image_owner: null             # 官方圖片的著作權人（藝人、經紀單位或繪師）；委託繪師繪製時，先確認授權包含共通條款第 7 條的使用方式
     image_icon: null              # 聲庫包裡的圖示檔名

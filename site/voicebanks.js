@@ -3,7 +3,9 @@ window.VOICEBANKS = [
   {
     "id": "colamoon/zh-normal",
     "name": "可樂月月",
+    "name_en": "Cola Moon",
     "artist": "可樂月月",
+    "artist_en": "Cola Moon",
     "status": "public",
     "version": "v2",
     "framework": "DiffSinger",
@@ -222,7 +224,7 @@ window.VOICEBANKS = [
       "text": "Vocal：可樂月月 SVS 聲庫（可樂月月 v2 / DiffSinger）",
       "note": {
         "zh": "本作品為合成歌聲，非可樂月月本人演唱",
-        "en": "This work uses synthesized singing and is not performed by 可樂月月.",
+        "en": "This work uses synthesized singing and is not performed by Cola Moon.",
         "ja": "本作品は合成音声による歌唱であり、可樂月月本人の歌唱ではありません。"
       }
     },
@@ -232,7 +234,8 @@ window.VOICEBANKS = [
       "src": "voicebanks/colamoon-zh-normal.png",
       "width": 1417,
       "height": 2000,
-      "owner": "可樂月月"
+      "owner": "可樂月月",
+      "owner_en": "Cola Moon"
     },
     "pitch": [
       [52, 6.4],
@@ -265,7 +268,9 @@ window.VOICEBANKS = [
   {
     "id": "luoying/ja-normal",
     "name": "月洛櫻",
+    "name_en": "Luoying",
     "artist": "月洛櫻",
+    "artist_en": "Luoying",
     "status": "public",
     "version": "v1",
     "framework": "DiffSinger",
@@ -488,7 +493,7 @@ window.VOICEBANKS = [
       "text": "Vocal：月洛櫻 SVS 聲庫（月洛櫻 v1 / DiffSinger）",
       "note": {
         "zh": "本作品為合成歌聲，非月洛櫻本人演唱",
-        "en": "This work uses synthesized singing and is not performed by 月洛櫻.",
+        "en": "This work uses synthesized singing and is not performed by Luoying.",
         "ja": "本作品は合成音声による歌唱であり、月洛櫻本人の歌唱ではありません。"
       }
     },
@@ -498,7 +503,8 @@ window.VOICEBANKS = [
       "src": "voicebanks/luoying-ja-normal.png",
       "width": 2560,
       "height": 1440,
-      "owner": "月洛櫻"
+      "owner": "月洛櫻",
+      "owner_en": "Luoying"
     },
     "pitch": [
       [52, 2.1],
@@ -535,7 +541,9 @@ window.VOICEBANKS = [
   {
     "id": "topa/ja-normal",
     "name": "犬音多帕(暫)",
+    "name_en": "犬音多帕(暫)",
     "artist": "多帕",
+    "artist_en": "多帕",
     "status": "unreleased",
     "version": "v3",
     "framework": "DiffSinger",

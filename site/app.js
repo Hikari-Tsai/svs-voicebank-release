@@ -225,15 +225,16 @@ addEventListener('scroll', () => {                    // 捲動時跟著圖示�
   if (!tipOf) return;
   const r = tipOf.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) hideTip(); else placeTip();
 }, {passive: true});
+const named = (o, key) => lang === 'en' && o[key + '_en'] || o[key];  // 英文版使用英文名稱
 const releaseDate = b => b.release_date && new Date(b.release_date).toLocaleDateString({zh: 'zh-TW', en: 'en-US', ja: 'ja-JP'}[lang], {dateStyle: 'long', timeZone: 'UTC'});
 function drawBanks() {
   hideTip();
   $('#bankList').innerHTML = BANKS.map((b, i) => {
     const open = b.status === 'public', limit = b.restrictions?.[lang];
-    const stage = b.image ? `<img class="art" loading="lazy" src="${esc(b.image.src)}" alt="${esc(b.name)}" style="${fit(b)}"><small>${esc(t.art(b.name, b.image.owner))}</small>`
+    const stage = b.image ? `<img class="art" loading="lazy" src="${esc(b.image.src)}" alt="${esc(named(b, 'name'))}" style="${fit(b)}"><small>${esc(t.art(named(b, 'name'), named(b.image, 'owner')))}</small>`
       : `<div class="soon"><div class="eq" aria-hidden="true">${[...Array(9)].map((_, k) => `<i style="animation-delay:${-(k*.37 % 1.5).toFixed(2)}s"></i>`).join('')}</div>${esc(t.soon)}</div>`;
     const facts = [[t.lang, b.language[lang]], [t.range, b.range], [t.singer, b.singer], [t.phonemizer, b.phonemizer], [t.version, `${b.version}（${b.framework}）`], [t.released, releaseDate(b)]];
-    return `<article class="bank" id="${esc(b.id.replace('/', '-'))}"><div class="stage">${rays(i)}${stage}</div><div class="info"><h3>${esc(b.name)}</h3><p class="by">${esc(t.by(b.artist))}</p>
+    return `<article class="bank" id="${esc(b.id.replace('/', '-'))}"><div class="stage">${rays(i)}${stage}</div><div class="info"><h3>${esc(named(b, 'name'))}</h3><p class="by">${esc(t.by(named(b, 'artist')))}</p>
       <dl class="facts">${facts.filter(f => f[1]).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${usage(b)}${chart(b)}${specs(b)}
       <p class="go">${open ? `<a class="btn" href="${esc(b.release_url)}">${esc(t.go)}</a>` : `<span class="btn off">${esc(t.soon)}</span>`}${link(b.terms[lang], t.terms)}${link(b.page, t.more)}</p>
       ${open ? `<p class="note">${esc(t.agree)}</p>` : ''}${limit ? `<p class="note"><b>${esc(t.limit)}</b>${esc(limit)}</p>` : ''}</div></article>`;
@@ -241,7 +242,7 @@ function drawBanks() {
   const seen = new Set();
   $('#contacts').innerHTML = BANKS.filter(b => !seen.has(b.artist) && seen.add(b.artist)).map(b => {
     const mail = /^[^\s@]+@[^\s@]+$/.test(b.contact || ''), web = /^https?:/.test(b.website || '');
-    return `<li><b>${esc(b.artist)}</b>${b.contact ? (mail ? link('mailto:' + b.contact, b.contact) : /^https?:/.test(b.contact) ? link(b.contact, b.contact) : `<span>${esc(b.contact)}</span>`) : `<span>${esc(t.none)}</span>`}${web ? link(b.website, t.site) : ''}</li>`; }).join('');
+    return `<li><b>${esc(named(b, 'artist'))}</b>${b.contact ? (mail ? link('mailto:' + b.contact, b.contact) : /^https?:/.test(b.contact) ? link(b.contact, b.contact) : `<span>${esc(b.contact)}</span>`) : `<span>${esc(t.none)}</span>`}${web ? link(b.website, t.site) : ''}</li>`; }).join('');
 }
 $('#bankList').addEventListener('click', e => { const b = e.target.closest('.bars button'); if (b) show(b); });
 $('#bankList').addEventListener('pointerover', e => { const b = e.target.closest('.bars button'); if (b) show(b); });
@@ -261,7 +262,7 @@ function drawFit() {
   $('#fitBanks').innerHTML = BANKS.filter(k => k.range_midi).map(k => {
     const [x, y] = k.range_midi, over = (b - a) - (y - x), shift = over > 0 ? null : a < x ? x - a : b > y ? y - b : 0;
     const say = shift === null ? t.fitWide(over) : shift ? t.fitShift(shift) : t.fitOk;
-    return `<div class="lane"><b>${esc(k.name)}${k.status === 'public' ? '' : `<small>${esc(t.fitSoon)}</small>`}</b><div class="track"><i style="${bar(x, y)}"></i></div><span>${esc(k.range)}</span><p class="${shift === 0 ? 'yes' : ''}">${esc(say)}${shift ? `<button type="button" data-shift="${shift}" aria-label="${esc(`${t.apply} ${k.name}`)}">${esc(t.apply)}</button>` : ''}</p></div>`;
+    return `<div class="lane"><b>${esc(named(k, 'name'))}${k.status === 'public' ? '' : `<small>${esc(t.fitSoon)}</small>`}</b><div class="track"><i style="${bar(x, y)}"></i></div><span>${esc(k.range)}</span><p class="${shift === 0 ? 'yes' : ''}">${esc(say)}${shift ? `<button type="button" data-shift="${shift}" aria-label="${esc(`${t.apply} ${named(k, 'name')}`)}">${esc(t.apply)}</button>` : ''}</p></div>`;
   }).join('');
 }
 lo.oninput = () => { if (+lo.value > +hi.value) lo.value = hi.value; drawFit(); };
@@ -276,7 +277,7 @@ function drawCredit() {
   const b = CREDITS[credit]; $('#credit').hidden = !b; if (!b) return;
   creditText.value = [b.credit.text, b.credit.note?.[lang]].filter(Boolean).join('\n'); copy.textContent = t.copy;
   const pickBank = $('#creditPick'); pickBank.hidden = CREDITS.length < 2; pickBank.setAttribute('aria-label', t.creditFor);
-  pickBank.innerHTML = CREDITS.map((k, i) => `<button type="button" data-i="${i}" aria-pressed="${i === credit}">${esc(k.name)}</button>`).join('');
+  pickBank.innerHTML = CREDITS.map((k, i) => `<button type="button" data-i="${i}" aria-pressed="${i === credit}">${esc(named(k, 'name'))}</button>`).join('');
 }
 $('#creditPick').onclick = e => { const b = e.target.closest('button'); if (b) { credit = +b.dataset.i; drawCredit(); $(`#creditPick [data-i="${credit}"]`).focus(); } };
 copy.onclick = async () => {

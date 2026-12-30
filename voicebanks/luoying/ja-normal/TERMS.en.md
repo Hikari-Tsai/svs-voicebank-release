@@ -1,4 +1,4 @@
-# Voicebank-Specific Terms: 月洛櫻 (luoying / ja-normal)
+# Voicebank-Specific Terms: Luoying (luoying / ja-normal)
 
 <!--generated: 由 scripts/svsrel.py 產生，請修改 artist.yaml 或 templates/voicebank/bank/ 的範本，不要直接修改本檔-->
 **Language**: [繁體中文](TERMS.md) | English | [日本語](TERMS.ja.md)
@@ -11,8 +11,8 @@ In addition to the provisions below, this voicebank is subject to the [Voicebank
 
 | Item | Details |
 |---|---|
-| Voicebank name | 月洛櫻 (voice provided by 月洛櫻) |
-| Rights Holder | 月洛櫻 |
+| Voicebank name | Luoying (voice provided by Luoying; original name: 月洛櫻) |
+| Rights Holder | Luoying |
 | Producer | Hikari |
 | Contract number | SVS-2026-LUOYING-001 (internal reference number) |
 | Applicable version | v1 |
@@ -45,8 +45,8 @@ Devices on which it may be installed: computers or devices owned and operated by
 | Item | Details |
 |---|---|
 | Official Images | `icon_white.png` (icon) and `portrait.png` (character illustration) in the voicebank package |
-| Copyright owner of the images | 月洛櫻 |
-| Image rights notice | `「月洛櫻」立繪的著作權屬於月洛櫻。© 月洛櫻` (Copyright in the illustration of "月洛櫻" belongs to 月洛櫻.) |
+| Copyright owner of the images | Luoying |
+| Image rights notice | `「月洛櫻」立繪的著作權屬於月洛櫻。© 月洛櫻` (Copyright in the illustration of "Luoying" belongs to Luoying.) |
 | Use together with a Work (non-profit, or videos and live streams for which these terms allow Platform Revenue) | No application needed, under Common Terms, Article 7, item 1 |
 | Using the illustration as material for AI training | **Not allowed** (Section 5 of these terms; Common Terms, Article 7, item 4) |
 | Using the illustration as material for modified derivative works | **Not allowed** (Section 5 of these terms). This means works that directly alter the content of the illustration itself, such as repainting, recoloring or splicing. Resizing, cropping, removing the background, adding text or subtitles, and compositing into a background or video under Common Terms, Article 7, item 1 are not included |
@@ -67,7 +67,7 @@ The v1 voicebank package contains the vocoder PC-NSF-HiFiGAN 2025.02 (CC BY-NC-S
 
 > Vocal：月洛櫻 SVS 聲庫（月洛櫻 v1 / DiffSinger）
 
-Additional note: This work uses synthesized singing and is not performed by 月洛櫻.
+Additional note: This work uses synthesized singing and is not performed by Luoying.
 
 ## 4. Revenue Sharing
 
@@ -79,7 +79,7 @@ Using the character illustrations as material for AI training or for modified de
 
 ## 6. Applications and Contact
 
-For applications for use, licensing and all other matters, contact the management team or company of 月洛櫻:
+For applications for use, licensing and all other matters, contact the management team or company of Luoying:
 
 - Contact: leorlive.project@gmail.com (manager)
 - Official website: https://portaly.cc/yueluoying

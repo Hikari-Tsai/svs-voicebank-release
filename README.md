@@ -181,7 +181,7 @@ py scripts/dataset_charts.py charts voicebanks/<藝人ID>/<聲庫ID>/experiments
 
 | 分類 | 欄位 | 填寫重點 |
 |---|---|---|
-| 藝人 | `commissioner`、`website`、`contact` | 網頁和聯絡窗口會公開，請先取得同意；`website` 也會寫進聲庫包，作為 OpenUtau「造訪歌手網站」的網址 |
+| 藝人 | `name_en`、`commissioner`、`website`、`contact` | `name_en` 是英文版顯示的名稱，聲庫也有同名欄位；網頁和聯絡窗口會公開，請先取得同意；`website` 也會寫進聲庫包，作為 OpenUtau「造訪歌手網站」的網址 |
 | 聲庫 | `name`、`singer`、`phonemizer`、`range` | `singer` 要和聲庫包裡 `character.txt` 的名稱相同 |
 | 狀態 | `status_note` | 會公開顯示，發佈前改掉「開發中」 |
 | 權利 | `rights_holder`、`license_period_region` | 依委託合約填寫 |

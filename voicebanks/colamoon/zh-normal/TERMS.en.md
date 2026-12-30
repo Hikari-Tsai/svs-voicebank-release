@@ -1,4 +1,4 @@
-# Voicebank-Specific Terms: 可樂月月 (colamoon / zh-normal)
+# Voicebank-Specific Terms: Cola Moon (colamoon / zh-normal)
 
 <!--generated: 由 scripts/svsrel.py 產生，請修改 artist.yaml 或 templates/voicebank/bank/ 的範本，不要直接修改本檔-->
 **Language**: [繁體中文](TERMS.md) | English | [日本語](TERMS.ja.md)
@@ -11,8 +11,8 @@ In addition to the provisions below, this voicebank is subject to the [Voicebank
 
 | Item | Details |
 |---|---|
-| Voicebank name | 可樂月月 (voice provided by 可樂月月) |
-| Rights Holder | 可樂月月 |
+| Voicebank name | Cola Moon (voice provided by Cola Moon; original name: 可樂月月) |
+| Rights Holder | Cola Moon |
 | Producer | Hikari |
 | Contract number | SVS-2026-COLAMOON-001 (internal reference number) |
 | Applicable version | v2 |
@@ -45,8 +45,8 @@ Devices on which it may be installed: computers or devices owned and operated by
 | Item | Details |
 |---|---|
 | Official Images | `icon.png` (icon) and `portrait.png` (character illustration) in the voicebank package |
-| Copyright owner of the images | 可樂月月 |
-| Image rights notice | `「可樂月月」立繪的著作權屬於可樂月月。© 可樂月月` (Copyright in the illustration of "可樂月月" belongs to 可樂月月.) |
+| Copyright owner of the images | Cola Moon |
+| Image rights notice | `「可樂月月」立繪的著作權屬於可樂月月。© 可樂月月` (Copyright in the illustration of "Cola Moon" belongs to Cola Moon.) |
 | Use together with a Work (non-profit, or videos and live streams for which these terms allow Platform Revenue) | No application needed, under Common Terms, Article 7, item 1 |
 | Using the illustration as material for AI training | **Not allowed** (Common Terms, Article 7, item 4) |
 | Non-profit fan works (newly created fan art that does not use the illustration as material) | No application needed, under Common Terms, Article 7, item 2. Videos and live streams for which these terms allow Platform Revenue may also use them |
@@ -66,7 +66,7 @@ The v2 voicebank package contains the vocoder PC-NSF-HiFiGAN 2025.02 (CC BY-NC-S
 
 > Vocal：可樂月月 SVS 聲庫（可樂月月 v2 / DiffSinger）
 
-Additional note: This work uses synthesized singing and is not performed by 可樂月月.
+Additional note: This work uses synthesized singing and is not performed by Cola Moon.
 
 ## 4. Revenue Sharing
 
@@ -78,7 +78,7 @@ None
 
 ## 6. Applications and Contact
 
-For applications for use, licensing and all other matters, contact the management team or company of 可樂月月:
+For applications for use, licensing and all other matters, contact the management team or company of Cola Moon:
 
 - Contact: colamoonie@gmail.com
 - Official website: https://lnk.bio/colamoonie

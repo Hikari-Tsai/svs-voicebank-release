@@ -12,7 +12,7 @@ In addition to the provisions below, this voicebank is subject to the [Voicebank
 
 | Item | Details |
 |---|---|
-| Voicebank name | 〔bank.name〕 (voice provided by 〔artist.name〕) |
+| Voicebank name | 〔bank.name〕 (voice provided by 〔artist.name〕〔auto.original-name〕) |
 | Rights Holder | 〔bank.rights_holder〕 |
 | Producer | Hikari |
 | Contract number | 〔artist.contract_id〕 (internal reference number) |
@@ -33,7 +33,7 @@ Devices on which it may be installed: computers or devices owned and operated by
 |---|---|
 | Official Images | `〔bank.image_icon〕` (icon) and `〔bank.image_portrait〕` (character illustration) in the voicebank package |
 | Copyright owner of the images | 〔bank.image_owner〕 |
-| Image rights notice | `「〔bank.name〕」立繪的著作權屬於〔bank.image_owner〕。© 〔bank.rights_holder〕` (Copyright in the illustration of "〔bank.name〕" belongs to 〔bank.image_owner〕.) |
+| Image rights notice | `「〔original.name〕」立繪的著作權屬於〔original.image_owner〕。© 〔original.rights_holder〕` (Copyright in the illustration of "〔bank.name〕" belongs to 〔bank.image_owner〕.) |
 | Use together with a Work (non-profit, or videos and live streams for which these terms allow Platform Revenue) | No application needed, under Common Terms, Article 7, item 1 |
 〔!bank.ban_illustration_edits〕| Using the illustration as material for AI training | **Not allowed** (Common Terms, Article 7, item 4) |
 〔?bank.ban_illustration_edits〕| Using the illustration as material for AI training | **Not allowed** (Section 5 of these terms; Common Terms, Article 7, item 4) |

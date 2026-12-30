@@ -315,6 +315,8 @@ def block_install_table(md: Path, cfg: dict, state: dict, ctx: dict) -> str:
             st = state.get(bank_id, {})
             b["download"] = words[st.get("status", "unreleased")].format(asset=st.get("asset"), url=st.get("url"))
             b["vocoder"] = (table.get(fmt(b.get("vocoder"))) or {}).get(lang) or b.get("vocoder")
+            if lang == "en":
+                b["name"] = english_name(cfg, bank_id, b["name"])
             b["range"] = BANK_TERMS_TEXT[lang]["unset"] if b.get("range") is None else b["range"]
         lines.append(f"| [{fmt(b.get('name'))}]({vb}) | `{fmt(b.get('singer'))}` | {fmt(b.get('phonemizer'))} "
                      f"| {fmt(b.get('vocoder'))} | {fmt(b.get('range'))} | {b['download']} |")
@@ -471,10 +473,21 @@ BANK_TERMS_TEXT = {
 GENERATED = "<!--generated: 由 scripts/svsrel.py 產生，請修改 artist.yaml 或 templates/voicebank/bank/ 的範本，不要直接修改本檔-->\n"
 
 
+def english_name(cfg: dict, bank_id: str, value):
+    """英文版使用的名稱：聲庫名稱查 name_en，藝人名稱查 artist.name_en；沒有填寫時用原名。"""
+    bank = get_bank(cfg, bank_id)
+    artist = cfg["artists"][bank["artist"]]
+    names = {str(artist["display_name"]).partition("（")[0]: artist.get("name_en")}
+    names[bank["name"]] = bank.get("name_en") or names.get(bank["name"])
+    english = names.get(value)
+    return value if english in (None, "無") else str(english)
+
+
 def bank_terms(cfg: dict, state: dict, bank_id: str, lang: str) -> tuple[str, list[str]]:
     """由範本和設定檔產生一種語言的個別規約。回傳內容，以及缺少的翻譯。"""
     bank, artist = bank_view(cfg, state, bank_id), dict(cfg["artists"][get_bank(cfg, bank_id)["artist"]])
     words, table, untranslated = BANK_TERMS_TEXT[lang], cfg.get("translations") or {}, []
+    artist_name = str(artist["display_name"]).partition("（")[0]
 
     def phrase(value) -> str:
         """固定用語：查 voicebanks.yaml 的 translations。"""
@@ -525,14 +538,19 @@ def bank_terms(cfg: dict, state: dict, bank_id: str, lang: str) -> tuple[str, li
         "bank.id": lambda: bank_id.replace("/", " / "),
         "bank.terms_effective_date": effective,
         "bank.hand_drawn_fanart": lambda: phrase(bank.get("hand_drawn_fanart")),
-        "artist.name": lambda: str(artist["display_name"]).partition("（")[0],
+        "artist.name": lambda: (english_name(cfg, bank_id, artist_name) if lang == "en" else artist_name),
+        "auto.original-name": lambda: f"; original name: {original['name']}" if bank["name"] != original["name"] else "",
         "artist.contact": contact,
         "artist.website": lambda: phrase(artist.get("website")) if artist.get("website") in (None, "無") else artist["website"],
         "auto.scope": scope,
         "auto.terms-notice": lambda: f"> [!WARNING]\n> {words['notice']}" if missing_params(cfg, bank_id) else "",
         **{f"bank.{key}": (lambda key=key: free_text(key)) for key in ("credit_note", "revenue_share", "extra_restrictions")},
     }
-    ctx = {"terms": terms_view(cfg), "artist": artist, "bank": bank}
+    original = dict(bank)  # 權利標示的固定格式一律用原名
+    if lang == "en":
+        for key in ("name", "rights_holder", "image_owner"):
+            bank[key] = english_name(cfg, bank_id, bank.get(key))
+    ctx = {"terms": terms_view(cfg), "artist": artist, "bank": bank, "original": original}
 
     def value_of(m: re.Match) -> str:
         path = m.group(1)
@@ -650,8 +668,12 @@ def sync_site(cfg: dict, state: dict) -> list[str]:
         before = {p: p.read_bytes() for p in (ROOT / SITE_IMAGES).glob("*")}
         image = site_image(bank_id, bank, status)
         changed += [p.relative_to(ROOT).as_posix() for p in (ROOT / SITE_IMAGES).glob("*") if before.get(p) != p.read_bytes()]
+        artist_name = str(artist["display_name"]).partition("（")[0]
+        if image:
+            image["owner_en"] = english_name(cfg, bank_id, image["owner"])
         items.append({
-            "id": bank_id, "name": bank["name"], "artist": str(artist["display_name"]).partition("（")[0],
+            "id": bank_id, "name": bank["name"], "name_en": english_name(cfg, bank_id, bank["name"]),
+            "artist": artist_name, "artist_en": english_name(cfg, bank_id, artist_name),
             "status": status, "version": version, "framework": bank["framework"],
             "language": dict(zip(("zh", "en", "ja"), LANGUAGE_NAMES.get(bank["language"], (bank["language"],) * 3))),
             "singer": bank.get("singer"), "phonemizer": bank.get("phonemizer"), "range": bank.get("range"),
@@ -759,7 +781,7 @@ def missing_params(cfg: dict, bank_id: str) -> list[str]:
     bank = get_bank(cfg, bank_id)
     where = f"{artist_config(bank_id)}：{bank_id.split('/', 1)[1]}"
     for k, v in cfg["artists"].get(bank["artist"], {}).items():
-        if v is None:
+        if v is None and k != "name_en":
             missing.append(f"{artist_config(bank_id)}：artist.{k}")
     scope = bank.get("scope") or {}
     missing += [f"{where}.scope.{i['key']}" for i in cfg["scope_template"] if scope.get(i["key"]) is None]
@@ -873,6 +895,9 @@ def find_warnings(cfg: dict, bank_id: str) -> list[str]:
     specs = get_bank(cfg, bank_id).get("specs") or {}
     if empty := [key for key in SPEC_LABELS if specs.get(key) is None]:
         warnings.append(f"技術規格 specs 還沒填：{'、'.join(empty)}，說明頁和網站不會顯示這些項目")
+    bank = get_bank(cfg, bank_id)
+    if bank.get("name_en") is None or cfg["artists"][bank["artist"]].get("name_en") is None:
+        warnings.append(f"{artist_config(bank_id)} 沒有填英文名稱（name_en），英文版會顯示原名")
     note = str(get_bank(cfg, bank_id).get("status_note") or "")
     if "開發中" in note or "尚未" in note:
         warnings.append(f"status_note 仍是「{note}」，公開後文件會照樣顯示")
@@ -1236,7 +1261,7 @@ def release_notes(cfg: dict, bank_id: str, bank: dict, version: str, asset: str,
         "",
         "## English",
         "",
-        f"\"{name}\" is a {en} singing voicebank made with the authorization of the real artist behind the voice. "
+        f"\"{english_name(cfg, bank_id, name)}\" is a {en} singing voicebank made with the authorization of the real artist behind the voice. "
         "Enter a melody and lyrics, and it sings them. "
         "**Free for personal, non-commercial use. No application needed.**" + free["en"],
         "",

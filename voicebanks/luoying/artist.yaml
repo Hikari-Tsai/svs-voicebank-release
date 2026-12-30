@@ -11,6 +11,7 @@
 # 不是實際合約的編號；與實際合約的對照請另外保存，不要放進本倉庫。
 artist:
   display_name: 月洛櫻（luoying）  # 藝人的顯示名稱，會出現在 README 的聲庫列表
+  name_en: Luoying  # 藝人的英文名稱，英文版的網站、規約和安裝教學會使用；沒有時寫「無」，會顯示原名
   commissioner: 月洛櫻/蕾兒娛樂       # 委託單位：經紀公司或藝人本人
   contract_id: SVS-2026-LUOYING-001  # 內部參照編號，不是實際合約編號
   website: https://portaly.cc/yueluoying  # 藝人的官方網頁；沒有時寫「無」
@@ -22,6 +23,7 @@ artist:
 voicebanks:
   ja-normal:
     name: 月洛櫻                    # 聲庫（角色）名稱；目前和藝人同名
+    name_en: Luoying  # 聲庫的英文名稱，用途同上；沒有時寫「無」
     display_name: 月洛櫻 日文聲庫  # 聲庫的完整名稱，用於 Release 標題和統計報告
     language: ja                  # 語言代碼：ja = 日文，zh = 中文，en = 英文
     framework: DiffSinger         # 歌聲合成框架
@@ -34,7 +36,7 @@ voicebanks:
     license_period_region: 不限期（可依共通條款第 10 條終止） / 全世界   # 授權期間 / 地區
     credit: "Vocal：月洛櫻 SVS 聲庫（月洛櫻 v1 / DiffSinger）"  # 來源標示格式，使用者發表作品時要照這樣寫
     credit_note: 本作品為合成歌聲，非月洛櫻本人演唱   # 來源標示的補充；不需要時寫「無」
-    credit_note_en: This work uses synthesized singing and is not performed by 月洛櫻.  # 上一項的英文翻譯
+    credit_note_en: This work uses synthesized singing and is not performed by Luoying.  # 上一項的英文翻譯
     credit_note_ja: 本作品は合成音声による歌唱であり、月洛櫻本人の歌唱ではありません。  # 上一項的日文翻譯
     image_owner: 月洛櫻             # 官方圖片的著作權人（藝人、經紀單位或繪師）；委託繪師繪製時，先確認授權包含共通條款第 7 條的使用方式
     image_icon: icon_white.png    # 聲庫包裡的圖示檔名
