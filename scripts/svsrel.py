@@ -656,6 +656,7 @@ def sync_site(cfg: dict, state: dict) -> list[str]:
             "language": dict(zip(("zh", "en", "ja"), LANGUAGE_NAMES.get(bank["language"], (bank["language"],) * 3))),
             "singer": bank.get("singer"), "phonemizer": bank.get("phonemizer"), "range": bank.get("range"),
             "range_midi": ends if len(ends) == 2 and None not in ends else None,
+            "release_date": bank["release_date"] if status == "public" else None,  # 公開後才顯示
             "release_url": release_url(cfg, st["tag"]) if status == "public" else None,  # 規約在 Release 頁面，不直接連到 zip
             "page": blob_url(cfg, f"voicebanks/{bank_id}/VOICEBANK.md"),
             "terms": {lang: blob_url(cfg, f"voicebanks/{bank_id}/{name}") for lang, name in BANK_TERMS.items()},

@@ -16,6 +16,7 @@ window.VOICEBANKS = [
     "phonemizer": "DIFFS ZH",
     "range": "G3～C5",
     "range_midi": [55, 72],
+    "release_date": "2026-12-29",
     "release_url": "https://github.com/Hikari-Tsai/svs-voicebank-release/releases/tag/colamoon-zh-normal-v2",
     "page": "https://github.com/Hikari-Tsai/svs-voicebank-release/blob/main/voicebanks/colamoon/zh-normal/VOICEBANK.md",
     "terms": {
@@ -277,6 +278,7 @@ window.VOICEBANKS = [
     "phonemizer": "DIFFS JA",
     "range": "G3～D5",
     "range_midi": [55, 74],
+    "release_date": "2026-12-29",
     "release_url": "https://github.com/Hikari-Tsai/svs-voicebank-release/releases/tag/luoying-ja-normal-v1",
     "page": "https://github.com/Hikari-Tsai/svs-voicebank-release/blob/main/voicebanks/luoying/ja-normal/VOICEBANK.md",
     "terms": {
@@ -546,6 +548,7 @@ window.VOICEBANKS = [
     "phonemizer": "DIFFS JA",
     "range": "G3～F5",
     "range_midi": [55, 77],
+    "release_date": null,
     "release_url": null,
     "page": "https://github.com/Hikari-Tsai/svs-voicebank-release/blob/main/voicebanks/topa/ja-normal/VOICEBANK.md",
     "terms": {

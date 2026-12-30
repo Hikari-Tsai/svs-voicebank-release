@@ -176,7 +176,7 @@ diffsinger-autopipe 的 `dataset_stats.py` 產生的 `pitch_hist.csv`、`phoneme
 
 | 檔案 | 內容 | 誰更新 |
 |---|---|---|
-| `site/voicebanks.js` | 聲庫清單、音域圖資料、用途標示、來源標示格式、規約和 Release 連結 | `sync`、`release`、`publish` 自動產生，不要手動修改 |
+| `site/voicebanks.js` | 聲庫清單、發佈日期、音域圖資料、用途標示、來源標示格式、規約和 Release 連結 | `sync`、`release`、`publish` 自動產生，不要手動修改 |
 | `site/voicebanks/` | 立繪，取自聲庫包裡 `image_portrait` 指定的檔案 | 同上 |
 | `site/index.html`、`site/app.js` | 介紹文字；中文在前者，英文和日文在後者 | 手動修改，三種語言要一起改 |
 | `site/engines.js`、`site/logos/` | 歌聲合成軟體比較表和各家標誌 | 手動修改；價格和功能會變動，修改後要更新裡面的 `checked` 年月 |
