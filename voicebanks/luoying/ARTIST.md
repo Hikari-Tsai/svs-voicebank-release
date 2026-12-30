@@ -14,5 +14,5 @@
 <!--auto:artist-banks-->
 | 聲庫名稱 | 聲庫 ID | 語言 | 框架 | 最新版本 | 狀態 |
 |---|---|---|---|---|---|
-| [月洛櫻](ja-normal/VOICEBANK.md) | `ja-normal` | ja | DiffSinger | v1 | 正式版；[**前往下載**](https://github.com/Hikari-Tsai/svs-voicebank-release/releases/tag/luoying-ja-normal-v1) |
+| [月洛櫻](ja-normal/VOICEBANK.md) | `ja-normal` | ja | DiffSinger | v1.1 | 正式版；[**前往下載**](https://github.com/Hikari-Tsai/svs-voicebank-release/releases/tag/luoying-ja-normal-v1.1) |
 <!--/auto:artist-banks-->

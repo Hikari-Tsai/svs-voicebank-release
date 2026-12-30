@@ -272,7 +272,7 @@ window.VOICEBANKS = [
     "artist": "月洛櫻",
     "artist_en": "Luoying",
     "status": "public",
-    "version": "v1",
+    "version": "v1.1",
     "framework": "DiffSinger",
     "language": {
       "zh": "日文",
@@ -283,8 +283,8 @@ window.VOICEBANKS = [
     "phonemizer": "DIFFS JA",
     "range": "G3～D5",
     "range_midi": [55, 74],
-    "release_date": "2026-12-29",
-    "release_url": "https://github.com/Hikari-Tsai/svs-voicebank-release/releases/tag/luoying-ja-normal-v1",
+    "release_date": "2026-12-30",
+    "release_url": "https://github.com/Hikari-Tsai/svs-voicebank-release/releases/tag/luoying-ja-normal-v1.1",
     "page": "https://github.com/Hikari-Tsai/svs-voicebank-release/blob/main/voicebanks/luoying/ja-normal/VOICEBANK.md",
     "terms": {
       "zh": "https://github.com/Hikari-Tsai/svs-voicebank-release/blob/main/voicebanks/luoying/ja-normal/TERMS.md",
