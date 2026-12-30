@@ -13,7 +13,7 @@ artist:
   display_name: 〔藝人名稱〕（〔藝人ID〕）  # 藝人的顯示名稱，會出現在 README 的聲庫列表
   commissioner: null              # 委託單位：經紀公司或藝人本人
   contract_id: SVS-〔年〕-〔藝人ID大寫〕-001  # 內部參照編號，不是實際合約編號
-  website: null                   # 藝人的官方網頁；沒有時寫「無」
+  website: null                   # 藝人的官方網頁，也是 OpenUtau「造訪歌手網站」的網址；沒有時寫「無」
   contact: null                   # 聯絡窗口（信箱或表單網址），會公開顯示；身分寫在括號裡，例如（經紀人）
 
 # 聲庫（鍵值為聲庫 ID，例如 ja-normal）

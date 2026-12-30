@@ -127,7 +127,7 @@ py scripts/svsrel.py publish <藝人ID>/<聲庫ID>    # 一鍵發佈
 
 `publish` 會先做和 `check` 相同的檢查，有任何一項不通過就停止，不修改任何東西。通過後顯示摘要，輸入 `y` 才開始，接著自動完成：
 
-1. **打包**：產生發行包 `dist/<聲庫>_<版本>.zip`。交付原檔的內容不變，另外加入中英日三種語言的 `LICENSE`、`TERMS_OF_USE`、`TERMS`（已填入參數，連結改成 GitHub 網址）和 `INSTALL`（安裝教學），以及`STATS.md`（統計報告）和 `readme.txt`。
+1. **打包**：產生發行包 `dist/<聲庫>_<版本>.zip`。除了把 `character.txt` 的 `web=`（OpenUtau「造訪歌手網站」的網址）改成 `artist.yaml` 的 `website`，交付原檔的內容不變；另外加入中英日三種語言的 `LICENSE`、`TERMS_OF_USE`、`TERMS`（已填入參數，連結改成 GitHub 網址）和 `INSTALL`（安裝教學），以及`STATS.md`（統計報告）和 `readme.txt`。
 2. **上傳草稿**：建立 GitHub Release 草稿（tag 格式 `<藝人ID>-<聲庫ID>-<版本>`，例如 `artist-ja-normal-v1`），上傳發行包、中英日三種語言的共通條款和個別規約、安裝教學、統計報告和 `SHA256SUMS`。
 3. **更新文件並推送**：把所有文件換成「可下載」和下載連結，commit 並推送。尚未 commit 的設定、文件和這個聲庫資料夾的變更會一併 commit。
 4. **公開 Release**：tag 指向剛推送的 commit。

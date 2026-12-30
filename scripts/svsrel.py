@@ -1333,6 +1333,32 @@ def ensure_checksums(version_dir: Path, source: Path) -> None:
         print(f"已產生 {sums.relative_to(ROOT).as_posix()}")
 
 
+def singer_website(zin: zipfile.ZipFile, root_dir: str, website: str | None) -> dict[str, bytes]:
+    """把 OpenUtau「造訪歌手網站」的網址改成藝人的官方網頁，回傳要取代的檔案。
+
+    網址在 character.txt 的 web= 那一行；character.yaml 如果也有 web，OpenUtau 會優先採用，所以一起改。
+    website 裡沒有網址（例如未定）時不修改；寫「無」時移除網址，OpenUtau 就不會顯示這個按鈕。
+    """
+    link = re.search(r"https?://[^\s（）]+", str(website))
+    if not link and website != "無":
+        return {}
+    url = link[0] if link else ""
+    txt, yml = f"{root_dir}/character.txt", f"{root_dir}/character.yaml"
+    names, found = zin.namelist(), {}
+    config = (yaml.safe_load(zin.read(yml).decode("utf-8-sig")) or {}) if yml in names else {}
+    if txt in names:
+        # 和 OpenUtau 相同：character.yaml 沒有指定編碼時，character.txt 是 shift_jis
+        encoding = config.get("text_file_encoding") or "shift_jis"
+        text = zin.read(txt).decode(encoding)
+        eol = "\r\n" if "\r\n" in text else "\n"
+        lines = [line for line in text.splitlines() if not re.match(r"\s*web\s*[=:：]", line, re.I)]
+        found[txt] = (eol.join([*lines, *([f"web={url}"] if url else [])]) + eol).encode(encoding)
+    if config.get("web"):
+        text = re.sub(r"(?m)^web:.*\n?", "", zin.read(yml).decode("utf-8-sig")).rstrip("\r\n")
+        found[yml] = (text + "\n" + (f"web: {json.dumps(url)}\n" if url else "")).encode("utf-8")
+    return found
+
+
 def build_package(cfg: dict, state: dict, bank_id: str) -> dict:
     """產生發行包、規約和 Release 說明，不修改狀態檔。"""
     bank = get_bank(cfg, bank_id)
@@ -1370,9 +1396,11 @@ def build_package(cfg: dict, state: dict, bank_id: str) -> dict:
         clash = set(zin.namelist()).intersection(extras)
         if clash:
             die(f"交付原檔已經有這些檔案：{', '.join(sorted(clash))}")
+        replaced = singer_website(zin, root_dir, cfg["artists"][bank_id.split("/")[0]].get("website"))
         with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as zout:
             for info in zin.infolist():
-                zout.writestr(info, zin.read(info.filename), compress_type=info.compress_type)
+                data = replaced.get(info.filename) or zin.read(info.filename)
+                zout.writestr(info, data, compress_type=info.compress_type)
             for name, content in extras.items():
                 zout.writestr(name, content.replace("\n", "\r\n") if name.endswith(".txt") else content)
     digest = sha256(out)
