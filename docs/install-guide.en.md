@@ -43,12 +43,12 @@ That's it.
 |---|---|---|---|---|---|
 | [可樂月月](../voicebanks/colamoon/zh-normal/VOICEBANK.md) | `可樂月月` | DIFFS ZH | Built in; no separate installation needed | G3～C5 | [colamoon_zh-normal_v2.zip](https://github.com/Hikari-Tsai/svs-voicebank-release/releases/download/colamoon-zh-normal-v2/colamoon_zh-normal_v2.zip) (by downloading, you agree to the terms) |
 | [月洛櫻](../voicebanks/luoying/ja-normal/VOICEBANK.md) | `月洛櫻` | DIFFS JA | Built in; no separate installation needed | G3～D5 | [luoying_ja-normal_v1.zip](https://github.com/Hikari-Tsai/svs-voicebank-release/releases/download/luoying-ja-normal-v1/luoying_ja-normal_v1.zip) (by downloading, you agree to the terms) |
-| [犬音多帕](../voicebanks/topa/ja-normal/VOICEBANK.md) | `Topa_ja_v2` | DIFFS JA | Built in; no separate installation needed | A2～F5 | Not available yet |
+| [犬音多帕(暫)](../voicebanks/topa/ja-normal/VOICEBANK.md) | `Topa_ja_v3` | DIFFS JA | Built in; no separate installation needed | G3～F5 | Not available yet |
 <!--/auto:install-table-->
 
 ## When You Publish a Work
 
-Credit the voicebank in the format given in its voicebank-specific terms, for example `Vocal：犬音多帕 SVS 聲庫（Topa_ja_v2 / DiffSinger）`, and let listeners know that the vocals are synthesized and not sung by the artist.
+Credit the voicebank in the format given in its voicebank-specific terms, for example `Vocal：犬音多帕 SVS 聲庫（Topa_ja_v3 / DiffSinger）`, and let listeners know that the vocals are synthesized and not sung by the artist.
 
 ---
 

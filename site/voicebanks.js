@@ -532,20 +532,20 @@ window.VOICEBANKS = [
   },
   {
     "id": "topa/ja-normal",
-    "name": "犬音多帕",
+    "name": "犬音多帕(暫)",
     "artist": "多帕",
     "status": "unreleased",
-    "version": "v2",
+    "version": "v3",
     "framework": "DiffSinger",
     "language": {
       "zh": "日文",
       "en": "Japanese",
       "ja": "日本語"
     },
-    "singer": "Topa_ja_v2",
+    "singer": "Topa_ja_v3",
     "phonemizer": "DIFFS JA",
-    "range": "A2～F5",
-    "range_midi": [45, 77],
+    "range": "G3～F5",
+    "range_midi": [55, 77],
     "release_url": null,
     "page": "https://github.com/Hikari-Tsai/svs-voicebank-release/blob/main/voicebanks/topa/ja-normal/VOICEBANK.md",
     "terms": {
@@ -558,22 +558,22 @@ window.VOICEBANKS = [
       "zh": [
         [
           "編碼器（層 × 寬）",
-          "4 × 256",
+          "4 × 384",
           "encoder"
         ],
         [
           "Acoustic 主幹（層 × 寬）",
-          "lynxnet, 6 × 1024",
+          "lynxnet2, 6 × 1024",
           "acoustic_backbone"
         ],
         [
           "Pitch 主幹（層 × 寬）",
-          "wavenet, 20 × 256",
+          "lynxnet2, 6 × 512",
           "pitch_backbone"
         ],
         [
           "音長預測",
-          "卷積式（fs2）",
+          "注意力式（attn）",
           "duration_predictor"
         ],
         [
@@ -583,7 +583,7 @@ window.VOICEBANKS = [
         ],
         [
           "合併的音素",
-          "無",
+          "7 組",
           "merged_phoneme_groups"
         ],
         [
@@ -593,22 +593,22 @@ window.VOICEBANKS = [
         ],
         [
           "訓練移調範圍",
-          "-7 ~ +12 半音",
+          "-5 ~ +5 半音",
           "pitch_shift_range"
         ],
         [
           "Acoustic 參數量",
-          "74.9M",
+          "69.1M",
           "acoustic_params"
         ],
         [
           "Variance 參數量",
-          "25.3M",
+          "26.9M",
           "variance_params"
         ],
         [
           "訓練步數（Acoustic / Variance）",
-          "60k / 60k",
+          "100k / 80k",
           "training_steps"
         ],
         [
@@ -620,22 +620,22 @@ window.VOICEBANKS = [
       "en": [
         [
           "Encoder (layers × width)",
-          "4 × 256",
+          "4 × 384",
           "encoder"
         ],
         [
           "Acoustic backbone (layers × width)",
-          "lynxnet, 6 × 1024",
+          "lynxnet2, 6 × 1024",
           "acoustic_backbone"
         ],
         [
           "Pitch backbone (layers × width)",
-          "wavenet, 20 × 256",
+          "lynxnet2, 6 × 512",
           "pitch_backbone"
         ],
         [
           "Duration predictor",
-          "convolutional (fs2)",
+          "attention (attn)",
           "duration_predictor"
         ],
         [
@@ -645,7 +645,7 @@ window.VOICEBANKS = [
         ],
         [
           "Merged phonemes",
-          "None",
+          "7 groups",
           "merged_phoneme_groups"
         ],
         [
@@ -655,22 +655,22 @@ window.VOICEBANKS = [
         ],
         [
           "Pitch shift range in training",
-          "-7 ~ +12 semitones",
+          "-5 ~ +5 semitones",
           "pitch_shift_range"
         ],
         [
           "Acoustic parameters",
-          "74.9M",
+          "69.1M",
           "acoustic_params"
         ],
         [
           "Variance parameters",
-          "25.3M",
+          "26.9M",
           "variance_params"
         ],
         [
           "Training steps (acoustic / variance)",
-          "60k / 60k",
+          "100k / 80k",
           "training_steps"
         ],
         [
@@ -682,22 +682,22 @@ window.VOICEBANKS = [
       "ja": [
         [
           "エンコーダー（層数 × 幅）",
-          "4 × 256",
+          "4 × 384",
           "encoder"
         ],
         [
           "Acoustic バックボーン（層数 × 幅）",
-          "lynxnet, 6 × 1024",
+          "lynxnet2, 6 × 1024",
           "acoustic_backbone"
         ],
         [
           "Pitch バックボーン（層数 × 幅）",
-          "wavenet, 20 × 256",
+          "lynxnet2, 6 × 512",
           "pitch_backbone"
         ],
         [
           "音素長の予測",
-          "畳み込み（fs2）",
+          "アテンション（attn）",
           "duration_predictor"
         ],
         [
@@ -707,7 +707,7 @@ window.VOICEBANKS = [
         ],
         [
           "統合した音素",
-          "なし",
+          "7 組",
           "merged_phoneme_groups"
         ],
         [
@@ -717,22 +717,22 @@ window.VOICEBANKS = [
         ],
         [
           "学習時の移調範囲",
-          "-7 ~ +12 半音",
+          "-5 ~ +5 半音",
           "pitch_shift_range"
         ],
         [
           "Acoustic パラメーター数",
-          "74.9M",
+          "69.1M",
           "acoustic_params"
         ],
         [
           "Variance パラメーター数",
-          "25.3M",
+          "26.9M",
           "variance_params"
         ],
         [
           "学習ステップ数（Acoustic / Variance）",
-          "60k / 60k",
+          "100k / 80k",
           "training_steps"
         ],
         [
@@ -748,65 +748,44 @@ window.VOICEBANKS = [
       "commercial_release": "ask"
     },
     "credit": {
-      "text": "Vocal：犬音多帕 SVS 聲庫（Topa_ja_v2 / DiffSinger）",
+      "text": "Vocal：犬音多帕 SVS 聲庫（Topa_ja_v3 / DiffSinger）",
       "note": {
         "zh": "本作品為合成歌聲，非多帕本人演唱",
         "en": "This work uses synthesized singing and is not performed by 多帕.",
         "ja": "本作品は合成音声による歌唱であり、多帕本人の歌唱ではありません。"
       }
     },
-    "contact": null,
-    "website": null,
+    "contact": "samoyed.topa1120@gmail.com",
+    "website": "https://samoyedtopa1120-cmd.github.io/topa-homepage/",
     "image": null,
     "pitch": [
-      [32, 1.0],
-      [33, 1.9],
-      [34, 3.5],
-      [35, 1.9],
-      [36, 0],
-      [37, 0],
-      [38, 0],
-      [39, 0],
-      [40, 0],
-      [41, 1.0],
-      [42, 1.3],
-      [43, 2.3],
-      [44, 3.7],
-      [45, 10.6],
-      [46, 16.0],
-      [47, 18.2],
-      [48, 13.1],
-      [49, 4.6],
-      [50, 1.8],
-      [51, 3.3],
-      [52, 4.6],
-      [53, 1.6],
-      [54, 1.4],
-      [55, 16.3],
-      [56, 66.9],
-      [57, 128.7],
-      [58, 146.2],
-      [59, 297.5],
-      [60, 302.0],
-      [61, 307.9],
-      [62, 398.5],
-      [63, 313.5],
-      [64, 481.0],
-      [65, 355.0],
-      [66, 337.1],
-      [67, 396.1],
-      [68, 225.3],
-      [69, 228.5],
-      [70, 200.3],
-      [71, 153.1],
-      [72, 126.4],
-      [73, 78.6],
-      [74, 78.7],
-      [75, 45.4],
-      [76, 22.1],
-      [77, 20.5],
+      [53, 1.4],
+      [54, 1.8],
+      [55, 15.1],
+      [56, 42.4],
+      [57, 107.7],
+      [58, 121.9],
+      [59, 206.3],
+      [60, 205.3],
+      [61, 226.4],
+      [62, 320.6],
+      [63, 260.6],
+      [64, 359.2],
+      [65, 286.0],
+      [66, 280.3],
+      [67, 330.6],
+      [68, 182.8],
+      [69, 191.5],
+      [70, 161.9],
+      [71, 121.5],
+      [72, 105.5],
+      [73, 64.0],
+      [74, 68.3],
+      [75, 38.6],
+      [76, 20.7],
+      [77, 19.6],
       [78, 6.6],
-      [79, 2.0]
+      [79, 1.2]
     ]
   }
 ];
