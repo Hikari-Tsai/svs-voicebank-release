@@ -63,10 +63,13 @@ button{font:inherit;cursor:pointer}
 .hero-icon .n{animation:lit 3.2s linear infinite}
 .hero-icon .n+.n{animation-delay:.8s}.hero-icon .n+.n+.n{animation-delay:1.6s}.hero-icon .n+.n+.n+.n{animation-delay:2.4s}
 .hero-icon .tw{transform-box:fill-box;transform-origin:center;animation:tw 1.6s ease-in-out infinite alternate}
-.hero-icon .wv{stroke-dasharray:14 8;animation:wv 1.4s linear infinite}
+.hero-icon .wv :is(g,rect){transform-box:fill-box;transform-origin:center}
+.hero-icon .wv g{animation:bell 3.2s ease-in-out infinite both}.hero-icon .wv rect{animation:wv .4s ease-in-out infinite alternate}
+.hero-icon .wv g+g{animation-delay:.8s}.hero-icon .wv g+g+g{animation-delay:1.6s}.hero-icon .wv g+g+g+g{animation-delay:2.4s}
 @keyframes lit{0%,24%{fill:#ffd43b}25%,100%{fill:#f9a8c9}}
 @keyframes tw{from{transform:scale(.72)}to{transform:scale(1.12)}}
-@keyframes wv{to{stroke-dashoffset:-22}}
+@keyframes bell{0%,30%,48%,66%,84%,100%{transform:scaleY(.45)}6%{transform:scaleY(1.1)}12%{transform:scaleY(.8)}18%{transform:scaleY(1.1)}39%,57%,75%,92%{transform:scaleY(.62)}}
+@keyframes wv{from{transform:scaleY(1)}to{transform:scaleY(.82)}}
 
 .official{background:var(--pink)}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px;margin-top:28px;font-size:18px}
