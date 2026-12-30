@@ -28,7 +28,7 @@ en: {uses:{non_commercial:['Non-commercial works','personal posts, sharing with 
   lead3:'Free for non-commercial use, and creators are warmly invited to use them.',
   ctaBanks:'See the voicebanks', getOu:'Download OpenUtau', licenseCta:'License notice', commonCta:'Common Terms',
   offH:'Every voice comes from a real person', off1:'A voicebank is like a VTuber: a character performed by a real person. Each one is unique. It goes beyond the limits of time and place, giving creators an easier way to create and artists a different way to take part.',
-  whatH:'A voicebank is an instrument that sings', whatP:'It does not write songs, and it does not decide how to sing them. Every pitch, every word and every breath is arranged by the composer, just as a piano plays what is on the score.',
+  whatH:'What is a voicebank?', whatP:'A voicebank is an instrument that sings. It does not write songs, and it does not decide how to sing them. Every pitch, every word and every breath is arranged by the composer, just as a piano plays what is on the score.',
   navAbout:'About', aiP:'The AI here means machine learning driven by neural networks. It is not a large language model (LLM), and it does not write lyrics or music for you.',
   liveH:'See a voicebank used in real songwriting', liveP:'A clip from one of Hikari\'s songwriting streams (in Chinese), starting at 1:21:22. See what writing a song with a voicebank actually looks like.', liveNote:'The voicebank shown is Xia Yu Yao for Synthesizer V, which is not part of this project.', liveOpen:'Watch on YouTube',
   ouH:'What is OpenUtau?', ouP:'OpenUtau is a free singing synthesis editor for Windows, macOS and Linux. Enter notes and lyrics, and the voicebank sings them. It carries on the UTAU community and its voicebanks, and also supports AI voicebanks such as DiffSinger. The voicebanks here are made for OpenUtau.',
@@ -66,7 +66,7 @@ ja: {uses:{non_commercial:['非商用作品','個人投稿、同好間での共�
   lead3:'非商用利用は無料です。クリエイターの皆さん、ぜひたくさん使ってください。',
   ctaBanks:'ライブラリを見る', getOu:'OpenUtau をダウンロード', licenseCta:'ライセンス告知', commonCta:'共通規約',
   offH:'すべての声は、実在の人から生まれる', off1:'歌声ライブラリは VTuber と同じように、実在の人が演じる一つのキャラクターです。どのライブラリも唯一無二の存在であり、時間や場所の制約を超えて、クリエイターはより手軽に創作でき、アーティストはこれまでとは違う形で創作に参加できます。',
-  whatH:'ライブラリは、歌う楽器です', whatP:'自分で曲を書くことも、歌い方を決めることもありません。音の高さも、言葉も、息継ぎも、すべて作り手が組み立てます。ピアノが楽譜どおりに鳴るのと同じです。',
+  whatH:'ライブラリとは？', whatP:'ライブラリは、歌う楽器です。自分で曲を書くことも、歌い方を決めることもありません。音の高さも、言葉も、息継ぎも、すべて作り手が組み立てます。ピアノが楽譜どおりに鳴るのと同じです。',
   navAbout:'発起人', aiP:'ここでいう AI は、ニューラルネットワークによる機械学習のことです。大規模言語モデル（LLM）ではなく、人の代わりに作詞や作曲をすることもありません。',
   liveH:'ライブラリで作曲する様子を見る', liveP:'Hikari の作曲配信（中国語）の一場面を、1:21:22 から再生します。歌声ライブラリを使った曲作りの実際の様子をご覧ください。', liveNote:'配信で使っているのは Synthesizer V の「夏語遙」で、本プロジェクトのライブラリではありません。', liveOpen:'YouTube で見る',
   ouH:'OpenUtau とは？', ouP:'OpenUtau は、Windows、macOS、Linux で使える無料の歌声合成エディターです。音符と歌詞を入力すると、ライブラリがそのとおりに歌います。UTAU のコミュニティとライブラリを受け継ぎ、DiffSinger などの AI ライブラリにも対応しています。ここで公開しているライブラリは、OpenUtau で使います。',
@@ -97,6 +97,19 @@ const ext = {zh: '', en: '.en', ja: '.ja'};
 const docs = () => ({license: FILE + (lang === 'zh' ? 'LICENSE' : `LICENSE${ext[lang]}.txt`), common: `${FILE}TERMS_OF_USE${ext[lang]}.md`, guide: `${FILE}docs/install-guide${ext[lang]}.md`, third: FILE + 'THIRD_PARTY_LICENSES.md', releases: REPO + '/releases'});
 
 const NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'], noteName = m => NAMES[m % 12] + (Math.floor(m / 12) - 1);
+
+/* ---- 卡片進場：還在畫面下方的卡片先隱藏，捲動到時依序浮現；每張只播一次 ---- */
+const CARDS = '.story li, .live > *, .stage, .info, .fit, .steps li, .cols p, .cmp, .terms > div, .ways > div, .commission, .rule-grid > div, .may > *, .me > *, #contacts li';
+const cards = new WeakSet();
+function showCard(el, delay = 0) {
+  el.classList.remove('wait'); entering.unobserve(el);
+  if (!still) el.animate([{opacity: 0, transform: 'translateY(48px) scale(.96)'}, {opacity: 1, transform: 'none'}], {duration: 650, delay, easing: 'cubic-bezier(.2,.9,.25,1.15)', fill: 'backwards'});
+}
+const entering = new IntersectionObserver(es => es.filter(e => e.isIntersecting).forEach((e, i) => showCard(e.target, i * 110)), {rootMargin: '0px 0px -10%'});
+function waitCards() {                       // 換語言時聲庫卡片會重畫，所以每次都檢查有沒有新的卡片
+  for (const el of $$(CARDS)) if (!cards.has(el)) { cards.add(el); if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('wait'); entering.observe(el); } }
+}
+document.addEventListener('focusin', e => { const el = e.target.closest('.wait'); if (el) showCard(el); });
 
 /* ---- 首頁的鋼琴捲簾：可以拖曳音符；只有畫面，沒有聲音 ---- */
 const ROWS = 8, COLS = 16, LYRIC = 'うたをきかせて', START = [[0,6,2],[2,4,2],[4,2,3],[7,3,1],[8,1,3],[11,3,2],[13,4,2]];
@@ -354,7 +367,7 @@ function setLang(l) {
   $('#license').href = d.license; $('#common').href = d.common; $('#termsLinks').innerHTML = row('common', 'license'); $('#installLinks').innerHTML = row('guide'); $('#footLinks').innerHTML = row('license', 'common', 'guide', 'third', 'releases');
   $('#motion').textContent = still ? t.resume : t.pause;
   $('#play')?.setAttribute('aria-label', t.livePlay); const live = $('#screen iframe'); if (live) live.title = t.livePlay;
-  drawBanks(); drawCompare(); drawStars(); drawDiff(); drawFit(); drawCredit(); drawUses();
+  drawBanks(); drawCompare(); drawStars(); drawDiff(); drawFit(); drawCredit(); drawUses(); waitCards();
 }
 for (const b of $$('[data-lang]')) b.onclick = () => { store.set('lang', b.dataset.lang); setLang(b.dataset.lang); };
 setLang(lang); drawGifs(); drawRoll(); loadStars();
