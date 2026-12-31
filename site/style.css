@@ -72,6 +72,7 @@ button{font:inherit;cursor:pointer}
 @keyframes wv{from{transform:scaleY(1)}to{transform:scaleY(.82)}}
 
 .official{background:var(--pink)}
+.real{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px clamp(32px,5vw,80px);align-items:center}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px;margin-top:28px;font-size:18px}
 
 .what{background:var(--night);color:#fff}
@@ -246,7 +247,7 @@ footer>*{width:100%}
 @media(max-width:1199px){.story{grid-template-columns:1fr 1fr;column-gap:28px}.story li:nth-child(n+3){margin-top:40px}}
 @media(max-width:1099px){.pick{display:flex}.cmp .away{display:none}.cmp thead th:first-child{width:27%}.cmp :is(th,td){padding-inline:9px}}
 @media(max-width:860px){
-  .story,.cols,.rule-grid,.live,.terms,.ways,.commission,.me{grid-template-columns:1fr}
+  .real,.story,.cols,.rule-grid,.live,.terms,.ways,.commission,.me{grid-template-columns:1fr}
   .avatar{order:-1;width:min(48vw,220px)}
   .live{margin-top:52px}
   .cmp{font-size:14px}

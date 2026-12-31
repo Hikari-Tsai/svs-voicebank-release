@@ -99,7 +99,7 @@ const docs = () => ({license: FILE + (lang === 'zh' ? 'LICENSE' : `LICENSE${ext[
 const NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'], noteName = m => NAMES[m % 12] + (Math.floor(m / 12) - 1);
 
 /* ---- 卡片進場：還在畫面下方的卡片先隱藏，捲動到時依序浮現；每張只播一次 ---- */
-const CARDS = '.story li, .live > *, .stage, .info, .fit, .steps li, .cols p, .cmp, .terms > div, .ways > div, .commission, .rule-grid > div, .may > *, .me > *, #contacts li';
+const CARDS = '.real .gif, .story li, .live > *, .stage, .info, .fit, .steps li, .cols p, .cmp, .terms > div, .ways > div, .commission, .rule-grid > div, .may > *, .me > *, #contacts li';
 const cards = new WeakSet();
 function showCard(el, delay = 0) {
   el.classList.remove('wait'); entering.unobserve(el);
