@@ -27,7 +27,7 @@ en: {uses:{non_commercial:['Non-commercial works','personal posts, sharing with 
   lead2:'Whatever the reason, this voicebank project permanently preserves a part of each voice, and looks forward to writing new songs with more creators.',
   lead3:'Free for non-commercial use, and creators are warmly invited to use them.',
   ctaBanks:'See the voicebanks', getOu:'Download OpenUtau', licenseCta:'License notice', commonCta:'Common Terms',
-  offH:'Every voice comes from a real person', off1:'A voicebank is like a VTuber: a character performed by a real person. Each one is unique. It goes beyond the limits of time and place, giving creators an easier way to create and artists a different way to take part.',
+  offH:'Every voice comes from a real person', offBy:'Photo courtesy of ', off1:'A voicebank is like a VTuber: a character performed by a real person. Each one is unique. It goes beyond the limits of time and place, giving creators an easier way to create and artists a different way to take part.',
   whatH:'What is a voicebank?', whatP:'A voicebank is an instrument that sings. It does not write songs, and it does not decide how to sing them. Every pitch, every word and every breath is arranged by the composer, just as a piano plays what is on the score.',
   navAbout:'About', aiP:'The AI here means machine learning driven by neural networks. It is not a large language model (LLM), and it does not write lyrics or music for you.',
   liveH:'See a voicebank used in real songwriting', liveP:'A clip from one of Hikari\'s songwriting streams (in Chinese), starting at 1:21:22. See what writing a song with a voicebank actually looks like.', liveNote:'The voicebank shown is Xia Yu Yao for Synthesizer V, which is not part of this project.', liveOpen:'Watch on YouTube',
@@ -61,11 +61,11 @@ ja: {uses:{non_commercial:['非商用作品','個人投稿、同好間での共�
   chart:'収録データの音高分布', tip:(n,s)=>`${n}：${s} 秒`, tipNone:'バーを押すと収録秒数を表示します', art:(b,o)=>`「${b}」の立ち絵の著作権は${o}に帰属します。© ${o}`, none:'未公表', site:'公式サイト', none2:'ライブラリはまだありません。',
   license:'LICENSE', common:'利用規約', guide:'インストール方法', third:'第三者コンポーネントのライセンス（中国語）', releases:'すべてのバージョン',
   skip:'本文へ移動', navWhat:'ライブラリとは', navBanks:'ライブラリ一覧', navHow:'使い方', navRules:'利用ルール', navContact:'連絡窓口',
-  h1:'バーチャルシンガー歌声ライブラリ計画', lead1:'ネットの世界に永遠の歌声を残したい人。みんなと一緒に創作したい人。声帯を痛め、仕事の負担を少しでも軽くしたい人。卒業したあとも、みんなとのつながりを残したい人。そして、農産物を売り込みたい人もいます。',
+  h1:'バーチャルシンガー\u200b歌声ライブラリ計画', lead1:'ネットの世界に永遠の歌声を残したい人。みんなと一緒に創作したい人。声帯を痛め、仕事の負担を少しでも軽くしたい人。卒業したあとも、みんなとのつながりを残したい人。そして、農産物を売り込みたい人もいます。',
   lead2:'理由が何であっても、この歌声ライブラリ計画は声の一部を永久に保存し、より多くのクリエイターと新しい楽曲を紡いでいけることを楽しみにしています。',
   lead3:'非商用利用は無料です。クリエイターの皆さん、ぜひたくさん使ってください。',
   ctaBanks:'ライブラリを見る', getOu:'OpenUtau をダウンロード', licenseCta:'ライセンス告知', commonCta:'共通規約',
-  offH:'すべての声は、実在の人から生まれる', off1:'歌声ライブラリは VTuber と同じように、実在の人が演じる一つのキャラクターです。どのライブラリも唯一無二の存在であり、時間や場所の制約を超えて、クリエイターはより手軽に創作でき、アーティストはこれまでとは違う形で創作に参加できます。',
+  offH:'すべての声は、実在の人から生まれる', offBy:'写真提供：', off1:'歌声ライブラリは VTuber と同じように、実在の人が演じる一つのキャラクターです。どのライブラリも唯一無二の存在であり、時間や場所の制約を超えて、クリエイターはより手軽に創作でき、アーティストはこれまでとは違う形で創作に参加できます。',
   whatH:'ライブラリとは？', whatP:'ライブラリは、歌う楽器です。自分で曲を書くことも、歌い方を決めることもありません。音の高さも、言葉も、息継ぎも、すべて作り手が組み立てます。ピアノが楽譜どおりに鳴るのと同じです。',
   navAbout:'発起人', aiP:'ここでいう AI は、ニューラルネットワークによる機械学習のことです。大規模言語モデル（LLM）ではなく、人の代わりに作詞や作曲をすることもありません。',
   liveH:'ライブラリで作曲する様子を見る', liveP:'Hikari の作曲配信（中国語）の一場面を、1:21:22 から再生します。歌声ライブラリを使った曲作りの実際の様子をご覧ください。', liveNote:'配信で使っているのは Synthesizer V の「夏語遙」で、本プロジェクトのライブラリではありません。', liveOpen:'YouTube で見る',
@@ -98,19 +98,6 @@ const docs = () => ({license: FILE + (lang === 'zh' ? 'LICENSE' : `LICENSE${ext[
 
 const NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'], noteName = m => NAMES[m % 12] + (Math.floor(m / 12) - 1);
 
-/* ---- 卡片進場：還在畫面下方的卡片先隱藏，捲動到時依序浮現；每張只播一次 ---- */
-const CARDS = '.real .gif, .story li, .live > *, .stage, .info, .fit, .steps li, .cols p, .cmp, .terms > div, .ways > div, .commission, .rule-grid > div, .may > *, .me > *, #contacts li';
-const cards = new WeakSet();
-function showCard(el, delay = 0) {
-  el.classList.remove('wait'); entering.unobserve(el);
-  if (!still) el.animate([{opacity: 0, transform: 'translateY(48px) scale(.96)'}, {opacity: 1, transform: 'none'}], {duration: 650, delay, easing: 'cubic-bezier(.2,.9,.25,1.15)', fill: 'backwards'});
-}
-const entering = new IntersectionObserver(es => es.filter(e => e.isIntersecting).forEach((e, i) => showCard(e.target, i * 110)), {rootMargin: '0px 0px -10%'});
-function waitCards() {                       // 換語言時聲庫卡片會重畫，所以每次都檢查有沒有新的卡片
-  for (const el of $$(CARDS)) if (!cards.has(el)) { cards.add(el); if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('wait'); entering.observe(el); } }
-}
-document.addEventListener('focusin', e => { const el = e.target.closest('.wait'); if (el) showCard(el); });
-
 /* ---- 首頁的鋼琴捲簾：可以拖曳音符；只有畫面，沒有聲音 ---- */
 const ROWS = 8, COLS = 16;
 const SONGS = [                              // 語言、歌詞（一個音一個字）、音符 [位置, 列（0 最高）, 長度]；每播完一輪換下一組
@@ -120,6 +107,7 @@ const SONGS = [                              // 語言、歌詞（一個音一�
   ['zh-Hant', '讓我唱給你聽', [[0,2,2],[2,1,3],[6,3,2],[8,5,1],[9,4,2],[12,3,3]]],
   ['ja', 'きみとうたいたい', [[0,4,1],[1,3,2],[3,5,2],[6,3,2],[8,1,2],[10,2,1],[11,3,2],[13,1,3]]],
 ];
+const PAPER = '#fff', LANE = '#eeedec', GRID = '#d9d6d4', BAR = '#8f8886', INK = '#231815', LIT = '#ffdc2e', NOTE = '#00a0e9', CURVE = '#e4007f';   // 和 style.css 的 --paper、--lane、--rule、--ink、--mark、--cyan、--magenta 一致
 const svg = $('#roll');
 let song = 0, edited = false, notes, words;   // edited：訪客改過音符後就不再自動換，免得蓋掉他排的內容
 const loadSong = () => { words = [...SONGS[song][1]]; notes = SONGS[song][2].map(n => [...n]); };
@@ -130,16 +118,16 @@ function drawRoll() {
   const w = svg.clientWidth || 900, h = svg.clientHeight || 280, cw = w / COLS, rh = h / ROWS;
   svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
   let s = '', p = '', text = '';
-  for (let r = 0; r < ROWS; r++) s += `<rect x="0" y="${r*rh}" width="${w}" height="${rh}" fill="${r % 2 ? '#30275f' : '#372d6b'}"/>`;
-  for (let c = 1; c < COLS; c++) s += `<path d="M${c*cw} 0V${h}" stroke="#463b80" stroke-width="${c % 4 ? 1 : 3}"/>`;
+  for (let r = 0; r < ROWS; r++) s += `<rect x="0" y="${r*rh}" width="${w}" height="${rh}" fill="${r % 2 ? PAPER : LANE}"/>`;
+  for (let c = 1; c < COLS; c++) s += `<path d="M${c*cw} 0V${h}" stroke="${c % 4 ? GRID : BAR}" stroke-width="${c % 4 ? 1 : 2}"/>`;
   notes.sort((a, b) => a[0] - b[0]).forEach((note, i) => {
     const [c, r, n] = note, x = c*cw + 2, y = r*rh, mid = y + rh/2, on = head >= c && head < c + n, word = words[i] ?? 'ら', wide = [...word].reduce((k, ch) => k + (/[ -~]/.test(ch) ? .6 : 1), 0);
     const size = Math.min(18, rh*.58, (n*cw - 8) / wide);
-    s += `<rect class="nt${drag?.note === note ? ' held' : ''}" x="${x}" y="${y + 3}" width="${n*cw - 4}" height="${rh - 6}" rx="8" fill="${on ? '#ffd43b' : '#ffb8d2'}"/>`;
-    if (size >= 9) text += `<text x="${x + Math.min(10, (n*cw - 4 - wide*size)/2)}" y="${mid + size*.36}" font-size="${size}" stroke="${on ? '#ffd43b' : '#ffb8d2'}">${esc(word)}</text>`;
+    s += `<rect class="nt${drag?.note === note ? ' held' : ''}" x="${x}" y="${y + 3}" width="${n*cw - 4}" height="${rh - 6}" rx="4" fill="${on ? LIT : NOTE}"/>`;
+    if (size >= 9) text += `<text x="${x + Math.min(10, (n*cw - 4 - wide*size)/2)}" y="${mid + size*.36}" font-size="${size}" fill="${INK}" stroke="${on ? LIT : NOTE}">${esc(word)}</text>`;
     p += `${p ? `S${c*cw - cw*.2} ${mid} ` : 'M'}${c*cw + cw*.3} ${mid}L${(c + n)*cw - cw*.3} ${mid}`;
   });
-  svg.innerHTML = s + `<path d="${p}" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" pointer-events="none"/><g class="words" lang="${SONGS[song][0]}">${text}</g><g id="head" pointer-events="none"><path d="M0 0V${h}" stroke="#9fd4ff" stroke-width="3"/><path d="M-9 0H9L0 13z" fill="#9fd4ff"/></g>`;
+  svg.innerHTML = s + `<path d="${p}" fill="none" stroke="${CURVE}" stroke-width="3.5" stroke-linecap="round" pointer-events="none"/><g class="words" lang="${SONGS[song][0]}">${text}</g><g id="head" pointer-events="none"><path d="M0 0V${h}" stroke="${INK}" stroke-width="2"/><path d="M-8 0H8L0 12z" fill="${INK}"/></g>`;
   moveHead();
 }
 const moveHead = () => $('#head')?.setAttribute('transform', `translate(${head / COLS * svg.clientWidth} 0)`);
@@ -196,7 +184,7 @@ svg.addEventListener('pointercancel', () => { drag = null; drawRoll(); });
 const STEPS = 20, HOLD = 14;                 // 算完後停留幾格，再從雜訊重新開始
 let step = STEPS, seen = false;
 const diff = $('#diff'), DW = diff.width, DH = diff.height, noise = Float32Array.from({length: DW * DH}, () => Math.random());
-const COLORS = [[23,17,47],[70,59,128],[168,31,98],[255,184,210],[255,212,59]];
+const COLORS = [[255,255,255],[238,237,236],[160,153,151],[90,80,77],[35,24,21]];   // 白紙到墨色，像印在紙上的聲譜圖
 function drawDiff() {
   const a = (Math.min(step, STEPS) / STEPS) ** 1.3, ctx = diff.getContext('2d'), img = ctx.createImageData(DW, DH);
   for (let x = 0; x < DW; x++) {
@@ -221,7 +209,6 @@ setInterval(() => {                          // 看得到時才播放；按下�
 
 /* ---- 聲庫：資料來自 voicebanks.js，由發佈程式產生 ---- */
 const fit = b => `object-fit:${b.image.width > b.image.height ? 'cover' : 'contain'}`;
-const rays = i => `<svg class="rays" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="200" cy="250" r="190" fill="#30275f"/><circle cx="200" cy="250" r="128" fill="#463b80"/>${[...Array(16)].map((_, k) => { const x = (k*97 + i*53) % 400, y = (k*151 + i*31) % 560, r = 4 + k % 4*3; return `<path fill="${k % 3 ? '#ffb8d2' : '#ffd43b'}" d="M${x} ${y - r}l${r*.3} ${r*.7} ${r*.7} ${r*.3} ${-r*.7} ${r*.3} ${-r*.3} ${r*.7} ${-r*.3} ${-r*.7} ${-r*.7} ${-r*.3} ${r*.7} ${-r*.3}z"/>`; }).join('')}</svg>`;
 function chart(b) {
   if (!b.pitch.length) return '';
   const max = Math.max(...b.pitch.map(p => p[1])), [lo, hi] = b.range_midi || [0, 0];
@@ -282,12 +269,13 @@ $('#bankList').addEventListener('click', e => {
 $('#bankList').addEventListener('input', e => { if (e.target.closest('.demo') && player.duration) player.currentTime = e.target.value / 1000 * player.duration; });
 function drawBanks() {
   hideTip();
-  $('#bankList').innerHTML = BANKS.map((b, i) => {
+  $('#bankList').innerHTML = BANKS.map(b => {
     const open = b.status === 'public', limit = b.restrictions?.[lang];
     const stage = b.image ? `<img class="art" loading="lazy" src="${esc(b.image.src)}" alt="${esc(named(b, 'name'))}" style="${fit(b)}"><small>${esc(t.art(named(b, 'name'), named(b.image, 'owner')))}</small>`
-      : `<div class="soon"><div class="eq" aria-hidden="true">${[...Array(9)].map((_, k) => `<i style="animation-delay:${-(k*.37 % 1.5).toFixed(2)}s"></i>`).join('')}</div>${esc(t.soon)}</div>`;
+      : `<div class="soon"><div class="eq" aria-hidden="true">${'<i></i>'.repeat(9)}</div>${esc(t.soon)}</div>`;
     const facts = [[t.lang, b.language[lang]], [t.range, b.range], [t.singer, b.singer], [t.phonemizer, b.phonemizer], [t.version, `${b.version}（${b.framework}）`], [t.released, releaseDate(b)]];
-    return `<article class="bank" id="${esc(b.id.replace('/', '-'))}"><div class="stage">${rays(i)}${stage}</div><div class="info"><h3>${esc(named(b, 'name'))}</h3><p class="by">${esc(t.by(named(b, 'artist')))}</p>${demo(b)}
+    const key = esc(b.id.replace('/', '-'));   // 代表色寫在 style.css 的 [data-bank=…]
+    return `<article class="bank" id="${key}" data-bank="${key}"><div class="stage"><p class="obi"><b>${esc(t.by(named(b, 'artist')))}</b><span>${esc(b.language[lang])} ${esc(b.version)}</span></p>${stage}</div><div class="info"><h3>${esc(named(b, 'name'))}</h3>${demo(b)}
       <dl class="facts">${facts.filter(f => f[1]).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${usage(b)}${chart(b)}${specs(b)}
       <p class="go">${open ? `<a class="btn" href="${esc(b.release_url)}">${esc(t.go)}</a>` : `<span class="btn off">${esc(t.soon)}</span>`}${link(b.terms[lang], t.terms)}${link(b.page, t.more)}</p>
       ${open ? `<p class="note">${esc(t.agree)}</p>` : ''}${limit ? `<p class="note"><b>${esc(t.limit)}</b>${esc(limit)}</p>` : ''}</div></article>`;
@@ -302,9 +290,6 @@ $('#bankList').addEventListener('click', e => { const b = e.target.closest('.bar
 $('#bankList').addEventListener('pointerover', e => { const b = e.target.closest('.bars button'); if (b) show(b); });
 function show(b) { const r = b.closest('.range'); r.querySelector('.hit')?.classList.remove('hit'); b.classList.add('hit'); r.querySelector('output').textContent = t.tip(noteName(+b.dataset.m), Math.round(b.dataset.s)); }
 
-/* 立繪後面的星星跟著游標移動 */
-$('#bankList').addEventListener('pointermove', e => { const s = e.target.closest('.stage'); if (!s || still || e.pointerType === 'touch') return; const b = s.getBoundingClientRect(); s.style.setProperty('--px', ((e.clientX - b.left) / b.width - .5).toFixed(3)); s.style.setProperty('--py', ((e.clientY - b.top) / b.height - .5).toFixed(3)); });
-
 /* ---- 音域工具：比對歌曲音域和各聲庫的建議音域，算出最少要移幾個半音 ---- */
 const lo = $('#lo'), hi = $('#hi'), LOW = +lo.min, SPAN = +lo.max - LOW + 1, bar = (a, b) => `left:${(a - LOW) / SPAN * 100}%;width:${(b - a + 1) / SPAN * 100}%`;
 $('#keys').innerHTML = [...Array(SPAN)].map((_, i) => `<i class="${NAMES[(LOW + i) % 12].includes('#') ? 'black' : ''}">${(LOW + i) % 12 ? '' : `<small>${noteName(LOW + i)}</small>`}</i>`).join('');
@@ -316,7 +301,7 @@ function drawFit() {
   $('#fitBanks').innerHTML = BANKS.filter(k => k.range_midi).map(k => {
     const [x, y] = k.range_midi, over = (b - a) - (y - x), shift = over > 0 ? null : a < x ? x - a : b > y ? y - b : 0;
     const say = shift === null ? t.fitWide(over) : shift ? t.fitShift(shift) : t.fitOk;
-    return `<div class="lane"><b>${esc(named(k, 'name'))}${k.status === 'public' ? '' : `<small>${esc(t.fitSoon)}</small>`}</b><div class="track"><i style="${bar(x, y)}"></i></div><span>${esc(k.range)}</span><p class="${shift === 0 ? 'yes' : ''}">${esc(say)}${shift ? `<button type="button" data-shift="${shift}" aria-label="${esc(`${t.apply} ${named(k, 'name')}`)}">${esc(t.apply)}</button>` : ''}</p></div>`;
+    return `<div class="lane" data-bank="${esc(k.id.replace('/', '-'))}"><b>${esc(named(k, 'name'))}${k.status === 'public' ? '' : `<small>${esc(t.fitSoon)}</small>`}</b><div class="track"><i style="${bar(x, y)}"></i></div><span>${esc(k.range)}</span><p class="${shift === 0 ? 'yes' : ''}">${esc(say)}${shift ? `<button type="button" data-shift="${shift}" aria-label="${esc(`${t.apply} ${named(k, 'name')}`)}">${esc(t.apply)}</button>` : ''}</p></div>`;
   }).join('');
 }
 lo.oninput = () => { if (+lo.value > +hi.value) lo.value = hi.value; drawFit(); };
@@ -402,13 +387,14 @@ $('#motion').onclick = () => { still = !still; store.set('still', still ? '1' : 
 function setLang(l) {
   lang = l; t = T[l]; window.SITE.font(l); document.documentElement.lang = {zh: 'zh-Hant', en: 'en', ja: 'ja'}[l];
   for (const e of L) e.textContent = t[e.dataset.t] ?? T.zh[e.dataset.t];
+  $('.sung').dataset.text = t.h1;   // 標題上層的填色字，文字由 CSS 從這裡讀取
   for (const b of $$('[data-lang]')) b.setAttribute('aria-pressed', b.dataset.lang === l);
   document.title = t.title; $('.top nav').setAttribute('aria-label', t.menu);
   const d = docs(), row = (...k) => k.map(x => link(d[x], t[x])).join('');
   $('#license').href = d.license; $('#common').href = d.common; $('#termsLinks').innerHTML = row('common', 'license'); $('#installLinks').innerHTML = row('guide'); $('#footLinks').innerHTML = row('license', 'common', 'guide', 'third', 'releases');
   $('#motion').textContent = still ? t.resume : t.pause;
   $('#play')?.setAttribute('aria-label', t.livePlay); const live = $('#screen iframe'); if (live) live.title = t.livePlay;
-  drawBanks(); drawCompare(); drawStars(); drawDiff(); drawFit(); drawCredit(); drawUses(); waitCards();
+  drawBanks(); drawCompare(); drawStars(); drawDiff(); drawFit(); drawCredit(); drawUses();
 }
 for (const b of $$('[data-lang]')) b.onclick = () => { store.set('lang', b.dataset.lang); setLang(b.dataset.lang); };
 setLang(lang); drawGifs(); drawRoll(); loadStars();

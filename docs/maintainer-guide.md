@@ -196,7 +196,12 @@ diffsinger-autopipe 的 `dataset_stats.py` 產生的 `pitch_hist.csv`、`phoneme
   - 出新版本時記得一起更新。
 - **每個聲庫的用途標示**（非商業作品、平台收益、商業發行）由發佈程式從 `artist.yaml` 的 `scope` 判斷：「允許…」顯示「可以」，「需…同意」或「需…授權」顯示「需取得授權」，「不允許」顯示「不可以」。看不出來的寫法，`check` 會提醒，也不能發佈。
 - 規約內容有變時，記得檢查網頁上的〈使用規則〉和 `site/uses.js` 是否也要修改。
-- 字體從 Google Fonts 載入，都採用 SIL Open Font License：中文是昭源環方（Chiron GoRound TC），日文是 Zen Maru Gothic，英文是 Fredoka 和 Nunito。只會載入目前語言需要的中文或日文字體，設定在 `site/index.html` 開頭。
+- 字體從 Google Fonts 載入，都採用 SIL Open Font License。只會載入目前語言需要的字體，設定在 `site/index.html` 開頭。
+  - **海報字 WDXL Lubrifont**（中文和英文是 TC 版，日文是 JP N 版）只用在最重要的地方：首頁大標題、各區的大標題、聲庫名稱、步驟數字和左上角的站名。它造型強，用多了不好讀，新增內容時不要用在小標題或內文。它只有一種粗細，字比較窄，所以字級比其他標題大很多。
+  - **其他文字**（小標題、內文、按鈕、選單、立繪旁的側標）：中文和英文是昭源環方（Chiron GoRound TC），日文是 Zen Maru Gothic。
+  - 改首頁大標題的文字時，要一起調整 `site/style.css` 裡 `.hero h1` 的字級：中文是八個字排滿一行，手機是每行四個字。
+- **配色**是白紙和墨色，加上印刷的青、洋紅、黃三個原色，寫在 `site/style.css` 開頭；綠和紅只用在「可以」和「不可以」。其他顏色來自各聲庫的**代表色**，用在立繪的底色、音域圖和音域工具。新增聲庫時，在 `site/style.css` 開頭加一行 `[data-bank=<藝人ID>-<聲庫ID>]{--voice:<顏色>}`，顏色請和藝人確認，並且要深到白字看得清楚（對比 4.5 以上）；沒寫的聲庫用灰色。
+- GIF 動畫由 `site/style.css` 的濾鏡改成單色，每一步依序是青、洋紅、黃，圖檔本身沒有改；鋼琴捲簾和頻譜的顏色寫在 `site/app.js`，要和 `site/style.css` 開頭的顏色一致。
 - 在自己的電腦預覽：用瀏覽器打開 `site/index.html`。
 
 ## 版本與保存原則
