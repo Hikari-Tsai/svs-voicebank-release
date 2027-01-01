@@ -231,7 +231,7 @@ window.VOICEBANKS = [
     "contact": "colamoonie@gmail.com",
     "website": "https://lnk.bio/colamoonie",
     "demo": {
-      "src": "demos/colamoon-zh-normal.mp3?v=4aa62a8415ebf477",
+      "src": "demos/colamoon-zh-normal.mp3?v=c5a19b553fc6e456",
       "title": {
         "zh": "熱愛105°C的你",
         "en": "熱愛105°C的你 (Super Idol)",
@@ -783,7 +783,7 @@ window.VOICEBANKS = [
     "contact": "yuyue0244@zerorealm.tw",
     "website": null,
     "demo": {
-      "src": "demos/yuyue-zh-normal.mp3?v=c0b641e7258164f2",
+      "src": "demos/yuyue-zh-normal.mp3?v=44399192e4c355d0",
       "title": {
         "zh": "熱愛105°C的你",
         "en": "熱愛105°C的你 (Super Idol)",

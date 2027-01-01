@@ -661,6 +661,13 @@ def demo_settings(bank: dict) -> dict | None:
     return demo if demo.get("ustx") not in (None, "無") else None
 
 
+DEMO_PITCH = {"聲庫": "bank", "專案": "project"}   # 試聽的音高曲線來源；沒填時用聲庫自己的
+
+
+def demo_pitch(demo: dict) -> str:
+    return DEMO_PITCH.get(demo.get("pitch") or "聲庫", "bank")
+
+
 def demo_path(bank_id: str) -> Path:
     return ROOT / SITE_DEMOS / f"{bank_id.replace('/', '-')}.mp3"
 
@@ -690,6 +697,8 @@ def demo_errors(bank_id: str, bank: dict) -> list[str]:
         errors.append(f"{where} 的 start 和 end 要填秒數，例如 42.5")
     elif start is not None and end is not None and end <= start:
         errors.append(f"{where}.end 要大於 start")
+    if demo.get("pitch") not in (None, *DEMO_PITCH):
+        errors.append(f"{where}.pitch 要填「聲庫」或「專案」")
     ustx = bank_dir(bank_id) / demo["ustx"]
     if not ustx.resolve().is_relative_to(bank_dir(bank_id).resolve()):
         errors.append(f"{where}.ustx 要放在 voicebanks/{bank_id}/ 底下，填相對路徑")
@@ -706,7 +715,8 @@ def demo_outdated(bank_id: str, bank: dict) -> bool:
     ustx, package = bank_dir(bank_id) / demo["ustx"], bank_dir(bank_id) / bank["release"]["source"]
     if not ustx.exists() or not package.exists():
         return False
-    return render_demo.read_mark(demo_path(bank_id)) != render_demo.fingerprint(ustx, package, demo.get("start"), demo.get("end"))
+    return render_demo.read_mark(demo_path(bank_id)) != render_demo.fingerprint(
+        ustx, package, demo.get("start"), demo.get("end"), demo_pitch(demo))
 
 
 def ensure_demo(bank_id: str, bank: dict, force: bool = False) -> None:
@@ -720,7 +730,8 @@ def ensure_demo(bank_id: str, bank: dict, force: bool = False) -> None:
     print("渲染試聽中，通常需要 1 到數分鐘……")
     try:
         length = render_demo.render(bank_dir(bank_id) / demo["ustx"], bank_dir(bank_id) / bank["release"]["source"],
-                                    demo.get("start"), demo.get("end"), path, fmt(demo["title"]))
+                                    demo.get("start"), demo.get("end"), path, fmt(demo["title"]),
+                                    demo_pitch(demo))
     except render_demo.RenderError as e:
         die(f"試聽渲染失敗，還沒有上傳或公開任何東西。\n{e}\n修正後再執行一次；"
             f"這次不提供試聽的話，把 {artist_config(bank_id)} 的 demo.ustx 改成「無」。")

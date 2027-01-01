@@ -45,9 +45,9 @@ def missing_tools() -> list[str]:
         (".NET Framework 4 編譯器 csc.exe", find_compiler())) if not found]
 
 
-def fingerprint(ustx: Path, package: Path, start, end) -> str:
-    """專案、聲庫包、範圍或渲染程式改變時，值就會不同。"""
-    h = hashlib.sha256(f"{start}|{end}".encode())
+def fingerprint(ustx: Path, package: Path, start, end, pitch: str) -> str:
+    """專案、聲庫包、範圍、音高來源或渲染程式改變時，值就會不同。"""
+    h = hashlib.sha256(f"{start}|{end}|{pitch}".encode())
     for path in (SOURCE, Path(__file__)):
         h.update(path.read_bytes().replace(b"\r\n", b"\n"))
     for path in (ustx, package):
@@ -74,12 +74,15 @@ def compile_hook(openutau: Path, out: Path) -> None:
         raise RenderError(f"渲染程式和這個版本的 OpenUtau 不相容，無法編譯：\n{errors}")
 
 
-def render(ustx: Path, package: Path, start, end, mp3: Path, title: str) -> float:
-    """渲染成 mp3，傳回長度（秒）。package 是聲庫 zip；專案裡的歌手會換成這個聲庫。"""
+def render(ustx: Path, package: Path, start, end, mp3: Path, title: str, pitch: str = "bank") -> float:
+    """渲染成 mp3，傳回長度（秒）。package 是聲庫 zip；專案裡的歌手會換成這個聲庫。
+
+    pitch：bank = 用聲庫自己預測的音高曲線，project = 用專案裡的曲線。
+    """
     if lack := missing_tools():
         raise RenderError("找不到：" + "、".join(lack))
     openutau = find_openutau()
-    mark = fingerprint(ustx, package, start, end)
+    mark = fingerprint(ustx, package, start, end, pitch)
     with tempfile.TemporaryDirectory(prefix="svsrel-demo-", ignore_cleanup_errors=True) as tmp:
         tmp = Path(tmp)
         hook, wav, project = tmp / "RenderDemo.dll", tmp / "out.wav", tmp / "demo.ustx"
@@ -88,7 +91,7 @@ def render(ustx: Path, package: Path, start, end, mp3: Path, title: str) -> floa
         with zipfile.ZipFile(package) as z:
             z.extractall(tmp / "data" / "Singers")
         env = {**os.environ, "DOTNET_STARTUP_HOOKS": str(hook), "SVSREL_DATA": str(tmp / "data"),
-               "SVSREL_USTX": str(project), "SVSREL_OUT": str(wav),
+               "SVSREL_USTX": str(project), "SVSREL_OUT": str(wav), "SVSREL_PITCH": pitch,
                "SVSREL_START": "" if start is None else str(start), "SVSREL_END": "" if end is None else str(end)}
         try:
             r = subprocess.run([str(openutau / "OpenUtau.exe")], env=env, capture_output=True, text=True,
@@ -109,6 +112,9 @@ def render(ustx: Path, package: Path, start, end, mp3: Path, title: str) -> floa
                            capture_output=True, text=True, encoding="utf-8", errors="replace")
         if r.returncode != 0:
             raise RenderError(f"ffmpeg 轉檔失敗：{r.stderr.strip()}")
+        # 固定位元率 128 kbps，從大小就能知道實際長度；不完整時不要蓋掉原本的試聽
+        if (actual := made.stat().st_size / 16000) < length - 1:
+            raise RenderError(f"渲染結果不完整：應該有 {length:.0f} 秒，實際只有 {actual:.0f} 秒。請再執行一次")
         mp3.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(made, mp3)
     return length

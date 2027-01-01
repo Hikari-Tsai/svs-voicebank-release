@@ -81,6 +81,7 @@ voicebanks:
       ustx: 無                    # OpenUtau 專案檔（相對於聲庫資料夾），例如 demo/demo.ustx；不提供試聽時寫「無」
       start: null                 # 從第幾秒開始；null = 從頭
       end: null                   # 到第幾秒結束；null = 到最後
+      pitch: 聲庫                # 音高曲線：聲庫 = 用聲庫自己預測的唱法，專案 = 用專案檔裡調好的曲線
       title: null                 # 曲名，會顯示在網頁
       title_en: null              # 上一項的英文；null = 顯示原名
       title_ja: null              # 上一項的日文；null = 顯示原名

@@ -232,7 +232,9 @@ winget install Gyan.FFmpeg
    ```
 
    複製過去的檔案只留在自己的電腦，不會推送。之後在 OpenUtau 修改了原本的專案，要再複製一次。
-3. 填寫 `artist.yaml` 的 `demo`：`ustx` 填 `demo/demo.ustx`，`start` 和 `end` 填要試聽的秒數，`title` 填曲名，`credit` 填詞曲作者和授權依據。
+3. 填寫 `artist.yaml` 的 `demo`：`ustx` 填 `demo/demo.ustx`，`start` 和 `end` 填要試聽的秒數，`title` 填曲名，`credit` 填詞曲作者和授權依據。`pitch` 決定滑音和抖音怎麼唱：
+   - `聲庫`（預設）：由聲庫自己預測，聽得出這位歌手的唱法，專案裡調好的音高曲線不會採用。
+   - `專案`：照專案檔裡調好的音高曲線唱。
 4. 渲染並試聽：
 
    ```powershell
