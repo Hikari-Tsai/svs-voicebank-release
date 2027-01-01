@@ -110,6 +110,7 @@
 | `<聲庫ID>` | 聲庫的代號，也就是藝人資料夾底下的資料夾名稱 | `語言-唱法`，例如 `ja-normal` 是日文、標準唱法 |
 | `<版本>` | 這次要發佈的版本號，要和 `artist.yaml` 的 `release.version` 相同 | `v1`、`v2` |
 | `<藝人名稱>` | 藝人對外顯示的名稱，只有建立新聲庫時會用到 | 中文、日文或英文都可以 |
+| `<專案檔>` | 試聽用的 OpenUtau 專案檔的完整路徑，只有製作試聽時會用到 | 結尾是 `.ustx`，前後的引號要保留 |
 
 `<聲庫ID>` 裡的語言是聲庫唱的語言（`ja` 日文、`zh` 中文、`en` 英文），和規約是哪種語言無關。
 `<藝人ID>` 和 `<聲庫ID>` 會用在資料夾、下載檔名和 Release 網址，**公開後不要再改**。
@@ -215,13 +216,26 @@ py scripts/svsrel.py sync
 winget install Gyan.FFmpeg
 ```
 
-1. 在 OpenUtau 編好歌，存成 `voicebanks/<藝人ID>/<聲庫ID>/demo/demo.ustx`。這個檔案只留在自己的電腦，不會推送。專案裡原本選哪個歌手都可以，渲染時會自動換成這個聲庫；歌詞和音素器要符合聲庫的語言。
-2. 填寫 `artist.yaml` 的 `demo`：`ustx` 填 `demo/demo.ustx`，`start` 和 `end` 填要試聽的秒數，`title` 填曲名，`credit` 填詞曲作者和授權依據。
-3. 渲染並試聽：
+1. 在 OpenUtau 編好歌並存檔。專案裡原本選哪個歌手都可以，渲染時會自動換成這個聲庫；歌詞和音素器要符合聲庫的語言。
+2. 把專案檔複製到聲庫的 `demo` 資料夾，檔名統一用 `demo.ustx`。先建立資料夾：
 
-```powershell
-py scripts/svsrel.py demo <藝人ID>/<聲庫ID>
-```
+   ```powershell
+   New-Item -ItemType Directory -Force voicebanks/<藝人ID>/<聲庫ID>/demo
+   ```
+
+   再複製檔案。要更換試聽時，重新執行這一行就會蓋掉舊的專案檔：
+
+   ```powershell
+   Copy-Item -LiteralPath "<專案檔>" -Destination voicebanks/<藝人ID>/<聲庫ID>/demo/demo.ustx
+   ```
+
+   複製過去的檔案只留在自己的電腦，不會推送。之後在 OpenUtau 修改了原本的專案，要再複製一次。
+3. 填寫 `artist.yaml` 的 `demo`：`ustx` 填 `demo/demo.ustx`，`start` 和 `end` 填要試聽的秒數，`title` 填曲名，`credit` 填詞曲作者和授權依據。
+4. 渲染並試聽：
+
+   ```powershell
+   py scripts/svsrel.py demo <藝人ID>/<聲庫ID>
+   ```
 
 **成功會看到**：`試聽：site/demos/<藝人ID>-<聲庫ID>.mp3` 和長度。
 

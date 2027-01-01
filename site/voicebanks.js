@@ -230,7 +230,19 @@ window.VOICEBANKS = [
     },
     "contact": "colamoonie@gmail.com",
     "website": "https://lnk.bio/colamoonie",
-    "demo": null,
+    "demo": {
+      "src": "demos/colamoon-zh-normal.mp3?v=4aa62a8415ebf477",
+      "title": {
+        "zh": "熱愛105°C的你",
+        "en": "熱愛105°C的你 (Super Idol)",
+        "ja": "熱愛105°Cの君"
+      },
+      "credit": {
+        "zh": "詞曲：阿肆",
+        "en": "Lyrics and music: A Si (阿肆)",
+        "ja": "作詞・作曲：阿肆"
+      }
+    },
     "image": {
       "src": "voicebanks/colamoon-zh-normal.png",
       "width": 1417,
