@@ -1,0 +1,94 @@
+# =====================================================================
+# 羽月（yuyue）的專屬設定：藝人資料，以及這位藝人的所有聲庫。
+# 所有藝人共用的設定（規約版本、使用範圍的項目）在根目錄的 voicebanks.yaml。
+#
+#   null 表示「未定」，同步到文件時會顯示為〈未定〉。
+#   修改後執行：py scripts/svsrel.py sync
+#   檢查未定項目：py scripts/svsrel.py check yuyue/zh-normal
+# =====================================================================
+
+# contract_id 是本倉庫內部的參照編號（格式 SVS-<年>-<藝人>-<流水號>），
+# 不是實際合約的編號；與實際合約的對照請另外保存，不要放進本倉庫。
+artist:
+  display_name: 羽月（yuyue）  # 藝人的顯示名稱，會出現在 README 的聲庫列表
+  name_en: Yuyue  # 藝人的英文名稱，英文版的網站、規約和安裝教學會使用；沒有時寫「無」，會顯示原名
+  commissioner: 羽月  # 委託單位：經紀公司或藝人本人
+  contract_id: SVS-2027-YUYUE-001  # 內部參照編號，不是實際合約編號
+  website: 無  # 藝人的官方網頁，也是 OpenUtau「造訪歌手網站」的網址；沒有時寫「無」
+  contact: yuyue0244@zerorealm.tw  # 聯絡窗口（信箱或表單網址），會公開顯示；身分寫在括號裡，例如（經紀人）
+
+# 聲庫（鍵值為聲庫 ID，例如 ja-normal）
+# name 是聲庫（角色）的名稱，可能和藝人名稱不同。
+# 對外提到聲庫時一律用 name；提到權利、聯絡窗口時才用藝人名稱。
+voicebanks:
+  zh-normal:
+    name: 羽月            # 聲庫（角色）名稱，對外一律用這個名稱
+    name_en: Yuyue  # 聲庫的英文名稱，用途同上；沒有時寫「無」
+    display_name: 羽月 中文聲庫  # 聲庫的完整名稱，用於 Release 標題和統計報告
+    language: zh        # 語言代碼：ja = 日文，zh = 中文，en = 英文
+    framework: DiffSinger         # 歌聲合成框架
+    singer: 羽月  # OpenUtau 裡顯示的歌手名稱，必須和聲庫包的 character.txt 一致
+    phonemizer: DIFFS ZH  # OpenUtau 要選的音素器，例如 DIFFS JA（日文）
+    range: A3～C5  # 建議音域，最低音～最高音，會顯示在安裝教學
+    vocoder: 內建，不需另外安裝  # 聲碼器是否已內建，會顯示在安裝教學
+    status_note: 正式版  # 目前狀態，會公開顯示；正式發佈前改掉「開發中」
+    rights_holder: 羽月  # 權利人：藝人本人或經紀單位名稱
+    license_period_region: 不限期（可依共通條款第 10 條終止） / 全世界  # 授權期間 / 地區，例如「不限期（可依共通條款第 10 條終止） / 全世界」
+    credit: "Vocal：羽月 SVS 聲庫（羽月 v1 / DiffSinger）"  # 來源標示格式，使用者發表作品時要照這樣寫
+    credit_note: 本作品為合成歌聲，非羽月本人演唱  # 來源標示的補充；不需要時寫「無」
+    credit_note_en: This work uses synthesized singing and is not performed by Yuyue.  # 上一項的英文翻譯；藝人名稱請改成 name_en
+    credit_note_ja: 本作品は合成音声による歌唱であり、羽月本人の歌唱ではありません。  # 上一項的日文翻譯
+    image_owner: 羽月  # 官方圖片的著作權人（藝人、經紀單位或繪師）；委託繪師繪製時，先確認授權包含共通條款第 7 條的使用方式
+    image_icon: icon.png  # 聲庫包裡的圖示檔名
+    image_portrait: portrait.png  # 聲庫包裡的立繪檔名
+    ban_illustration_edits: false # 是否另外禁止立繪二改：true = 禁止，要和 extra_restrictions 的內容一致
+    hand_drawn_fanart: false      # 手繪臨摹：true = 允許，false = 不允許
+    revenue_share: 平台收益（廣告分潤、贊助）不需分潤；其他商業用途請個別洽談。  # 收益分潤，例如「無」或「平台收益不需分潤；其他商業用途請個別洽談」
+    revenue_share_en: Platform revenue (ad revenue and viewer support) does not need to be shared. Other commercial use is subject to individual agreement.  # 上一項的英文翻譯
+    revenue_share_ja: プラットフォーム収益（広告収入、投げ銭など）は分配不要です。その他の商用利用については、個別にご相談ください。  # 上一項的日文翻譯
+    # 本聲庫的額外限制；沒有時寫「無」，也不需要翻譯。
+    extra_restrictions: 無        # 個別規約第 5 條的中文內容，例如「禁止將角色立繪作為素材用於二改創作。」；沒有時寫「無」
+    extra_restrictions_en: null   # 英文翻譯，用於英文版個別規約和 Release 頁面；寫「無」時不用填
+    extra_restrictions_ja: null   # 日文翻譯，用於日文版個別規約和 Release 頁面；寫「無」時不用填
+    scope:                        # 使用範圍：先採用建議的預設值，請依合約確認；null = 未定
+      non_commercial: 允許，不需申請，需標示來源  # 非商業作品：個人投稿、同好分享
+      platform_revenue: 允許，需標示來源  # 影片或直播的平台收益：廣告分潤、贊助
+      commercial_release: 需事先書面同意  # 商業發行：串流上架、CD、下載販售
+      advertising: 需事先書面同意  # 廣告、代言、品牌合作
+      covers: 允許，詞曲權利由使用者自行取得  # 翻唱他人歌曲
+      live: 個人非營利允許，需標示來源（共通條款第 4 條第 5 項）；其他需事先書面同意  # 公開演出、活動現場播放
+      embedded: 需事先書面同意    # 遊戲、App 或其他產品內建合成的歌聲
+      corporate: 需事先書面同意   # 法人或團體的使用，包含法人經營的頻道
+      commission: 個人之間無償合作允許，需標示來源（共通條款第 4 條第 6 項）；其他需事先書面同意  # 接受委託代為合成（代調教）
+      education: 允許（共通條款第 4 條第 4 項）  # 學校課堂教學
+      speech: 不允許              # 語音、對話、旁白等非歌唱用途
+      artist_name: 只能用於標示來源  # 使用藝人姓名宣傳作品
+      controversial: 不允許       # 政治、宗教和其他爭議性用途
+    specs:                        # 技術規格：顯示在聲庫說明頁和網站；null 不會顯示。check 會和聲庫包核對
+      encoder: 4 × 384  # 編碼器：層數 × 寬度（enc_layers × hidden_size）
+      acoustic_backbone: lynxnet2, 6 × 1024  # Acoustic 主幹：類型, 層數 × 寬度
+      pitch_backbone: lynxnet2, 6 × 512  # Pitch 主幹：類型, 層數 × 寬度
+      duration_predictor: attn  # 音長預測：attn = 注意力式，fs2 = 卷積式
+      phonemes: 64  # 音素表的音素數，不含空白填充
+      merged_phoneme_groups: 0  # 合併的音素組數；沒有合併時寫 0
+      vocoder: pc_nsf_hifigan 2025.02                             # 聲庫包附的聲碼器：名稱 版本
+      pitch_shift_range: -5 ~ +5  # 訓練時的移調範圍（半音）
+      acoustic_params: 69.1M  # Acoustic 模型的參數量
+      variance_params: 26.9M  # Variance 模型的參數量
+      training_steps: 100k / 80k  # 聲庫包採用的訓練步數：acoustic / variance
+      audio: 44.1 kHz / 128  # 取樣率 / 梅爾頻帶數
+    demo:                         # 網頁的試聽：用 OpenUtau 渲染，發佈時會自動更新
+      ustx: demo/demo.ustx        # OpenUtau 專案檔（相對於聲庫資料夾），例如 demo/demo.ustx；不提供試聽時寫「無」
+      start: null                 # 從第幾秒開始；null = 從頭
+      end: null                   # 到第幾秒結束；null = 到最後
+      title: 熱愛105°C的你            # 曲名，會顯示在網頁
+      title_en: 熱愛105°C的你 (Super Idol) # 上一項的英文；null = 顯示原名
+      title_ja: 熱愛105°Cの君         # 上一項的日文；null = 顯示原名
+      credit: 詞曲：阿肆               # 詞曲作者和授權依據，會公開顯示，例如「詞曲：〈作者〉（原創）」；別人的歌要先取得公開授權
+      credit_en: "Lyrics and music: A Si (阿肆)" # 上一項的英文
+      credit_ja: 作詞・作曲：阿肆         # 上一項的日文
+    release:                      # 發佈設定：出新版本時修改這一段
+      version: v1           # 版本號，要和 CHANGELOG.md 的段落、版本資料夾同名
+      source: v1/release/yuyue_v1.zip  # 交付原檔（相對於聲庫資料夾）
+      package_root: yuyue_v1  # zip 內的最上層資料夾
+      asset: yuyue_zh-normal_v1.zip  # 上傳到 GitHub Release 的檔名

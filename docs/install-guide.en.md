@@ -44,6 +44,7 @@ That's it.
 | [Cola Moon](../voicebanks/colamoon/zh-normal/VOICEBANK.md) | `可樂月月` | DIFFS ZH | Built in; no separate installation needed | G3～C5 | [colamoon_zh-normal_v2.1.zip](https://github.com/Hikari-Tsai/svs-voicebank-release/releases/download/colamoon-zh-normal-v2.1/colamoon_zh-normal_v2.1.zip) (by downloading, you agree to the terms) |
 | [Luoying](../voicebanks/luoying/ja-normal/VOICEBANK.md) | `月洛櫻` | DIFFS JA | Built in; no separate installation needed | G3～D5 | [luoying_ja-normal_v1.1.zip](https://github.com/Hikari-Tsai/svs-voicebank-release/releases/download/luoying-ja-normal-v1.1/luoying_ja-normal_v1.1.zip) (by downloading, you agree to the terms) |
 | [Topa](../voicebanks/topa/ja-normal/VOICEBANK.md) | `Topa_ja_v3` | DIFFS JA | Built in; no separate installation needed | G3～F5 | Not available yet (release in preparation) |
+| [Yuyue](../voicebanks/yuyue/zh-normal/VOICEBANK.md) | `羽月` | DIFFS ZH | Built in; no separate installation needed | A3～C5 | Not available yet |
 <!--/auto:install-table-->
 
 ## When You Publish a Work
