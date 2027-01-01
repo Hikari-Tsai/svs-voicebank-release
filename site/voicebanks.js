@@ -553,6 +553,285 @@ window.VOICEBANKS = [
     ]
   },
   {
+    "id": "yuyue/zh-normal",
+    "name": "羽月",
+    "name_en": "Yuyue",
+    "artist": "羽月",
+    "artist_en": "Yuyue",
+    "status": "public",
+    "version": "v1",
+    "framework": "DiffSinger",
+    "language": {
+      "zh": "中文",
+      "en": "Chinese",
+      "ja": "中国語"
+    },
+    "singer": "羽月",
+    "phonemizer": "DIFFS ZH",
+    "range": "A3～C5",
+    "range_midi": [57, 72],
+    "release_date": "2027-01-01",
+    "release_url": "https://github.com/Hikari-Tsai/svs-voicebank-release/releases/tag/yuyue-zh-normal-v1",
+    "page": "https://github.com/Hikari-Tsai/svs-voicebank-release/blob/main/voicebanks/yuyue/zh-normal/VOICEBANK.md",
+    "terms": {
+      "zh": "https://github.com/Hikari-Tsai/svs-voicebank-release/blob/main/voicebanks/yuyue/zh-normal/TERMS.md",
+      "en": "https://github.com/Hikari-Tsai/svs-voicebank-release/blob/main/voicebanks/yuyue/zh-normal/TERMS.en.md",
+      "ja": "https://github.com/Hikari-Tsai/svs-voicebank-release/blob/main/voicebanks/yuyue/zh-normal/TERMS.ja.md"
+    },
+    "restrictions": null,
+    "specs": {
+      "zh": [
+        [
+          "編碼器（層 × 寬）",
+          "4 × 384",
+          "encoder"
+        ],
+        [
+          "Acoustic 主幹（層 × 寬）",
+          "lynxnet2, 6 × 1024",
+          "acoustic_backbone"
+        ],
+        [
+          "Pitch 主幹（層 × 寬）",
+          "lynxnet2, 6 × 512",
+          "pitch_backbone"
+        ],
+        [
+          "音長預測",
+          "注意力式（attn）",
+          "duration_predictor"
+        ],
+        [
+          "音素數",
+          "64",
+          "phonemes"
+        ],
+        [
+          "合併的音素",
+          "無",
+          "merged_phoneme_groups"
+        ],
+        [
+          "聲碼器",
+          "pc_nsf_hifigan 2025.02",
+          "vocoder"
+        ],
+        [
+          "訓練移調範圍",
+          "-5 ~ +5 半音",
+          "pitch_shift_range"
+        ],
+        [
+          "Acoustic 參數量",
+          "69.1M",
+          "acoustic_params"
+        ],
+        [
+          "Variance 參數量",
+          "26.9M",
+          "variance_params"
+        ],
+        [
+          "訓練步數（Acoustic / Variance）",
+          "100k / 80k",
+          "training_steps"
+        ],
+        [
+          "取樣率 / 梅爾頻帶數",
+          "44.1 kHz / 128",
+          "audio"
+        ]
+      ],
+      "en": [
+        [
+          "Encoder (layers × width)",
+          "4 × 384",
+          "encoder"
+        ],
+        [
+          "Acoustic backbone (layers × width)",
+          "lynxnet2, 6 × 1024",
+          "acoustic_backbone"
+        ],
+        [
+          "Pitch backbone (layers × width)",
+          "lynxnet2, 6 × 512",
+          "pitch_backbone"
+        ],
+        [
+          "Duration predictor",
+          "attention (attn)",
+          "duration_predictor"
+        ],
+        [
+          "Phonemes",
+          "64",
+          "phonemes"
+        ],
+        [
+          "Merged phonemes",
+          "None",
+          "merged_phoneme_groups"
+        ],
+        [
+          "Vocoder",
+          "pc_nsf_hifigan 2025.02",
+          "vocoder"
+        ],
+        [
+          "Pitch shift range in training",
+          "-5 ~ +5 semitones",
+          "pitch_shift_range"
+        ],
+        [
+          "Acoustic parameters",
+          "69.1M",
+          "acoustic_params"
+        ],
+        [
+          "Variance parameters",
+          "26.9M",
+          "variance_params"
+        ],
+        [
+          "Training steps (acoustic / variance)",
+          "100k / 80k",
+          "training_steps"
+        ],
+        [
+          "Sample rate / mel bands",
+          "44.1 kHz / 128",
+          "audio"
+        ]
+      ],
+      "ja": [
+        [
+          "エンコーダー（層数 × 幅）",
+          "4 × 384",
+          "encoder"
+        ],
+        [
+          "Acoustic バックボーン（層数 × 幅）",
+          "lynxnet2, 6 × 1024",
+          "acoustic_backbone"
+        ],
+        [
+          "Pitch バックボーン（層数 × 幅）",
+          "lynxnet2, 6 × 512",
+          "pitch_backbone"
+        ],
+        [
+          "音素長の予測",
+          "アテンション（attn）",
+          "duration_predictor"
+        ],
+        [
+          "音素数",
+          "64",
+          "phonemes"
+        ],
+        [
+          "統合した音素",
+          "なし",
+          "merged_phoneme_groups"
+        ],
+        [
+          "ボコーダー",
+          "pc_nsf_hifigan 2025.02",
+          "vocoder"
+        ],
+        [
+          "学習時の移調範囲",
+          "-5 ~ +5 半音",
+          "pitch_shift_range"
+        ],
+        [
+          "Acoustic パラメーター数",
+          "69.1M",
+          "acoustic_params"
+        ],
+        [
+          "Variance パラメーター数",
+          "26.9M",
+          "variance_params"
+        ],
+        [
+          "学習ステップ数（Acoustic / Variance）",
+          "100k / 80k",
+          "training_steps"
+        ],
+        [
+          "サンプリング周波数 / メルバンド数",
+          "44.1 kHz / 128",
+          "audio"
+        ]
+      ]
+    },
+    "usage": {
+      "non_commercial": "yes",
+      "platform_revenue": "yes",
+      "commercial_release": "ask"
+    },
+    "credit": {
+      "text": "Vocal：羽月 SVS 聲庫（羽月 v1 / DiffSinger）",
+      "note": {
+        "zh": "本作品為合成歌聲，非羽月本人演唱",
+        "en": "This work uses synthesized singing and is not performed by Yuyue.",
+        "ja": "本作品は合成音声による歌唱であり、羽月本人の歌唱ではありません。"
+      }
+    },
+    "contact": "yuyue0244@zerorealm.tw",
+    "website": null,
+    "demo": {
+      "src": "demos/yuyue-zh-normal.mp3?v=c0b641e7258164f2",
+      "title": {
+        "zh": "熱愛105°C的你",
+        "en": "熱愛105°C的你 (Super Idol)",
+        "ja": "熱愛105°Cの君"
+      },
+      "credit": {
+        "zh": "詞曲：阿肆",
+        "en": "Lyrics and music: A Si (阿肆)",
+        "ja": "作詞・作曲：阿肆"
+      }
+    },
+    "image": {
+      "src": "voicebanks/yuyue-zh-normal.png",
+      "width": 1667,
+      "height": 3427,
+      "owner": "羽月",
+      "owner_en": "Yuyue"
+    },
+    "pitch": [
+      [52, 3.2],
+      [53, 8.3],
+      [54, 21.4],
+      [55, 54.3],
+      [56, 97.7],
+      [57, 147.6],
+      [58, 132.9],
+      [59, 204.3],
+      [60, 234.9],
+      [61, 268.8],
+      [62, 244.9],
+      [63, 328.7],
+      [64, 331.3],
+      [65, 332.0],
+      [66, 282.9],
+      [67, 274.4],
+      [68, 312.2],
+      [69, 298.1],
+      [70, 160.3],
+      [71, 160.0],
+      [72, 119.3],
+      [73, 91.7],
+      [74, 56.7],
+      [75, 25.6],
+      [76, 6.0],
+      [77, 1.4]
+    ]
+  },
+  {
     "id": "topa/ja-normal",
     "name": "犬音多帕(暫)",
     "name_en": "Topa",
@@ -566,7 +845,7 @@ window.VOICEBANKS = [
       "en": "Japanese",
       "ja": "日本語"
     },
-    "singer": "Topa_ja_v3",
+    "singer": "多帕",
     "phonemizer": "DIFFS JA",
     "range": "G3～F5",
     "range_midi": [55, 77],
@@ -812,267 +1091,6 @@ window.VOICEBANKS = [
       [77, 19.6],
       [78, 6.6],
       [79, 1.2]
-    ]
-  },
-  {
-    "id": "yuyue/zh-normal",
-    "name": "羽月",
-    "name_en": "Yuyue",
-    "artist": "羽月",
-    "artist_en": "Yuyue",
-    "status": "unreleased",
-    "version": "v1",
-    "framework": "DiffSinger",
-    "language": {
-      "zh": "中文",
-      "en": "Chinese",
-      "ja": "中国語"
-    },
-    "singer": "羽月",
-    "phonemizer": "DIFFS ZH",
-    "range": "A3～C5",
-    "range_midi": [57, 72],
-    "release_date": null,
-    "release_url": null,
-    "page": "https://github.com/Hikari-Tsai/svs-voicebank-release/blob/main/voicebanks/yuyue/zh-normal/VOICEBANK.md",
-    "terms": {
-      "zh": "https://github.com/Hikari-Tsai/svs-voicebank-release/blob/main/voicebanks/yuyue/zh-normal/TERMS.md",
-      "en": "https://github.com/Hikari-Tsai/svs-voicebank-release/blob/main/voicebanks/yuyue/zh-normal/TERMS.en.md",
-      "ja": "https://github.com/Hikari-Tsai/svs-voicebank-release/blob/main/voicebanks/yuyue/zh-normal/TERMS.ja.md"
-    },
-    "restrictions": null,
-    "specs": {
-      "zh": [
-        [
-          "編碼器（層 × 寬）",
-          "4 × 384",
-          "encoder"
-        ],
-        [
-          "Acoustic 主幹（層 × 寬）",
-          "lynxnet2, 6 × 1024",
-          "acoustic_backbone"
-        ],
-        [
-          "Pitch 主幹（層 × 寬）",
-          "lynxnet2, 6 × 512",
-          "pitch_backbone"
-        ],
-        [
-          "音長預測",
-          "注意力式（attn）",
-          "duration_predictor"
-        ],
-        [
-          "音素數",
-          "64",
-          "phonemes"
-        ],
-        [
-          "合併的音素",
-          "無",
-          "merged_phoneme_groups"
-        ],
-        [
-          "聲碼器",
-          "pc_nsf_hifigan 2025.02",
-          "vocoder"
-        ],
-        [
-          "訓練移調範圍",
-          "-5 ~ +5 半音",
-          "pitch_shift_range"
-        ],
-        [
-          "Acoustic 參數量",
-          "69.1M",
-          "acoustic_params"
-        ],
-        [
-          "Variance 參數量",
-          "26.9M",
-          "variance_params"
-        ],
-        [
-          "訓練步數（Acoustic / Variance）",
-          "100k / 80k",
-          "training_steps"
-        ],
-        [
-          "取樣率 / 梅爾頻帶數",
-          "44.1 kHz / 128",
-          "audio"
-        ]
-      ],
-      "en": [
-        [
-          "Encoder (layers × width)",
-          "4 × 384",
-          "encoder"
-        ],
-        [
-          "Acoustic backbone (layers × width)",
-          "lynxnet2, 6 × 1024",
-          "acoustic_backbone"
-        ],
-        [
-          "Pitch backbone (layers × width)",
-          "lynxnet2, 6 × 512",
-          "pitch_backbone"
-        ],
-        [
-          "Duration predictor",
-          "attention (attn)",
-          "duration_predictor"
-        ],
-        [
-          "Phonemes",
-          "64",
-          "phonemes"
-        ],
-        [
-          "Merged phonemes",
-          "None",
-          "merged_phoneme_groups"
-        ],
-        [
-          "Vocoder",
-          "pc_nsf_hifigan 2025.02",
-          "vocoder"
-        ],
-        [
-          "Pitch shift range in training",
-          "-5 ~ +5 semitones",
-          "pitch_shift_range"
-        ],
-        [
-          "Acoustic parameters",
-          "69.1M",
-          "acoustic_params"
-        ],
-        [
-          "Variance parameters",
-          "26.9M",
-          "variance_params"
-        ],
-        [
-          "Training steps (acoustic / variance)",
-          "100k / 80k",
-          "training_steps"
-        ],
-        [
-          "Sample rate / mel bands",
-          "44.1 kHz / 128",
-          "audio"
-        ]
-      ],
-      "ja": [
-        [
-          "エンコーダー（層数 × 幅）",
-          "4 × 384",
-          "encoder"
-        ],
-        [
-          "Acoustic バックボーン（層数 × 幅）",
-          "lynxnet2, 6 × 1024",
-          "acoustic_backbone"
-        ],
-        [
-          "Pitch バックボーン（層数 × 幅）",
-          "lynxnet2, 6 × 512",
-          "pitch_backbone"
-        ],
-        [
-          "音素長の予測",
-          "アテンション（attn）",
-          "duration_predictor"
-        ],
-        [
-          "音素数",
-          "64",
-          "phonemes"
-        ],
-        [
-          "統合した音素",
-          "なし",
-          "merged_phoneme_groups"
-        ],
-        [
-          "ボコーダー",
-          "pc_nsf_hifigan 2025.02",
-          "vocoder"
-        ],
-        [
-          "学習時の移調範囲",
-          "-5 ~ +5 半音",
-          "pitch_shift_range"
-        ],
-        [
-          "Acoustic パラメーター数",
-          "69.1M",
-          "acoustic_params"
-        ],
-        [
-          "Variance パラメーター数",
-          "26.9M",
-          "variance_params"
-        ],
-        [
-          "学習ステップ数（Acoustic / Variance）",
-          "100k / 80k",
-          "training_steps"
-        ],
-        [
-          "サンプリング周波数 / メルバンド数",
-          "44.1 kHz / 128",
-          "audio"
-        ]
-      ]
-    },
-    "usage": {
-      "non_commercial": "yes",
-      "platform_revenue": "yes",
-      "commercial_release": "ask"
-    },
-    "credit": {
-      "text": "Vocal：羽月 SVS 聲庫（羽月 v1 / DiffSinger）",
-      "note": {
-        "zh": "本作品為合成歌聲，非羽月本人演唱",
-        "en": "This work uses synthesized singing and is not performed by Yuyue.",
-        "ja": "本作品は合成音声による歌唱であり、羽月本人の歌唱ではありません。"
-      }
-    },
-    "contact": "yuyue0244@zerorealm.tw",
-    "website": null,
-    "demo": null,
-    "image": null,
-    "pitch": [
-      [52, 3.2],
-      [53, 8.3],
-      [54, 21.4],
-      [55, 54.3],
-      [56, 97.7],
-      [57, 147.6],
-      [58, 132.9],
-      [59, 204.3],
-      [60, 234.9],
-      [61, 268.8],
-      [62, 244.9],
-      [63, 328.7],
-      [64, 331.3],
-      [65, 332.0],
-      [66, 282.9],
-      [67, 274.4],
-      [68, 312.2],
-      [69, 298.1],
-      [70, 160.3],
-      [71, 160.0],
-      [72, 119.3],
-      [73, 91.7],
-      [74, 56.7],
-      [75, 25.6],
-      [76, 6.0],
-      [77, 1.4]
     ]
   }
 ];

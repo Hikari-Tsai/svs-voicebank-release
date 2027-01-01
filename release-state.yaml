@@ -25,3 +25,12 @@ topa/ja-normal:
   tag: topa-ja-normal-v3
   url: https://github.com/Hikari-Tsai/svs-voicebank-release/releases/download/topa-ja-normal-v3/topa_ja-normal_v3.zip
   version: v3
+yuyue/zh-normal:
+  asset: yuyue_zh-normal_v1.zip
+  published_at: '2027-01-01'
+  released_at: '2027-01-01'
+  sha256: c653caa5241018ca8a36b87f2278b06d67549ec3580d09d687b7338838028e2f
+  status: public
+  tag: yuyue-zh-normal-v1
+  url: https://github.com/Hikari-Tsai/svs-voicebank-release/releases/download/yuyue-zh-normal-v1/yuyue_zh-normal_v1.zip
+  version: v1

@@ -14,7 +14,7 @@
 | 釋出版本 | **僅 v3**（v1 為內部版本，v2 由 v3 取代，都不釋出） |
 | 下載 | <!--v:bank.download-->尚未提供下載（發佈準備中）<!--/v--> |
 | 安裝 | 見 [聲庫安裝教學](../../../docs/install-guide.md) |
-| OpenUtau 歌手名 | <!--v:bank.singer-->Topa_ja_v3<!--/v--> |
+| OpenUtau 歌手名 | <!--v:bank.singer-->多帕<!--/v--> |
 | 可用音域 | <!--v:bank.range-->G3～F5<!--/v-->（訓練資料 99% 落在此範圍）；E5 以上資料較少，G5 以上幾乎沒有 |
 
 ## 授權

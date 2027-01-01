@@ -14,5 +14,5 @@
 <!--auto:artist-banks-->
 | 聲庫名稱 | 聲庫 ID | 語言 | 框架 | 最新版本 | 狀態 |
 |---|---|---|---|---|---|
-| [羽月](zh-normal/VOICEBANK.md) | `zh-normal` | zh | DiffSinger | v1 | 正式版；**尚未提供下載** |
+| [羽月](zh-normal/VOICEBANK.md) | `zh-normal` | zh | DiffSinger | v1 | 正式版；[**前往下載**](https://github.com/Hikari-Tsai/svs-voicebank-release/releases/tag/yuyue-zh-normal-v1) |
 <!--/auto:artist-banks-->

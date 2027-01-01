@@ -27,7 +27,7 @@ voicebanks:
     display_name: 犬音多帕 日文聲庫  # 聲庫的完整名稱，用於 Release 標題和統計報告
     language: ja                  # 語言代碼：ja = 日文，zh = 中文，en = 英文
     framework: DiffSinger         # 歌聲合成框架
-    singer: Topa_ja_v3            # OpenUtau 裡顯示的歌手名稱，必須和聲庫包的 character.txt 一致
+    singer: 多帕            # OpenUtau 裡顯示的歌手名稱，必須和聲庫包的 character.txt 一致
     phonemizer: DIFFS JA          # OpenUtau 要選的音素器，例如 DIFFS JA（日文）
     range: G3～F5                 # 建議音域，最低音～最高音，會顯示在安裝教學
     vocoder: 內建，不需另外安裝   # 聲碼器是否已內建，會顯示在安裝教學

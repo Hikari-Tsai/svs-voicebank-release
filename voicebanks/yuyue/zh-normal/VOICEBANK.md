@@ -11,7 +11,7 @@
 | 合成框架 | DiffSinger（acoustic + variance），OpenUtau 用 |
 | 聲碼器 | `pc_nsf_hifigan 2025.02`（內建於聲庫包 `dsvocoder/`，CC BY-NC-SA 4.0；合成的作品不受其限制，聲庫包不得為它收費，見[第三方元件授權](../../../THIRD_PARTY_LICENSES.md)） |
 | 作品商用 | 依藝人合約與[個別規約](TERMS.md) |
-| 下載 | <!--v:bank.download-->尚未提供下載<!--/v--> |
+| 下載 | <!--v:bank.download-->[yuyue_zh-normal_v1.zip](https://github.com/Hikari-Tsai/svs-voicebank-release/releases/download/yuyue-zh-normal-v1/yuyue_zh-normal_v1.zip)（按下下載即表示同意使用規約）<!--/v--> |
 | 安裝 | 見 [聲庫安裝教學](../../../docs/install-guide.md) |
 | OpenUtau 歌手名 | <!--v:bank.singer-->羽月<!--/v--> |
 | 可用音域 | <!--v:bank.range-->A3～C5<!--/v--> |
@@ -48,7 +48,7 @@
 
 | 版本 | acoustic | variance | 發佈日期 | 狀態 | 紀錄 |
 |---|---|---|---|---|---|
-| v1 | 100k | 80k | <!--v:bank.release_date-->未發佈<!--/v--> | <!--v:bank.status_note-->正式版<!--/v--> | [experiments/v1/EXPERIMENT.md](experiments/v1/EXPERIMENT.md)；聲庫包 `yuyue_v1.zip` <!--v:bank.availability_text-->尚未提供下載<!--/v-->（不在本倉庫內，雜湊值見 [`v1/checksums.sha256`](v1/checksums.sha256)） |
+| v1 | 100k | 80k | <!--v:bank.release_date-->2027-01-01<!--/v--> | <!--v:bank.status_note-->正式版<!--/v--> | [experiments/v1/EXPERIMENT.md](experiments/v1/EXPERIMENT.md)；聲庫包 `yuyue_v1.zip` <!--v:bank.availability_text-->可下載<!--/v-->（不在本倉庫內，雜湊值見 [`v1/checksums.sha256`](v1/checksums.sha256)） |
 
 各版本差異見 [CHANGELOG.md](CHANGELOG.md)。
 

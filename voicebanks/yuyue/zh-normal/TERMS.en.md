@@ -16,7 +16,7 @@ In addition to the provisions below, this voicebank is subject to the [Voicebank
 | Producer | Hikari |
 | Contract number | SVS-2027-YUYUE-001 (internal reference number) |
 | Applicable version | v1 |
-| Terms version / effective date | v1.7 / release date of this voicebank |
+| Terms version / effective date | v1.7 / 2027-01-01 (release date of this voicebank) |
 
 ## 2. Scope of Use
 
