@@ -234,8 +234,10 @@ figcaption{margin-top:8px;font-size:14px;line-height:1.5;color:var(--mute)}   /*
 .chain li+li .fig::before{content:"";position:absolute;right:calc(100% + var(--g)/2 - 6px);top:50%;translate:0 -50%;border:9px solid transparent;border-left:12px solid var(--ink);border-right:0}   /* 模型之間的箭頭 */
 .chain h3{margin:18px 0 6px;font-size:20px}.chain p{font-size:16px}
 .chain .ln{fill:var(--lane)}.chain .n{fill:var(--cyan)}.chain .gap{fill:var(--paper)}
-.chain :is(.tk,.cv,.hm,.nz,.wv){fill:none;stroke:var(--ink);stroke-linecap:round}
-.chain .tk{stroke-width:1.5}.chain .cv{stroke:var(--magenta);stroke-width:3.5}.chain .hm{stroke-width:2.5}.chain .nz{stroke-width:1.5;opacity:.5}.chain .wv{stroke-width:2}
+.chain :is(.cv,.hm,.nz,.wv){fill:none;stroke:var(--ink);stroke-linecap:round}
+.chain .cv{stroke:var(--magenta);stroke-width:3.5}.chain .hm{stroke-width:2.5}.chain .nz{stroke-width:1.5;opacity:.5}.chain .wv{stroke-width:2}
+.chain :is(.co,.vo){fill:var(--paper);stroke:var(--ink);stroke-width:1.5}.chain .co{fill:var(--mark)}.chain .bt{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 3}   /* 子音（黃）、母音、拍點 */
+.chain text{fill:var(--ink);font-size:11px;font-weight:700;text-anchor:middle}.chain p+p{margin-top:10px}
 
 .ways{display:grid;gap:28px;margin-top:36px}
 .ways>div+div{padding-top:26px;border-top:1px solid var(--rule)}
@@ -305,6 +307,10 @@ footer .ghost{min-height:44px;padding:6px 16px;border-color:currentColor;color:i
   .what>h2+.intro,.contact>h2+.intro,.how>.steps,.ou>.cols,.ds>.cols,.train>.ways{margin-top:clamp(6px,1vw,16px)}
 }
 @media(max-width:1359px){.top{flex-wrap:wrap}.top nav{order:3;width:100%;overflow-x:auto;scrollbar-width:none}html{scroll-padding-top:120px}:root{--top:106px}}
+@media(max-width:860px){
+  .chain{grid-template-columns:minmax(0,1fr);max-width:560px}.chain li+li{margin-top:48px}
+  .chain li+li .fig::before{right:auto;left:50%;top:auto;bottom:calc(100% + 18px);translate:-50% 0;border:9px solid transparent;border-top:12px solid var(--ink);border-bottom:0}   /* 直排時箭頭朝下 */
+}
 @media(min-width:1100px){.ds>.terms{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:1199px){.story{grid-template-columns:1fr 1fr;column-gap:28px}.story li:nth-child(n+3){margin-top:40px}}
 @media(max-width:1099px){.pick{display:flex}.cmp .away{display:none}.cmp thead th:first-child{width:27%}.cmp :is(th,td){padding-inline:9px}}
@@ -329,8 +335,6 @@ footer .ghost{min-height:44px;padding:6px 16px;border-color:currentColor;color:i
   .lane{grid-template-columns:1fr auto}.lane .track{grid-column:1/-1;grid-row:2}.lane p{grid-column:1/-1}.keys>span{display:none}.keys small{left:1px;font-size:11px}.keys i:nth-last-child(1) small{display:none}
   .chips button{padding:6px 13px;font-size:15px}
   .steps li{grid-template-columns:auto minmax(0,1fr)}.steps .gif{grid-column:2;margin-top:16px;max-width:260px}
-  .chain{grid-template-columns:minmax(0,1fr);max-width:560px}.chain li+li{margin-top:48px}
-  .chain li+li .fig::before{right:auto;left:50%;top:auto;bottom:calc(100% + 18px);translate:-50% 0;border:9px solid transparent;border-top:12px solid var(--ink);border-bottom:0}   /* 直排時箭頭朝下 */
 }
 @media(max-width:560px){
   .hero h1{font-size:27vw;line-height:1}   /* 兩行，每行四個字 */
