@@ -4,7 +4,7 @@
 
 | 項目 | 內容 |
 |---|---|
-| 聲庫名稱 | <!--v:bank.name-->犬音多帕(暫)<!--/v--> |
+| 聲庫名稱 | <!--v:bank.name-->犬音多帕<!--/v--> |
 | 藝人（聲音提供） | [多帕（topa）](../ARTIST.md) |
 | 製作方 | Hikari |
 | 語言 | 日文 |
@@ -14,7 +14,7 @@
 | 釋出版本 | **僅 v3**（v1 為內部版本，v2 由 v3 取代，都不釋出） |
 | 下載 | <!--v:bank.download-->尚未提供下載（發佈準備中）<!--/v--> |
 | 安裝 | 見 [聲庫安裝教學](../../../docs/install-guide.md) |
-| OpenUtau 歌手名 | <!--v:bank.singer-->多帕<!--/v--> |
+| OpenUtau 歌手名 | <!--v:bank.singer-->犬音多帕<!--/v--> |
 | 可用音域 | <!--v:bank.range-->G3～F5<!--/v-->（訓練資料 99% 落在此範圍）；E5 以上資料較少，G5 以上幾乎沒有 |
 
 ## 授權
@@ -51,7 +51,7 @@
 |---|---|---|---|---|---|
 | v1 | `topa_acoustic_ja_v1` 160k | `topa_variance_ja` 160k | — | **不釋出**（內部版本，作為 v2 finetune 的起點） | 無 |
 | v2 | v2 60k | v2b 60k | — | **不釋出**（未公開，由 v3 取代） | [experiments/v2/EXPERIMENT.md](experiments/v2/EXPERIMENT.md) |
-| v3 | 100k | 80k | <!--v:bank.release_date-->2026-12-30（草稿，尚未公開）<!--/v--> | <!--v:bank.status_note-->開發中（v3 尚未試唱評估）<!--/v--> | [experiments/v3/EXPERIMENT.md](experiments/v3/EXPERIMENT.md)；聲庫包 `topa_v3.zip` <!--v:bank.availability_text-->尚未提供下載<!--/v-->（不在本倉庫內，雜湊值見 [`v3/checksums.sha256`](v3/checksums.sha256)） |
+| v3 | 100k | 80k | <!--v:bank.release_date-->2026-12-30（草稿，尚未公開）<!--/v--> | <!--v:bank.status_note-->正式版<!--/v--> | [experiments/v3/EXPERIMENT.md](experiments/v3/EXPERIMENT.md)；聲庫包 `topa_v3.zip` <!--v:bank.availability_text-->尚未提供下載<!--/v-->（不在本倉庫內，雜湊值見 [`v3/checksums.sha256`](v3/checksums.sha256)） |
 
 各版本差異見 [CHANGELOG.md](CHANGELOG.md)。
 

@@ -43,13 +43,13 @@
 |---|---|---|---|---|---|
 | [可樂月月](../voicebanks/colamoon/zh-normal/VOICEBANK.md) | `可樂月月` | DIFFS ZH | 内蔵（別途インストール不要） | G3～C5 | [colamoon_zh-normal_v2.1.zip](https://github.com/Hikari-Tsai/svs-voicebank-release/releases/download/colamoon-zh-normal-v2.1/colamoon_zh-normal_v2.1.zip)（ダウンロードした時点で規約に同意したものとみなします） |
 | [月洛櫻](../voicebanks/luoying/ja-normal/VOICEBANK.md) | `月洛櫻` | DIFFS JA | 内蔵（別途インストール不要） | G3～D5 | [luoying_ja-normal_v1.1.zip](https://github.com/Hikari-Tsai/svs-voicebank-release/releases/download/luoying-ja-normal-v1.1/luoying_ja-normal_v1.1.zip)（ダウンロードした時点で規約に同意したものとみなします） |
-| [犬音多帕(暫)](../voicebanks/topa/ja-normal/VOICEBANK.md) | `多帕` | DIFFS JA | 内蔵（別途インストール不要） | G3～F5 | 未公開（公開準備中） |
+| [犬音多帕](../voicebanks/topa/ja-normal/VOICEBANK.md) | `犬音多帕` | DIFFS JA | 内蔵（別途インストール不要） | G3～F5 | 未公開（公開準備中） |
 | [羽月](../voicebanks/yuyue/zh-normal/VOICEBANK.md) | `羽月` | DIFFS ZH | 内蔵（別途インストール不要） | A3～C5 | [yuyue_zh-normal_v1.zip](https://github.com/Hikari-Tsai/svs-voicebank-release/releases/download/yuyue-zh-normal-v1/yuyue_zh-normal_v1.zip)（ダウンロードした時点で規約に同意したものとみなします） |
 <!--/auto:install-table-->
 
 ## 作品を公開するとき
 
-個別規約に定められた形式でクレジットを表記してください（例：`Vocal：犬音多帕 SVS 聲庫（Topa_ja_v3 / DiffSinger）`）。また、合成音声であり、アーティスト本人の歌唱ではないことが視聴者に伝わるようにしてください。
+個別規約に定められた形式でクレジットを表記してください（例：`Vocal：犬音多帕 SVS 聲庫（犬音多帕 v3 / DiffSinger）`）。また、合成音声であり、アーティスト本人の歌唱ではないことが視聴者に伝わるようにしてください。
 
 ---
 

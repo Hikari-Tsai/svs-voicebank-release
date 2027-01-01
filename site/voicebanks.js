@@ -773,7 +773,7 @@ window.VOICEBANKS = [
       "commercial_release": "ask"
     },
     "credit": {
-      "text": "Vocal：羽月 SVS 聲庫（羽月 v1 / DiffSinger）",
+      "text": "Vocal：羽月 SVS 聲庫（羽月 v1.1 / DiffSinger）",
       "note": {
         "zh": "本作品為合成歌聲，非羽月本人演唱",
         "en": "This work uses synthesized singing and is not performed by Yuyue.",
@@ -781,7 +781,7 @@ window.VOICEBANKS = [
       }
     },
     "contact": "yuyue0244@zerorealm.tw",
-    "website": null,
+    "website": "https://lit.link/zh-tw/yuyue1105",
     "demo": {
       "src": "demos/yuyue-zh-normal.mp3?v=44399192e4c355d0",
       "title": {
@@ -833,7 +833,7 @@ window.VOICEBANKS = [
   },
   {
     "id": "topa/ja-normal",
-    "name": "犬音多帕(暫)",
+    "name": "犬音多帕",
     "name_en": "Topa",
     "artist": "多帕",
     "artist_en": "Topa",
@@ -845,7 +845,7 @@ window.VOICEBANKS = [
       "en": "Japanese",
       "ja": "日本語"
     },
-    "singer": "多帕",
+    "singer": "犬音多帕",
     "phonemizer": "DIFFS JA",
     "range": "G3～F5",
     "range_midi": [55, 77],
@@ -1052,7 +1052,7 @@ window.VOICEBANKS = [
       "commercial_release": "ask"
     },
     "credit": {
-      "text": "Vocal：犬音多帕 SVS 聲庫（Topa_ja_v3 / DiffSinger）",
+      "text": "Vocal：犬音多帕 SVS 聲庫（犬音多帕 v3 / DiffSinger）",
       "note": {
         "zh": "本作品為合成歌聲，非多帕本人演唱",
         "en": "This work uses synthesized singing and is not performed by Topa.",

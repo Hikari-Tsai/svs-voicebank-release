@@ -1,5 +1,13 @@
 # CHANGELOG：yuyue / zh-normal
 
+## v1.1
+
+- 聲音模型和 v1 相同，沒有重新訓練，唱起來沒有差別。
+- OpenUtau 的「造訪歌手網站」改為連到藝人的官方網頁。
+- 安裝資料夾和 v1 同名（`yuyue_v1`），直接安裝就會覆蓋舊版，原有的工程檔可以繼續使用。
+- 成品 `yuyue_v1.1.zip`，SHA-256 記在 `v1.1/checksums.sha256`。
+- 詳見 [experiments/v1.1/EXPERIMENT.md](experiments/v1.1/EXPERIMENT.md)。
+
 ## v1（2027-01-01 打包，試唱評估通過）
 
 - 第一個版本：acoustic 100k 步、variance 80k 步，從頭訓練。

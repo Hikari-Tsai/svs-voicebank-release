@@ -64,7 +64,7 @@ v1 的聲庫包內建聲碼器 PC-NSF-HiFiGAN 2025.02（CC BY-NC-SA 4.0），因
 
 ## 3. 來源標示格式
 
-> Vocal：羽月 SVS 聲庫（羽月 v1 / DiffSinger）
+> Vocal：羽月 SVS 聲庫（羽月 v1.1 / DiffSinger）
 
 補充說明：本作品為合成歌聲，非羽月本人演唱
 
@@ -81,4 +81,4 @@ v1 的聲庫包內建聲碼器 PC-NSF-HiFiGAN 2025.02（CC BY-NC-SA 4.0），因
 使用申請、授權與所有聯絡事項，請洽羽月所屬的經紀團隊或所屬企業：
 
 - 聯絡窗口：yuyue0244@zerorealm.tw
-- 官方網頁：無
+- 官方網頁：https://lit.link/zh-tw/yuyue1105

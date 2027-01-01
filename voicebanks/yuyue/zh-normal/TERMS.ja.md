@@ -64,7 +64,7 @@ v1 のライブラリには、ボコーダー PC-NSF-HiFiGAN 2025.02（CC BY-NC-
 
 ## 3. クレジット表記の形式
 
-> Vocal：羽月 SVS 聲庫（羽月 v1 / DiffSinger）
+> Vocal：羽月 SVS 聲庫（羽月 v1.1 / DiffSinger）
 
 補足：本作品は合成音声による歌唱であり、羽月本人の歌唱ではありません。
 
@@ -81,4 +81,4 @@ v1 のライブラリには、ボコーダー PC-NSF-HiFiGAN 2025.02（CC BY-NC-
 利用申請、ライセンス、その他すべてのお問い合わせは、羽月のマネジメントチームまたは所属企業までお願いします。
 
 - 連絡窓口：yuyue0244@zerorealm.tw
-- 公式サイト：なし
+- 公式サイト：https://lit.link/zh-tw/yuyue1105

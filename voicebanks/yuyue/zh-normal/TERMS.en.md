@@ -64,7 +64,7 @@ The v1 voicebank package contains the vocoder PC-NSF-HiFiGAN 2025.02 (CC BY-NC-S
 
 ## 3. Credit Format
 
-> Vocal：羽月 SVS 聲庫（羽月 v1 / DiffSinger）
+> Vocal：羽月 SVS 聲庫（羽月 v1.1 / DiffSinger）
 
 Additional note: This work uses synthesized singing and is not performed by Yuyue.
 
@@ -81,4 +81,4 @@ None
 For applications for use, licensing and all other matters, contact the management team or company of Yuyue:
 
 - Contact: yuyue0244@zerorealm.tw
-- Official website: None
+- Official website: https://lit.link/zh-tw/yuyue1105
