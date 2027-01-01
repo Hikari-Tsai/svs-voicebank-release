@@ -61,8 +61,9 @@ h2+.intro{margin-top:20px}
 .top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:10px 26px;padding:8px var(--side);background:var(--paper);border-bottom:2px solid var(--ink)}
 .brand{display:flex;align-items:center;gap:10px;font-size:25px;line-height:1.2;text-decoration:none;white-space:nowrap;margin-right:auto}
 .brand img{border-radius:8px}
-.top nav{display:flex;gap:4px 22px;font-size:15px;font-weight:500}
+.top nav{display:flex;gap:4px 18px;font-size:15px;font-weight:500}
 .top nav a{flex:none;text-decoration:none;padding:9px 0 6px;border-bottom:3px solid transparent;white-space:nowrap}
+:root:lang(ja) .top nav{column-gap:14px}   /* 日文的選單文字比較長，間距縮小才排得進一列 */
 .top nav a:hover,.top nav a.on{border-color:var(--ink)}
 .langs{display:flex;border:2px solid var(--ink);border-radius:6px;overflow:hidden}
 .langs button{border:0;border-radius:0;background:none;font-size:14px;min-height:36px;padding:0 11px;white-space:nowrap}
@@ -207,7 +208,7 @@ figcaption{margin-top:8px;font-size:14px;line-height:1.5;color:var(--mute)}   /*
 .steps p{margin-top:8px;max-width:34em}
 
 .cols{display:grid;gap:14px;margin-top:36px;font-size:18px}.cols p{max-width:36em}
-.cmp-h{margin-top:clamp(48px,6vw,72px);font-size:clamp(24px,2.8vw,34px)}
+.cmp-h,.chain-h{margin-top:clamp(48px,6vw,72px);font-size:clamp(24px,2.8vw,34px)}
 .pick{display:none;flex-wrap:wrap;gap:8px;margin-top:18px}
 .cmp{width:100%;margin-top:22px;border-collapse:collapse;table-layout:fixed;font-size:15px;line-height:1.5}
 .cmp th,.cmp td{padding:14px 12px;text-align:left;vertical-align:top;border-top:1px solid var(--rule);overflow-wrap:break-word}
@@ -221,6 +222,20 @@ figcaption{margin-top:8px;font-size:14px;line-height:1.5;color:var(--mute)}   /*
 .terms{display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(24px,4vw,56px);margin:44px 0 0}
 .terms>div{padding-top:14px;border-top:2px solid var(--ink)}
 .terms dt{font-weight:900;font-size:20px}.terms dd{margin:6px 0 0}
+
+/* DiffSinger 介紹：基本資料，以及三個模型的示意圖（同一句歌依序變成音高、頻譜、波形） */
+.ds>.facts{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:26px}
+.ds>.links{margin-top:10px}
+.chain-h+p{margin-top:10px}
+.chain{--g:clamp(28px,3.6vw,48px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--g);margin-top:28px}
+.chain li{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start}
+.chain .fig{position:relative}
+.chain svg{display:block;width:100%;height:auto;border:2px solid var(--ink);background:var(--paper)}
+.chain li+li .fig::before{content:"";position:absolute;right:calc(100% + var(--g)/2 - 6px);top:50%;translate:0 -50%;border:9px solid transparent;border-left:12px solid var(--ink);border-right:0}   /* 模型之間的箭頭 */
+.chain h3{margin:18px 0 6px;font-size:20px}.chain p{font-size:16px}
+.chain .ln{fill:var(--lane)}.chain .n{fill:var(--cyan)}.chain .gap{fill:var(--paper)}
+.chain :is(.tk,.cv,.hm,.nz,.wv){fill:none;stroke:var(--ink);stroke-linecap:round}
+.chain .tk{stroke-width:1.5}.chain .cv{stroke:var(--magenta);stroke-width:3.5}.chain .hm{stroke-width:2.5}.chain .nz{stroke-width:1.5;opacity:.5}.chain .wv{stroke-width:2}
 
 .ways{display:grid;gap:28px;margin-top:36px}
 .ways>div+div{padding-top:26px;border-top:1px solid var(--rule)}
@@ -286,10 +301,11 @@ footer .ghost{min-height:44px;padding:6px 16px;border-color:currentColor;color:i
   section>h2{grid-column:1;grid-row:1/span 3}
   .banks>h2,.rules>h2{grid-column:1/-1;grid-row:auto}
   .how>h2{position:sticky;top:calc(var(--top) + 30px)}   /* 右欄只有步驟，標題跟著捲動 */
-  .what>.intro,.how>.steps,.ou>.cols,.train>.ways,.contact>.intro,#contacts{grid-column:2}
-  .what>h2+.intro,.contact>h2+.intro,.how>.steps,.ou>.cols,.train>.ways{margin-top:clamp(6px,1vw,16px)}
+  .what>.intro,.how>.steps,.ou>.cols,.ds>.cols,.ds>.facts,.ds>.links,.train>.ways,.contact>.intro,#contacts{grid-column:2}
+  .what>h2+.intro,.contact>h2+.intro,.how>.steps,.ou>.cols,.ds>.cols,.train>.ways{margin-top:clamp(6px,1vw,16px)}
 }
-@media(max-width:1279px){.top{flex-wrap:wrap}.top nav{order:3;width:100%;overflow-x:auto;scrollbar-width:none}html{scroll-padding-top:120px}:root{--top:106px}}
+@media(max-width:1359px){.top{flex-wrap:wrap}.top nav{order:3;width:100%;overflow-x:auto;scrollbar-width:none}html{scroll-padding-top:120px}:root{--top:106px}}
+@media(min-width:1100px){.ds>.terms{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:1199px){.story{grid-template-columns:1fr 1fr;column-gap:28px}.story li:nth-child(n+3){margin-top:40px}}
 @media(max-width:1099px){.pick{display:flex}.cmp .away{display:none}.cmp thead th:first-child{width:27%}.cmp :is(th,td){padding-inline:9px}}
 @media(max-width:860px){
@@ -313,6 +329,8 @@ footer .ghost{min-height:44px;padding:6px 16px;border-color:currentColor;color:i
   .lane{grid-template-columns:1fr auto}.lane .track{grid-column:1/-1;grid-row:2}.lane p{grid-column:1/-1}.keys>span{display:none}.keys small{left:1px;font-size:11px}.keys i:nth-last-child(1) small{display:none}
   .chips button{padding:6px 13px;font-size:15px}
   .steps li{grid-template-columns:auto minmax(0,1fr)}.steps .gif{grid-column:2;margin-top:16px;max-width:260px}
+  .chain{grid-template-columns:minmax(0,1fr);max-width:560px}.chain li+li{margin-top:48px}
+  .chain li+li .fig::before{right:auto;left:50%;top:auto;bottom:calc(100% + 18px);translate:-50% 0;border:9px solid transparent;border-top:12px solid var(--ink);border-bottom:0}   /* 直排時箭頭朝下 */
 }
 @media(max-width:560px){
   .hero h1{font-size:27vw;line-height:1}   /* 兩行，每行四個字 */

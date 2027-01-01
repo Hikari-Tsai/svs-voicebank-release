@@ -196,6 +196,11 @@ diffsinger-autopipe 的 `dataset_stats.py` 產生的 `pitch_hist.csv`、`phoneme
   - 出新版本時記得一起更新。
 - **每個聲庫的用途標示**（非商業作品、平台收益、商業發行）由發佈程式從 `artist.yaml` 的 `scope` 判斷：「允許…」顯示「可以」，「需…同意」或「需…授權」顯示「需取得授權」，「不允許」顯示「不可以」。看不出來的寫法，`check` 會提醒，也不能發佈。
 - 規約內容有變時，記得檢查網頁上的〈使用規則〉和 `site/uses.js` 是否也要修改。
+- **〈DiffSinger 是什麼？〉**其中「可以調整的地方」寫的是目前聲庫實際提供的參數：性別（GENC）和速度（VELC），沒有氣聲、張力這類參數。**之後的聲庫如果在訓練時加入這些參數，要改這一段**（三種語言）。
+  - 判斷方式：看聲庫包最外層的 `dsconfig.yaml`。`use_key_shift_embed` 是性別，`use_speed_embed` 是速度；`use_energy_embed`、`use_breathiness_embed`、`use_voicing_embed`、`use_tension_embed` 分別是力度、氣聲、發聲、張力。
+  - 論文、作者和授權的資料來自 [arXiv 2105.02446](https://arxiv.org/abs/2105.02446) 和 [OpenVPI 版的 README](https://github.com/openvpi/DiffSinger)。
+  - 三張示意圖是直接寫在 `site/index.html` 的 SVG，顏色由 `site/style.css` 的 `.chain` 指定。
+- 上方選單有八個項目，視窗寬度在 1359px 以下時會換到第二列。再增加項目時，要用三種語言檢查會不會擠到右邊的按鈕；日文的選單文字最長。
 - 字體從 Google Fonts 載入，都採用 SIL Open Font License。只會載入目前語言需要的字體，設定在 `site/index.html` 開頭。
   - **海報字 WDXL Lubrifont**（中文和英文是 TC 版，日文是 JP N 版）只用在最重要的地方：首頁大標題、各區的大標題、聲庫名稱、步驟數字和左上角的站名。它造型強，用多了不好讀，新增內容時不要用在小標題或內文。它只有一種粗細，字比較窄，所以字級比其他標題大很多。
   - **其他文字**（小標題、內文、按鈕、選單、立繪旁的側標）：中文和英文是昭源環方（Chiron GoRound TC），日文是 Zen Maru Gothic。

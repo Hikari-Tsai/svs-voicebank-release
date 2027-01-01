@@ -37,6 +37,7 @@
     <a href="#banks" data-t="navBanks">聲庫一覽</a>
     <a href="#how" data-t="navHow">怎麼使用</a>
     <a href="#openutau">OpenUtau</a>
+    <a href="#diffsinger">DiffSinger</a>
     <a href="#rules" data-t="navRules">使用規則</a>
     <a href="#about" data-t="navAbout">發起人</a>
     <a href="#contact" data-t="navContact">聯絡窗口</a>
@@ -131,6 +132,33 @@
   <dl class="terms">
     <div><dt data-t="g1h">取樣拼接 + DSP</dt><dd data-t="g1p">把預先錄好的音節片段接起來，再用訊號處理調整音高和長度。好處是穩定，缺點是聽起來比較機械。</dd></div>
     <div><dt data-t="g2h">神經網路</dt><dd data-t="g2p">模型直接從大量歌聲中學會怎麼唱，轉音和氣息比較自然。這裡的 DiffSinger 聲庫就是這一類，表現好壞有很大一部分取決於藝人提供的歌聲素材。</dd></div>
+  </dl>
+</section>
+
+<section class="ds" id="diffsinger">
+  <h2 data-t="dsH">DiffSinger 是什麼？</h2>
+  <div class="cols">
+    <p data-t="dsP1">DiffSinger 是一種開放原始碼的歌聲合成技術，也是這裡每個聲庫的核心。OpenUtau 是讓你排音符、填歌詞的編輯器，DiffSinger 負責把樂譜算成歌聲。兩者都在你自己的電腦上執行，作品不必上傳到雲端。</p>
+    <p data-t="dsP2">名字裡的 Diff 指的是擴散模型（diffusion）：從一片雜訊開始，一步一步修出歌聲的頻譜。現在大家做聲庫用的，多半是社群團隊 OpenVPI 接手維護的版本。它把取樣率從 24 kHz 提高到 44.1 kHz，也加上預測音高、氣聲等細節的模型，讓使用者可以調整。</p>
+  </div>
+  <dl class="facts">
+    <div><dt data-t="dsK1">最早發表</dt><dd data-t="dsV1">2021 年 5 月，AAAI 2022 收錄</dd></div>
+    <div><dt data-t="dsK2">作者</dt><dd data-t="dsV2">Jinglin Liu 等五人（浙江大學）</dd></div>
+    <div><dt data-t="dsK3">目前維護</dt><dd data-t="dsV3">OpenVPI 社群</dd></div>
+    <div><dt data-t="dsK4">授權</dt><dd data-t="dsV4">MIT（原始版）、Apache-2.0（OpenVPI 版）</dd></div>
+  </dl>
+  <p class="links"><a href="https://arxiv.org/abs/2105.02446" data-t="dsPaper">閱讀論文</a><a href="https://github.com/openvpi/DiffSinger" data-t="dsRepo">OpenVPI 版</a><a href="https://diffsinger.com/" data-t="dsGuide">教學與資源導覽（中文）</a></p>
+  <h3 class="chain-h" data-t="dsMH">一個聲庫裡有三個模型</h3>
+  <p data-t="dsMP">按下播放後，樂譜會依序經過這三個模型。</p>
+  <ol class="chain">
+    <li><div class="fig"><svg viewBox="0 0 240 120" aria-hidden="true"><path class="ln" d="M0 12h240v24H0zM0 60h240v24H0z"/><g class="n"><rect x="17" y="87" width="46" height="18" rx="3"/><rect x="65" y="63" width="46" height="18" rx="3"/><rect x="113" y="39" width="62" height="18" rx="3"/><rect x="177" y="63" width="46" height="18" rx="3"/></g><path class="tk" d="M27 87v18M75 63v18M123 39v18M187 63v18"/><path class="cv" d="M17 96H54C62 96 62 72 70 72H102C110 72 110 48 118 48q4-8 8 0t8 0 8 0 8 0 8 0 8 0C174 48 174 72 182 72H223"/></svg></div><h3 data-t="ds1h">Variance 模型｜決定怎麼唱</h3><p data-t="ds1p">讀進音符和歌詞，預測每個子音和母音要唱多長，以及音高怎麼滑動、怎麼抖動。</p></li>
+    <li><div class="fig"><svg viewBox="0 0 240 120" aria-hidden="true"><defs><path id="dsf0" vector-effect="non-scaling-stroke" d="M17 96H54C62 96 62 72 70 72H102C110 72 110 48 118 48q4-8 8 0t8 0 8 0 8 0 8 0 8 0C174 48 174 72 182 72H223"/></defs><g class="hm"><use href="#dsf0" transform="matrix(1 0 0 0.0596 0 103.28)" opacity="1"/><use href="#dsf0" transform="matrix(1 0 0 0.1192 0 84.56)" opacity="0.92"/><use href="#dsf0" transform="matrix(1 0 0 0.1787 0 65.84)" opacity="0.8"/><use href="#dsf0" transform="matrix(1 0 0 0.2383 0 47.12)" opacity="0.68"/><use href="#dsf0" transform="matrix(1 0 0 0.2979 0 28.40)" opacity="0.56"/><use href="#dsf0" transform="matrix(1 0 0 0.3575 0 9.68)" opacity="0.45"/><use href="#dsf0" transform="matrix(1 0 0 0.4171 0 -9.04)" opacity="0.36"/><use href="#dsf0" transform="matrix(1 0 0 0.4766 0 -27.76)" opacity="0.28"/></g><path class="gap" d="M17 0h9v120h-9zM65 0h9v120h-9zM113 0h9v120h-9zM177 0h9v120h-9z"/><path class="nz" d="M21 79h3M21 73h2M19 110h3M22 109h2M18 65h3M19 19h2M22 58h3M22 91h2M22 9h2M66 12h2M67 84h2M69 49h3M70 33h2M68 71h2M66 66h3M69 78h2M68 48h2M70 44h2M114 80h2M117 21h3M117 16h2M114 35h2M114 68h3M117 61h2M118 88h2M116 51h2M116 50h2M181 105h2M179 39h2M178 15h3M181 30h2M181 73h2M179 61h3M178 58h3M179 8h3M182 46h2"/></svg></div><h3 data-t="ds2h">Acoustic 模型｜決定音色</h3><p data-t="ds2p">照著上一步的結果，從雜訊一步步算出頻譜。藝人的音色就是在這一步出現的。</p></li>
+    <li><div class="fig"><svg viewBox="0 0 240 120" aria-hidden="true"><path class="wv" d="M18 57v6M22 57v6M26 55v10M30 45v30M34 36v48M38 28v64M42 37v46M46 38v44M50 34v52M54 39v42M58 41v38M62 43v34M66 58v4M70 56v8M74 57v6M78 43v34M82 30v60M86 30v60M90 26v68M94 32v56M98 33v54M102 32v56M106 39v42M110 40v40M114 55v10M118 56v8M122 57v6M126 47v26M130 23v74M134 13v94M138 25v70M142 15v90M146 18v84M150 23v74M154 26v68M158 31v58M162 33v54M166 24v72M170 33v54M174 29v62M178 57v6M182 56v8M186 56v8M190 46v28M194 34v52M198 29v62M202 37v46M206 36v48M210 35v50M214 33v54M218 37v46M222 41v38"/></svg></div><h3 data-t="ds3h">聲碼器｜變成聲音</h3><p data-t="ds3p">把頻譜轉成聽得到的波形。聲庫已經附上，不需要另外安裝。</p></li>
+  </ol>
+  <dl class="terms">
+    <div><dt data-t="dsAh">可以調整的地方</dt><dd data-t="dsAp">在 OpenUtau 可以自己畫音高曲線，也可以讓聲庫自動產生後再修改。這裡的聲庫另外提供性別（GENC）和速度（VELC）兩條曲線，可以改變聲音的厚薄和咬字的快慢。氣聲、張力這類參數要在訓練時加入才會有，目前的聲庫沒有提供。</dd></div>
+    <div><dt data-t="dsBh">使用前要知道</dt><dd data-t="dsBp">聲庫只學過藝人錄下的音域和唱法，超出太多時音色會不穩定。渲染需要運算，有顯示卡會快很多；沒有也能用，只是比較慢。</dd></div>
+    <div><dt data-t="dsCh">只合成本人同意的聲音</dt><dd data-t="dsCp">因為任何人都能訓練，OpenVPI 版的說明文件明文禁止在未經本人同意時，用它合成任何人的聲音。這裡的聲庫都由藝人本人或經紀單位正式委託製作。</dd></div>
   </dl>
 </section>
 
